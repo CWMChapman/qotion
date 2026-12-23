@@ -190,6 +190,7 @@ export function createWsHub(deps: WsHubDeps): WsHub {
     auth: deps.auth,
     access: deps.access,
     now: deps.now,
+    onError: (err) => logger.warn({ err }, "ws revalidation failed"),
     ...(deps.revalidateTickMs === undefined ? {} : { tickIntervalMs: deps.revalidateTickMs }),
   });
 

@@ -13,6 +13,8 @@ export interface WsRevalidateDeps {
   auth: Pick<Auth, "validSessionIds">;
   access: Pick<WorkspaceAccess, "accessFacts" | "readablePageTeamIds">;
   now: () => Date;
+  /** A failed pass (say, the database is restarting). The next pass still runs. */
+  onError: (err: unknown) => void;
   tickIntervalMs?: number;
   jitterMs?: number;
   idleTimeoutMs?: number;
@@ -93,7 +95,8 @@ export function createWsRevalidator(deps: WsRevalidateDeps): WsRevalidator {
     if (stopped) return;
     const offset = Math.round((random() * 2 - 1) * jitterMs);
     const delay = Math.max(1_000, tickIntervalMs + offset);
-    tickTimer = setTimeout(() => void executeRevalidateTick(deps).finally(scheduleTick), delay);
+    // Why the catch: nothing awaits this promise, so an uncaught rejection would end the process.
+    tickTimer = setTimeout(() => void executeRevalidateTick(deps).catch(deps.onError).finally(scheduleTick), delay);
     tickTimer.unref();
   };
 
