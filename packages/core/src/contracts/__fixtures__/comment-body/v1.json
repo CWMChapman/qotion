@@ -1,0 +1,43 @@
+[
+  {
+    "v": 1,
+    "spans": [
+      {
+        "type": "text",
+        "text": "Looks good"
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "spans": [
+      {
+        "type": "text",
+        "text": "Thanks "
+      },
+      {
+        "type": "mention",
+        "userId": "01950000-0000-7000-8000-000000000001"
+      },
+      {
+        "type": "text",
+        "text": ", see the doc",
+        "href": "https://example.com/doc",
+        "bold": true,
+        "italic": true,
+        "code": false,
+        "strike": false
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "spans": [
+      {
+        "type": "text",
+        "text": "Mail me",
+        "href": "mailto:ada@example.com"
+      }
+    ]
+  }
+]

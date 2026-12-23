@@ -1,0 +1,22 @@
+.blank-page-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.blank-page-start:hover {
+  background: var(--hover);
+  color: var(--text-2);
+}
+
+@media (width <= 768px) {
+  .blank-page-start {
+    height: 44px;
+    font-size: 16px;
+  }
+}

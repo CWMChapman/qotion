@@ -1,0 +1,4 @@
+[
+  { "v": 1, "id": "01950000-0000-7000-8000-000000000090", "name": "Tasks", "type": "relation", "config": { "targetCollectionId": "01950000-0000-7000-8000-000000000050", "limit": "no_limit", "pair": { "propertyId": "01950000-0000-7000-8000-000000000091" } } },
+  { "v": 1, "id": "01950000-0000-7000-8000-000000000090", "name": "Project", "type": "relation", "config": { "targetCollectionId": "01950000-0000-7000-8000-000000000050", "limit": "one", "pair": null } }
+]

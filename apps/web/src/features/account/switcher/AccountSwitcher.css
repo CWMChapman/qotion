@@ -1,0 +1,294 @@
+/* AccountSwitcher popover and CreateWorkspaceDialog styles. Colours only through tokens. */
+.account-switcher__trigger {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+}
+
+.account-switcher__trigger:hover,
+.account-switcher__trigger[aria-expanded="true"] {
+  background: var(--hover);
+}
+
+.account-switcher__popover {
+  padding: 6px 0;
+}
+
+.account-switcher__section {
+  padding: 4px 0;
+}
+
+.account-switcher__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 12px;
+}
+
+.account-switcher__email {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.account-switcher__logout {
+  flex: none;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.account-switcher__logout:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (width <= 480px) {
+  .account-switcher__logout {
+    min-height: 28px;
+  }
+}
+
+.account-switcher__logout:hover {
+  background: var(--hover);
+  color: var(--danger-hover-text);
+}
+
+.account-switcher__ws {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 8px);
+  min-height: 30px;
+  margin: 0 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.account-switcher__ws:hover,
+.account-switcher__ws--active {
+  background: var(--hover);
+}
+
+.account-switcher__ws-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-switcher__ws-check {
+  flex: none;
+  color: var(--text-2);
+}
+
+.account-switcher__error {
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.account-switcher__status {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.account-switcher__actions {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0;
+}
+
+.account-switcher__action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 8px);
+  min-height: 28px;
+  margin: 0 4px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-switcher__action:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.account-switcher__logout:focus-visible,
+.account-switcher__action:focus-visible,
+.account-switcher__ws:focus-visible {
+  outline: 2px solid var(--input-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Touch rows: in the drawer and in the bottom sheet the switcher opens on mobile. */
+@media (width <= 768px) {
+  .sidebar .account-switcher__trigger {
+    height: 48px;
+  }
+
+  .popover--sheet .account-switcher__header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 4px 0 0;
+  }
+
+  .popover--sheet .account-switcher__email {
+    padding: 4px 16px;
+    font-size: 13px;
+  }
+
+  .popover--sheet .account-switcher__logout {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .popover--sheet .account-switcher__ws {
+    width: 100%;
+    min-height: 56px;
+    margin: 0;
+    padding: 4px 16px;
+    font-size: 16px;
+  }
+
+  .popover--sheet .account-switcher__action {
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 4px 16px;
+    font-size: 16px;
+  }
+}
+
+.create-ws-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: var(--modal-backdrop);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.create-ws-dialog {
+  width: min(400px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+}
+
+.create-ws-dialog__title {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.create-ws-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.create-ws-dialog__label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.create-ws-dialog__input {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.create-ws-dialog__input:focus {
+  outline: 2px solid var(--input-focus-ring);
+  outline-offset: -1px;
+}
+
+.create-ws-dialog__error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.create-ws-dialog__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.create-ws-dialog__cancel {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.create-ws-dialog__cancel:hover {
+  background: var(--hover);
+}
+
+.create-ws-dialog__submit {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.create-ws-dialog__submit:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

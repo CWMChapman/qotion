@@ -1,0 +1,57 @@
+[data-reorder-row][data-drop] {
+  position: relative;
+}
+
+[data-reorder-row][data-drop]::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  left: 4px;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+[data-reorder-row][data-drop="before"]::after {
+  top: -1px;
+}
+
+[data-reorder-row][data-drop="after"]::after {
+  bottom: -1px;
+}
+
+.reorder-handle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 28px;
+  margin-left: 4px;
+  color: var(--text-3);
+  cursor: grab;
+  opacity: 0;
+  touch-action: none;
+}
+
+.reorder-handle:active {
+  cursor: grabbing;
+}
+
+.reorder-handle:focus-visible,
+[data-reorder-row]:hover .reorder-handle {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .reorder-handle {
+    opacity: 1;
+  }
+}
+
+@media (width <= 768px) {
+  .reorder-handle {
+    width: 44px;
+    height: 44px;
+  }
+}

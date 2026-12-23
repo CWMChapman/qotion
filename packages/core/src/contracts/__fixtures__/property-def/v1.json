@@ -1,0 +1,454 @@
+[
+  {
+    "v": 1,
+    "id": "6a3f3b12-2980-86c4-b4e3-dbc8759351e2",
+    "name": "Event",
+    "type": "title",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "6ae01e95-7cbe-8917-bcb6-59abe571eca5",
+    "name": "Venue",
+    "type": "select",
+    "config": {
+      "options": [
+        {
+          "id": "414de8f3-20f1-86f5-b9a4-ce096aadef63",
+          "name": "Maple Hall",
+          "color": "purple"
+        },
+        {
+          "id": "f4b5b202-d228-887c-8848-cfa09be0ec52",
+          "name": "River Room",
+          "color": "gray"
+        },
+        {
+          "id": "bea72aaf-cd71-8a31-b9ef-d84d3c81fc5f",
+          "name": "Dockside",
+          "color": "orange"
+        },
+        {
+          "id": "3bf4b346-8403-89e4-bb8e-a928deb74e76",
+          "name": "All venues",
+          "color": "blue"
+        },
+        {
+          "id": "980fb434-09c1-805a-bbd8-2b2ebe146c04",
+          "name": "Pop-up",
+          "color": "default"
+        }
+      ]
+    }
+  },
+  {
+    "v": 1,
+    "id": "e2c41e24-6d49-8342-bdd7-672e01073314",
+    "name": "Flyer Link",
+    "type": "url",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "b3e957c2-1bf1-8e74-a3ba-72d80c677d52",
+    "name": "Summary",
+    "type": "text",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "baca0ebe-0e2a-8164-b14f-cf18a100bdce",
+    "name": "Category",
+    "type": "select",
+    "config": {
+      "options": [
+        {
+          "id": "196e1397-68e8-85b5-8a22-24d9331b1f27",
+          "name": "Workshop",
+          "color": "red"
+        },
+        {
+          "id": "a76d2b50-3d67-82fa-8425-c5f67936e440",
+          "name": "Talk",
+          "color": "blue"
+        },
+        {
+          "id": "7b8106dd-9ea5-8e7f-950e-beab5ef8f24d",
+          "name": "Social",
+          "color": "pink"
+        },
+        {
+          "id": "de7da306-e84c-86ec-8947-c310f06c8316",
+          "name": "Market",
+          "color": "orange"
+        },
+        {
+          "id": "87489cb8-7841-8066-a736-760aaaf78c68",
+          "name": "Meetup",
+          "color": "default"
+        },
+        {
+          "id": "755d350a-3730-8a54-b0e2-21d0b0d9073a",
+          "name": "Game night",
+          "color": "purple"
+        }
+      ]
+    }
+  },
+  {
+    "v": 1,
+    "id": "764001d3-ce71-8b29-b0aa-26ad1798da03",
+    "name": "Waitlist",
+    "type": "number",
+    "config": {
+      "format": "number"
+    }
+  },
+  {
+    "v": 1,
+    "id": "9cb8d060-deba-860e-aa83-6b423d61b710",
+    "name": "Turnout %",
+    "type": "formula",
+    "config": {
+      "formulaVersion": 1,
+      "expression": "if(prop(\"5c5a5e6c-50b2-8d92-b8b4-0f4e0af0ad1c\") > 0, round(prop(\"56dae431-8611-8823-b26d-af37dd186be1\") / prop(\"5c5a5e6c-50b2-8d92-b8b4-0f4e0af0ad1c\") * 10000) / 100, empty)"
+    }
+  },
+  {
+    "v": 1,
+    "id": "56dae431-8611-8823-b26d-af37dd186be1",
+    "name": "Attendees",
+    "type": "number",
+    "config": {
+      "format": "number"
+    }
+  },
+  {
+    "v": 1,
+    "id": "7aa7558b-6ce3-89c1-8911-baa517e5f2bb",
+    "name": "Style",
+    "type": "select",
+    "config": {
+      "options": [
+        {
+          "id": "ea668986-3acb-8248-947e-30dcff915c36",
+          "name": "Full day",
+          "color": "red"
+        },
+        {
+          "id": "a8dc48de-9630-8140-b602-4f747588deae",
+          "name": "Half day",
+          "color": "pink"
+        },
+        {
+          "id": "e0562cf7-c01d-82c9-92b3-665d982d1fe7",
+          "name": "Evening",
+          "color": "yellow"
+        },
+        {
+          "id": "03d8bb58-28b4-87de-abc3-36127a5d2ee8",
+          "name": "Drop-in",
+          "color": "yellow"
+        },
+        {
+          "id": "48aa6b6d-d618-873b-a6b5-fdaf07dc0abd",
+          "name": "Hands-on",
+          "color": "blue"
+        },
+        {
+          "id": "55f3a13d-f4a6-8a57-a338-6bcb8fae812d",
+          "name": "Lightning",
+          "color": "blue"
+        },
+        {
+          "id": "2ba16bc8-9db3-89da-8eba-1286e76807d8",
+          "name": "Series",
+          "color": "default"
+        },
+        {
+          "id": "acd67ace-b85f-8bb8-bbf5-20e4d91cc11e",
+          "name": "Open mic",
+          "color": "green"
+        },
+        {
+          "id": "3ac5d531-7812-8d67-b8f1-ed434ab69701",
+          "name": "Stall",
+          "color": "orange"
+        },
+        {
+          "id": "24658cb6-9f63-8800-9557-b64cf87e6d26",
+          "name": "Swap table",
+          "color": "orange"
+        },
+        {
+          "id": "fb56df22-ae11-8c64-999b-a258774d92d2",
+          "name": "Online",
+          "color": "purple"
+        },
+        {
+          "id": "6b6a29bb-07d8-8129-9bb3-7a7dd1d97a6b",
+          "name": "Hybrid",
+          "color": "purple"
+        },
+        {
+          "id": "36c9939a-9b57-81b0-855b-3584e121e4ca",
+          "name": "Chore",
+          "color": "gray"
+        }
+      ]
+    }
+  },
+  {
+    "v": 1,
+    "id": "47d27567-39a9-8859-a38e-763d61d34197",
+    "name": "Retro Notes",
+    "type": "text",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "bd1d8549-c1ff-857b-a747-10e7dad29579",
+    "name": "Needs Volunteer",
+    "type": "select",
+    "config": {
+      "options": [
+        {
+          "id": "a557a519-ccc3-835f-a70f-8353d307a8c9",
+          "name": "None",
+          "color": "gray"
+        },
+        {
+          "id": "8e366487-f976-8ae1-865d-7075b27f8c77",
+          "name": "Greeter",
+          "color": "red"
+        },
+        {
+          "id": "f111990b-f541-82ad-ac96-fd8107517ffb",
+          "name": "Cook",
+          "color": "pink"
+        },
+        {
+          "id": "bf535bda-1e33-849c-8937-3078301c55aa",
+          "name": "Greeter + Cook",
+          "color": "orange"
+        }
+      ]
+    }
+  },
+  {
+    "v": 1,
+    "id": "51914a10-f6a7-811e-975f-2a32dec28d00",
+    "name": "Host",
+    "type": "select",
+    "config": {
+      "options": [
+        {
+          "id": "36d9ba55-17c9-8ec7-a23c-31cb2ac3d285",
+          "name": "Programs",
+          "color": "blue"
+        },
+        {
+          "id": "d9351779-06d2-8803-a64f-3d0f0702c069",
+          "name": "Facilities",
+          "color": "purple"
+        },
+        {
+          "id": "345ceacc-f8c4-8750-affc-204aaa01f33e",
+          "name": "Kitchen",
+          "color": "red"
+        },
+        {
+          "id": "847bb25d-7ffb-88a7-b09b-6d031f2c500d",
+          "name": "Welcome desk",
+          "color": "pink"
+        }
+      ]
+    }
+  },
+  {
+    "v": 1,
+    "id": "d568eb5f-20ff-8ca9-8eb5-33053c134a4f",
+    "name": "Theme",
+    "type": "select",
+    "config": {
+      "options": [
+        {
+          "id": "63840797-791b-8f7d-afe2-db31c2556b47",
+          "name": "Make",
+          "color": "blue"
+        },
+        {
+          "id": "4d6081cd-cbc1-854b-a2ed-f60fe2a83b7d",
+          "name": "Learn",
+          "color": "green"
+        },
+        {
+          "id": "30797c00-9510-89a6-abb9-8dda730e3750",
+          "name": "Share",
+          "color": "purple"
+        },
+        {
+          "id": "c6c00789-3857-82db-9dac-46b736600c59",
+          "name": "Neighbours",
+          "color": "pink"
+        },
+        {
+          "id": "13037ec4-f80d-895a-ae63-a6bebeb5fa74",
+          "name": "Outdoors",
+          "color": "orange"
+        }
+      ]
+    }
+  },
+  {
+    "v": 1,
+    "id": "b02822a7-1675-8d05-b055-21a9acd7ecb7",
+    "name": "Event URL",
+    "type": "url",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "df12c382-93c4-8948-b231-944c4188e992",
+    "name": "Event Date",
+    "type": "date",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "42b6a5c8-6a90-8336-b4bf-99e297a462d8",
+    "name": "Status",
+    "type": "status",
+    "config": {
+      "options": [
+        {
+          "id": "eb1a1f22-8da1-8fa8-b0c3-817cd10507b2",
+          "name": "Proposed",
+          "color": "purple"
+        },
+        {
+          "id": "74c85372-3337-8ad0-928a-dd542bb3f662",
+          "name": "On Hold",
+          "color": "brown"
+        },
+        {
+          "id": "5a18c967-2e67-83f9-97be-6675a340edf7",
+          "name": "Shortlisted",
+          "color": "gray"
+        },
+        {
+          "id": "abea84bd-9654-8f9b-bf9b-8087f0d3904d",
+          "name": "Drafting",
+          "color": "yellow"
+        },
+        {
+          "id": "01bcd0d8-c8a5-8d8a-9553-0846af035668",
+          "name": "Checking",
+          "color": "orange"
+        },
+        {
+          "id": "61624fe9-2978-8a47-9d20-21731b4d8679",
+          "name": "Confirmed",
+          "color": "blue"
+        },
+        {
+          "id": "f99065a4-6fbc-820a-b0e8-5d5eccb89c74",
+          "name": "Booked",
+          "color": "pink"
+        },
+        {
+          "id": "79384d78-fa8b-8d8e-bc9f-02b207d91c48",
+          "name": "Done",
+          "color": "green"
+        }
+      ],
+      "groups": [
+        {
+          "id": "to_do",
+          "name": "To-do",
+          "optionIds": [
+            "eb1a1f22-8da1-8fa8-b0c3-817cd10507b2",
+            "74c85372-3337-8ad0-928a-dd542bb3f662",
+            "5a18c967-2e67-83f9-97be-6675a340edf7"
+          ]
+        },
+        {
+          "id": "in_progress",
+          "name": "In progress",
+          "optionIds": [
+            "abea84bd-9654-8f9b-bf9b-8087f0d3904d",
+            "01bcd0d8-c8a5-8d8a-9553-0846af035668",
+            "61624fe9-2978-8a47-9d20-21731b4d8679",
+            "f99065a4-6fbc-820a-b0e8-5d5eccb89c74"
+          ]
+        },
+        {
+          "id": "complete",
+          "name": "Complete",
+          "optionIds": [
+            "79384d78-fa8b-8d8e-bc9f-02b207d91c48"
+          ]
+        }
+      ],
+      "defaultOptionId": "eb1a1f22-8da1-8fa8-b0c3-817cd10507b2"
+    }
+  },
+  {
+    "v": 1,
+    "id": "18787027-ea14-8f61-b772-8aadb7ec0df7",
+    "name": "Budget OK",
+    "type": "checkbox",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "5a6a4a0a-b07d-85c8-a150-cb2c0ebfdc3a",
+    "name": "Signup Link",
+    "type": "url",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "5c5a5e6c-50b2-8d92-b8b4-0f4e0af0ad1c",
+    "name": "Invites",
+    "type": "number",
+    "config": {
+      "format": "number"
+    }
+  },
+  {
+    "v": 1,
+    "id": "9c604193-0bb1-8941-846f-72ed6e160ec3",
+    "name": "Season",
+    "type": "select",
+    "config": {
+      "options": [
+        {
+          "id": "536d15fc-9edc-8ebe-96d3-66d2d85a7dcc",
+          "name": "Kickoff",
+          "color": "default"
+        },
+        {
+          "id": "fd19c1bc-5aa4-87f2-9d69-39c65bff714c",
+          "name": "Spring",
+          "color": "green"
+        },
+        {
+          "id": "f637cf44-1efb-8a12-b40a-ade6f276fc14",
+          "name": "Summer",
+          "color": "yellow"
+        },
+        {
+          "id": "4f4357e3-a01a-85d5-bdb1-d23138f9acf3",
+          "name": "Autumn",
+          "color": "orange"
+        },
+        {
+          "id": "acb2591c-f9a1-81ee-b85f-6e2237d3e4ec",
+          "name": "Winter",
+          "color": "blue"
+        }
+      ]
+    }
+  }
+]

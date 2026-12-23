@@ -1,0 +1,11 @@
+[
+{
+  "id": "b-date-mention",
+  "type": "paragraph",
+  "content": [
+    { "type": "text", "text": "Due ", "styles": {} },
+    { "type": "dateMention", "props": { "date": "2026-12-10" } }
+  ],
+  "children": []
+}
+]

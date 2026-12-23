@@ -1,0 +1,128 @@
+/* Settings -> Appearance and the workspace icon buttons. */
+.settings-icon-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-icon-button,
+.settings-icon-remove {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.settings-icon-remove {
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.settings-icon-button:hover,
+.settings-icon-remove:hover {
+  background: var(--hover);
+}
+
+/* Narrow modal widths: the control drops under its text and stays on the right edge. */
+@media (width > 768px) {
+  .appearance .settings-row {
+    flex-wrap: wrap;
+  }
+
+  .appearance .settings-row__text {
+    flex-basis: 200px;
+  }
+
+  .appearance .settings-row__control {
+    margin-left: auto;
+  }
+}
+
+.appearance__swatches {
+  display: flex;
+  gap: 4px;
+}
+
+.appearance__swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.appearance__swatch:hover {
+  border-color: var(--border-strong);
+}
+
+.appearance__swatch--selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+/* Each swatch carries data-accent, so this paints that accent (generic rule). */
+.appearance__swatch-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+@media (width <= 768px) {
+  .settings-icon-button,
+  .settings-icon-remove {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+
+.settings__offline {
+  margin: 12px 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+@media (width <= 768px) {
+  /* Radio rows. */
+  .appearance__option::before {
+    content: "";
+    flex: none;
+    box-sizing: border-box;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-strong);
+    border-radius: 50%;
+  }
+
+  .appearance__option--selected::before {
+    border: 6px solid var(--accent);
+  }
+
+  .appearance__swatches {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .appearance__swatch {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* The ring hugs the dot (28px); the 44px button is only the hit area. */
+  .appearance__swatch:hover,
+  .appearance__swatch--selected {
+    border-color: transparent;
+    box-shadow: none;
+  }
+
+  .appearance__swatch--selected .appearance__swatch-dot {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  }
+}

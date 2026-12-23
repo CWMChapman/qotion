@@ -1,0 +1,91 @@
+.comments-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font);
+}
+
+.comments-thread__label {
+  font-size: 12px;
+  color: var(--text-2);
+  font-style: italic;
+}
+
+.comments-thread__chip {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--hover);
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.comments-thread__quote {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 0 0 8px;
+  border: 0;
+  border-left: 3px solid var(--border-strong);
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-2);
+  text-align: left;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+button.comments-thread__quote,
+.comments-thread--selectable {
+  cursor: pointer;
+}
+
+.comments-thread__quote--lost {
+  color: var(--text-2);
+  font-style: italic;
+}
+
+.comments-thread__resolve {
+  height: 20px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.comments-thread__resolve:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* The side shadows pad the highlight without moving the thread: the avatar does not touch its edge. */
+.comments-thread--highlighted {
+  background: var(--accent-bg);
+  box-shadow: -8px 0 0 var(--accent-bg), 8px 0 0 var(--accent-bg);
+}
+
+@media (width <= 768px) {
+  .comments-thread button.comments-thread__quote {
+    min-height: 44px;
+  }
+
+  .comments-thread .comments-thread__resolve {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    color: var(--text-2);
+  }
+}

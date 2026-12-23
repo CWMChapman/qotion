@@ -1,0 +1,4 @@
+[
+  { "v": 1, "kind": "link", "url": "https://example.com/cover.jpg" },
+  { "v": 1, "kind": "link", "url": "https://example.com/cover.jpg", "positionY": 100 }
+]

@@ -1,0 +1,30 @@
+/* checkbox */
+.checkbox {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1.5px var(--checkbox-border);
+  background: var(--bg);
+}
+
+.checkbox.interactive {
+  cursor: pointer;
+}
+
+.checkbox.interactive:hover {
+  background: var(--hover);
+}
+
+.checkbox.checked {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+.checkbox.checked.interactive:hover {
+  background: var(--primary-hover-bg);
+}

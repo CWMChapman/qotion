@@ -1,0 +1,59 @@
+{
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "go 🚀 now",
+          "styles": {}
+        }
+      ]
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p1"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "go 🚀 now"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "p1",
+      "text": "go 🚀 now",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 9,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    }
+  ]
+}

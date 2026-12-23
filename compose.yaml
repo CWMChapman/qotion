@@ -1,0 +1,104 @@
+# team-notes local stack. Ports bind to loopback only; Tailscale serve fronts the app (docs/ops/tailscale.md).
+# Profiles: (none) db | app (the app container) | dev, deps (mailpit) | s3 (minio).
+name: tn
+
+services:
+  db:
+    # Pinned by digest so a rebuild cannot pull a different image; update on purpose (docs/ops/runbook.md "Image digests").
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_USER: tn
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: tn
+    ports:
+      - "127.0.0.1:${TN_DB_PORT:-55433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tn -d tn"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - tn
+    restart: unless-stopped
+
+  app:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgres://tn:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/tn
+      NODE_ENV: production
+      # Local default; set APP_URL in .env for any other origin (it must then be https).
+      APP_URL: ${APP_URL:-http://localhost:${APP_PORT:-3000}}
+      HOST: 0.0.0.0
+      PORT: "3000"
+      # Lets a plain-http localhost APP_URL pass the production https check: safe because the port below is
+      # published on 127.0.0.1 only.
+      LOCAL_RELEASE: "1"
+      # Pinned here so a copied dev `.env` cannot change them: docs off (Scalar needs script-src 'unsafe-inline'),
+      # and the web build lives where the image put it.
+      API_DOCS: "off"
+      WEB_DIST_DIR: /app/web
+      STORAGE: local:/app/.data/files
+      # Must equal the tn network gateway below: the only hop in front of the app is the Docker gateway.
+      TRUST_PROXY: 172.31.250.1
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    # Defense in depth: the process runs as `node` and needs no capability; only /app/.data and /tmp are writable.
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - appdata:/app/.data
+      # Uploaded files live in a plain host folder (browsable, picked up by Time Machine), not inside Docker's VM disk.
+      - ${QOTION_FILES_DIR:-${HOME}/qotion-data/files}:/app/.data/files
+    networks:
+      - tn
+    restart: unless-stopped
+
+  mailpit:
+    profiles: ["dev", "deps"]
+    image: axllent/mailpit:v1.20.5@sha256:cd75e91719cace4e3100eab9f848ecf2ecdd7f4db01e1573a0114769dad4ba2e
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+    networks:
+      - tn
+
+  minio:
+    profiles: ["s3"]
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    volumes:
+      - miniodata:/data
+    networks:
+      - tn
+
+networks:
+  tn:
+    ipam:
+      config:
+        - subnet: 172.31.250.0/24
+          gateway: 172.31.250.1
+
+volumes:
+  pgdata:
+  appdata:
+  miniodata:

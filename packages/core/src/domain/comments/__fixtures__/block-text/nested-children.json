@@ -1,0 +1,154 @@
+{
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "bulletListItem",
+      "content": [
+        {
+          "type": "text",
+          "text": "parent",
+          "styles": {}
+        }
+      ],
+      "children": [
+        {
+          "id": "c1",
+          "type": "bulletListItem",
+          "content": [
+            {
+              "type": "text",
+              "text": "child",
+              "styles": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "after",
+          "styles": {}
+        }
+      ]
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p1"
+            },
+            "children": [
+              {
+                "nodeName": "bulletListItem",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "parent"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "nodeName": "blockGroup",
+                "children": [
+                  {
+                    "nodeName": "blockContainer",
+                    "attributes": {
+                      "id": "c1"
+                    },
+                    "children": [
+                      {
+                        "nodeName": "bulletListItem",
+                        "children": [
+                          {
+                            "delta": [
+                              {
+                                "insert": "child"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p2"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "after"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "p1",
+      "text": "parent",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 6,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    },
+    {
+      "blockId": "c1",
+      "text": "child",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 5,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    },
+    {
+      "blockId": "p2",
+      "text": "after",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 5,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+  {
+    "v": 1,
+    "source": "fixture",
+    "database": { "id": "b41f0d3a6c1e4a0f9d2c7e5a8b9c0d1e", "title": "Owners", "description": "" },
+    "properties": [
+      { "name": "Name", "type": "title", "notionType": "title" },
+      { "name": "Owner", "type": "person", "notionType": "people" }
+    ],
+    "views": [],
+    "rows": [
+      {
+        "id": "7c1d9e0f2a3b4c5d8e9f0a1b2c3d4e5f",
+        "createdTime": "2026-10-01T09:30:00.000Z",
+        "props": {
+          "Name": { "type": "rich_text", "spans": [{ "text": "Ship it" }] },
+          "Owner": { "type": "people", "people": [{ "notionId": "u1", "name": "Ada Lovelace", "email": "ada@example.com" }, { "notionId": "u2" }] }
+        }
+      }
+    ],
+    "bodies": {}
+  }

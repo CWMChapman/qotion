@@ -1,0 +1,85 @@
+.files-value {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.files-item {
+  display: inline-flex;
+  max-width: 100%;
+  color: inherit;
+}
+
+.files-thumb {
+  width: auto;
+  max-width: 120px;
+  height: 22px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.files-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline;
+}
+
+.files-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+}
+
+.files-row-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.files-remove {
+  margin-left: auto;
+  min-width: 28px;
+  min-height: 28px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.files-link {
+  display: flex;
+  gap: 6px;
+  padding: 6px 12px;
+}
+
+.files-link input {
+  flex: 1;
+  min-width: 0;
+}
+
+.files-error {
+  margin: 0;
+  padding: 0 12px 8px;
+  font-size: 12px;
+}
+
+@media (width <= 767px) {
+  .files-remove,
+  .files-link input,
+  .files-link button {
+    min-height: 44px;
+  }
+
+  .files-remove {
+    min-width: 44px;
+  }
+
+  .files-link input {
+    font-size: 16px;
+  }
+}

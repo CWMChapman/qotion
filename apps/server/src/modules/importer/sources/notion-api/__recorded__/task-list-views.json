@@ -1,0 +1,285 @@
+[
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/databases/7a5c0de0000040008000000000000001",
+  "status": 200,
+  "response": {
+   "id": "7a5c0de0000040008000000000000001",
+   "title": [
+    {
+     "plain_text": "Task List"
+    }
+   ],
+   "description": [],
+   "data_sources": [
+    {
+     "id": "b1000000-0000-4000-8000-000000000001"
+    }
+   ]
+  }
+ },
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/data_sources/b1000000-0000-4000-8000-000000000001",
+  "status": 200,
+  "response": {
+   "id": "b1000000-0000-4000-8000-000000000001",
+   "description": [
+    {
+     "plain_text": "A small invented task board.\nOpen a card to add notes."
+    }
+   ],
+   "properties": {
+    "Name": {
+     "id": "title",
+     "name": "Name",
+     "type": "title",
+     "title": {}
+    },
+    "Status": {
+     "id": "st%3A1",
+     "name": "Status",
+     "type": "select",
+     "select": {
+      "options": [
+       {
+        "name": "Sketches",
+        "color": "purple"
+       },
+       {
+        "name": "Next up",
+        "color": "blue"
+       }
+      ]
+     }
+    },
+    "Date Created": {
+     "id": "dc01",
+     "name": "Date Created",
+     "type": "created_time",
+     "created_time": {}
+    },
+    "Last edited": {
+     "id": "le01",
+     "name": "Last edited",
+     "type": "last_edited_time",
+     "last_edited_time": {}
+    },
+    "Created by": {
+     "id": "cb01",
+     "name": "Created by",
+     "type": "created_by",
+     "created_by": {}
+    }
+   }
+  }
+ },
+ {
+  "method": "POST",
+  "url": "https://api.notion.com/v1/data_sources/b1000000-0000-4000-8000-000000000001/query",
+  "body": {
+   "page_size": 100
+  },
+  "status": 200,
+  "response": {
+   "results": [
+    {
+     "id": "7a5c0de0-0000-4000-8000-0000000000a1",
+     "created_time": "2026-12-07T09:15:00.000Z",
+     "last_edited_time": "2026-12-09T17:40:00.000Z",
+     "properties": {
+      "Name": {
+       "type": "title",
+       "title": [
+        {
+         "plain_text": "Sort the tool shed"
+        }
+       ]
+      },
+      "Status": {
+       "type": "select",
+       "select": {
+        "name": "Next up"
+       }
+      },
+      "Date Created": {
+       "type": "created_time",
+       "created_time": "2026-12-07T09:15:00.000Z"
+      },
+      "Last edited": {
+       "type": "last_edited_time",
+       "last_edited_time": "2026-12-09T17:40:00.000Z"
+      },
+      "Created by": {
+       "type": "created_by"
+      }
+     }
+    }
+   ],
+   "has_more": false,
+   "next_cursor": null
+  }
+ },
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/blocks/7a5c0de00000400080000000000000a1/children?page_size=100",
+  "status": 200,
+  "response": {
+   "results": [],
+   "has_more": false
+  }
+ },
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/views?database_id=7a5c0de0000040008000000000000001&page_size=100",
+  "status": 200,
+  "response": {
+   "results": [
+    {
+     "id": "v-board"
+    },
+    {
+     "id": "v-list"
+    }
+   ],
+   "has_more": true,
+   "next_cursor": "c2"
+  }
+ },
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/views?database_id=7a5c0de0000040008000000000000001&page_size=100&start_cursor=c2",
+  "status": 200,
+  "response": {
+   "results": [
+    {
+     "id": "v-gallery"
+    }
+   ],
+   "has_more": false
+  }
+ },
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/views/v-board",
+  "status": 200,
+  "response": {
+   "id": "v-board",
+   "name": "Board View",
+   "type": "board",
+   "configuration": {
+    "type": "board",
+    "group_by": {
+     "type": "select",
+     "property_id": "st:1",
+     "sort": {
+      "type": "manual"
+     },
+     "hide_empty_groups": false
+    },
+    "properties": [
+     {
+      "property_id": "title",
+      "visible": true
+     },
+     {
+      "property_id": "dc01",
+      "visible": false
+     }
+    ],
+    "cover": {
+     "type": "page_content"
+    },
+    "cover_size": "medium",
+    "card_layout": "list"
+   },
+   "filter": {
+    "and": [
+     {
+      "property": "st%3A1",
+      "select": {
+       "does_not_equal": "Sketches"
+      }
+     },
+     {
+      "timestamp": "created_time",
+      "created_time": {
+       "past_week": {}
+      }
+     },
+     {
+      "property": "cb01",
+      "created_by": {
+       "contains": "me"
+      }
+     }
+    ]
+   },
+   "sorts": [
+    {
+     "timestamp": "last_edited_time",
+     "direction": "descending"
+    }
+   ],
+   "quick_filters": {
+    "st%3A1": {
+     "select": {
+      "equals": "Next up"
+     }
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/views/v-list",
+  "status": 200,
+  "response": {
+   "id": "v-list",
+   "name": "",
+   "type": "list",
+   "configuration": {
+    "type": "list",
+    "properties": [
+     {
+      "property_id": "title",
+      "visible": true
+     },
+     {
+      "property_id": "dc01",
+      "visible": true
+     }
+    ]
+   },
+   "filter": {
+    "property": "cb01",
+    "created_by": {
+     "contains": "user-1234"
+    }
+   }
+  }
+ },
+ {
+  "method": "GET",
+  "url": "https://api.notion.com/v1/views/v-gallery",
+  "status": 200,
+  "response": {
+   "id": "v-gallery",
+   "name": "Gallery",
+   "type": "gallery",
+   "configuration": {
+    "type": "gallery"
+   }
+  }
+ },
+  {
+    "method": "GET",
+    "url": "https://api.notion.com/v1/data_sources/b1000000-0000-4000-8000-000000000001/templates?page_size=100",
+    "status": 200,
+    "response": {
+      "templates": [],
+      "has_more": false,
+      "next_cursor": null
+    }
+  }
+]

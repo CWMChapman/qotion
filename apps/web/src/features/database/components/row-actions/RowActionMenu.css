@@ -1,0 +1,12 @@
+.row-menu__hint {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* No keyboard hints on touch. */
+@media (hover: none) {
+  .row-menu__hint {
+    display: none;
+  }
+}

@@ -1,0 +1,11 @@
+.row-icon {
+  flex: none;
+  margin-right: 6px;
+  color: var(--text-3);
+  vertical-align: -2px;
+}
+
+.row-icon--emoji {
+  font-size: 13px;
+  line-height: 1;
+}

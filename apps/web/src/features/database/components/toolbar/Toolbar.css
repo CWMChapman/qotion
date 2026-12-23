@@ -1,0 +1,146 @@
+/* Search box, New button, and filter/sort chips. Tab styles are in ViewTabs.css.
+   Colours only through tokens. */
+.view-tabs {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-self: stretch;
+}
+
+.view-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.search-anchor {
+  display: inline-flex;
+  align-items: center;
+}
+
+.search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 160px;
+  height: 32px;
+  overflow: hidden;
+  color: var(--text-3);
+  animation: search-grow 150ms ease-out;
+}
+
+@keyframes search-grow {
+  from {
+    width: 0;
+  }
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.new-btn {
+  display: inline-flex;
+  margin-left: 6px;
+  height: 28px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+.new-main {
+  padding: 0 10px;
+  color: var(--on-accent);
+}
+
+.new-main:hover {
+  background: var(--primary-hover-bg);
+}
+
+/* filter / sort bar */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  padding-bottom: 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 32px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: var(--hover);
+}
+
+.chip.active {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.chip svg {
+  flex: none;
+}
+
+.chip-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  color: var(--text-3);
+}
+
+.chip-add:hover {
+  background: var(--hover);
+}
+
+/* Phone: while searching, the view pill shrinks to its icon so the box fits beside the tools. */
+@media (width <= 768px) {
+  .database .view-bar:has(.search-anchor) :is(.view-pill-name, .view-pill > svg:last-child) {
+    display: none;
+  }
+
+  /* Icon only, it still needs a thumb-sized target. */
+  .database .view-bar:has(.search-anchor) .view-pill {
+    justify-content: center;
+    min-width: 44px;
+  }
+
+  /* The strip keeps the pill's room (44px less its 8px outdent), or the tools cover its right edge. */
+  .database .view-bar:has(.search-anchor) .view-tabs {
+    flex: 1 0 36px;
+  }
+
+  .database .view-bar .search-box {
+    width: clamp(48px, calc(100vw - 306px), 160px);
+  }
+}
+
+.filter-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border-strong);
+  margin: 0 4px;
+}

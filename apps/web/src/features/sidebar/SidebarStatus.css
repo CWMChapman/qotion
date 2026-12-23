@@ -1,0 +1,58 @@
+/* Sidebar states: the Trash drop target, the load error row and the first-load skeleton. */
+.sb-item.sb-trash-drop {
+  background: var(--hover-strong);
+  outline: 2px solid var(--editing-ring);
+}
+
+.sb-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 8px 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--hover);
+  color: var(--danger-hover-text);
+  font-size: 12px;
+}
+
+.sb-error .sb-text {
+  white-space: normal;
+}
+
+.sb-retry {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.sb-retry:hover {
+  background: var(--hover-strong);
+}
+
+.sb-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px;
+}
+
+.sb-skeleton span {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--hover-strong);
+}
+
+.sb-skeleton span:nth-child(1) {
+  width: 40%;
+}
+
+.sb-skeleton span:nth-child(2) {
+  width: 75%;
+}
+
+.sb-skeleton span:nth-child(3) {
+  width: 60%;
+}

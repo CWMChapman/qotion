@@ -1,0 +1,307 @@
+/* Settings → Members tab & invite dialog. Colours only through tokens. */
+.members-tab__section {
+  margin-top: 32px;
+}
+
+.members-tab__subheading {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.invite-dialog__primary {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.invite-dialog__primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.invite-dialog__primary:hover:not(:disabled) {
+  background: var(--primary-hover-bg);
+}
+
+.members-tab__personal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.members-tab__personal p {
+  margin: 0;
+}
+
+.members-tab__personal button {
+  margin-left: auto;
+}
+
+.members-tab__toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.members-tab__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.members-tab__section .members-tab__list {
+  border-top: 0;
+}
+
+.members-tab__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.members-tab__identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.members-tab__avatar.my-account__avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.members-tab__row:has(.members-tab__manual) {
+  flex-wrap: wrap;
+}
+
+.members-tab__manual {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-3);
+}
+
+.members-tab__manual-row {
+  display: flex;
+  gap: 8px;
+}
+
+.members-tab__manual-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.members-tab__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.members-tab__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.members-tab__self-tag {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.members-tab__email {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-3);
+}
+
+.members-tab__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.invite-dialog__select,
+.invite-dialog__input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.members-tab__role-badge {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.members-tab__danger-btn {
+  color: var(--danger-hover-text);
+}
+
+.members-tab__empty {
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.invite-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--modal-backdrop);
+}
+
+.invite-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+
+.invite-dialog__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.invite-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.invite-dialog__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.invite-dialog__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.invite-dialog__teams {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.invite-dialog__link-row {
+  display: flex;
+  gap: 8px;
+}
+
+.invite-dialog__link-row .invite-dialog__input {
+  flex: 1;
+}
+
+.invite-dialog__notice {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.invite-dialog__error {
+  margin: 0;
+  color: var(--danger-hover-text);
+  font-size: 13px;
+}
+
+.invite-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+@media (width <= 768px) {
+  .members-tab__invite-btn,
+  .members-tab__personal button,
+  .members-tab__toast button,
+  .members-tab__controls button {
+    min-height: 44px;
+  }
+
+  /* Identity above a full-width role select; Leave or Remove on its own row. */
+  .members-tab__row,
+  .members-tab__controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .members-tab__name,
+  .members-tab__email {
+    overflow-wrap: anywhere;
+  }
+
+  .members-tab__role-select {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* A static role stays on the name's line; Leave or Remove still gets its own row. */
+  .members-tab__row:has(.members-tab__role-badge) {
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  .members-tab__row:has(.members-tab__role-badge) .members-tab__identity {
+    flex: 1;
+  }
+
+  .members-tab__row:has(.members-tab__role-badge) .members-tab__controls {
+    display: contents;
+  }
+
+  .members-tab__row:has(.members-tab__role-badge) .members-tab__controls button {
+    flex-basis: 100%;
+  }
+}

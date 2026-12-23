@@ -1,0 +1,64 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Supply-chain: only install versions at least 7 days old (minutes).
+minimumReleaseAge: 10080
+# Already in the lockfile before the age gate landed; excluded so no locked version changes
+#. Drop entries once they are older than 7 days.
+minimumReleaseAgeExclude:
+  - vite@8.4.2
+  - "@babel/runtime@7.29.17"
+  - "@blocknote/core@0.57.1"
+  - "@blocknote/mantine@0.57.1"
+  - "@blocknote/react@0.57.1"
+  - "@blocknote/server-util@0.57.1"
+  - "@rolldown/binding-android-arm-eabi@1.4.0"
+  - "@rolldown/binding-android-arm64@1.4.0"
+  - "@rolldown/binding-darwin-arm64@1.4.0"
+  - "@rolldown/binding-darwin-x64@1.4.0"
+  - "@rolldown/binding-freebsd-x64@1.4.0"
+  - "@rolldown/binding-linux-arm-gnueabihf@1.4.0"
+  - "@rolldown/binding-linux-arm64-gnu@1.4.0"
+  - "@rolldown/binding-linux-arm64-musl@1.4.0"
+  - "@rolldown/binding-linux-ppc64-gnu@1.4.0"
+  - "@rolldown/binding-linux-s390x-gnu@1.4.0"
+  - "@rolldown/binding-linux-x64-gnu@1.4.0"
+  - "@rolldown/binding-linux-x64-musl@1.4.0"
+  - "@rolldown/binding-openharmony-arm64@1.4.0"
+  - "@rolldown/binding-wasm32-wasi@1.4.0"
+  - "@rolldown/binding-win32-arm64-msvc@1.4.0"
+  - "@rolldown/binding-win32-x64-msvc@1.4.0"
+  - "@shikijs/types@4.6.1"
+  - "@tiptap/core@3.35.2"
+  - "@tiptap/extension-bold@3.35.2"
+  - "@tiptap/extension-bubble-menu@3.35.2"
+  - "@tiptap/extension-code@3.35.2"
+  - "@tiptap/extension-floating-menu@3.35.2"
+  - "@tiptap/extension-italic@3.35.2"
+  - "@tiptap/extension-strike@3.35.2"
+  - "@tiptap/extension-text@3.35.2"
+  - "@tiptap/extension-underline@3.35.2"
+  - "@tiptap/extensions@3.35.2"
+  - "@tiptap/pm@3.35.2"
+  - "@tiptap/react@3.35.2"
+  - "@vitejs/plugin-react@6.3.1"
+  - "prosemirror-changeset@2.4.7"
+  - "prosemirror-history@1.5.3"
+  - "prosemirror-transform@1.12.8"
+  - "prosemirror-view@1.44.2"
+  - "rolldown@1.4.0"
+  - "tabbable@6.5.3"
+  - "tinyexec@1.5.1"
+
+# pnpm 12 reads these from here, not from .npmrc (see docs/toolchain.md).
+saveExact: true
+engineStrict: true
+
+# Only packages whose install script is needed run it.
+allowBuilds:
+  esbuild: true
+  sharp: true
+  # Pulled in by @better-auth/cli (dev only, schema generation); their install scripts are not needed.
+  "@prisma/client": false
+  better-sqlite3: false

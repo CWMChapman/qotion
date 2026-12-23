@@ -1,0 +1,78 @@
+# Runs a published Qotion release with Postgres. Attached to every GitHub release; steps are in docs/ops/install.md.
+# Settings and secrets come from the .env file next to this one. Ports bind to this computer only.
+name: qotion
+
+services:
+  db:
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_USER: tn
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run the setup command first}
+      POSTGRES_DB: tn
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tn -d tn"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks:
+      - qotion
+    restart: unless-stopped
+
+  app:
+    image: ghcr.io/fastestdevalive/qotion:0.0.1
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      TN_VERSION: 0.0.1
+      DATABASE_URL: postgres://tn:${POSTGRES_PASSWORD:?run the setup command first}@db:5432/tn
+      NODE_ENV: production
+      # Set APP_URL in .env for any other address; it must then be https.
+      APP_URL: ${APP_URL:-http://localhost:${APP_PORT:-3000}}
+      HOST: 0.0.0.0
+      PORT: "3000"
+      # Allows the plain-http localhost address: safe because the port below is published on 127.0.0.1 only.
+      LOCAL_RELEASE: "1"
+      API_DOCS: "off"
+      WEB_DIST_DIR: /app/web
+      STORAGE: local:/app/.data/files
+      # Must equal the network gateway below.
+      TRUST_PROXY: ${QOTION_NET:-10.213.47}.1
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/readyz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    read_only: true
+    tmpfs:
+      - /tmp
+    volumes:
+      - appdata:/app/.data
+      # Uploaded files: a Docker volume, or a folder of yours when QOTION_FILES_DIR is set.
+      - ${QOTION_FILES_DIR:-files}:/app/.data/files
+    networks:
+      - qotion
+    restart: unless-stopped
+
+networks:
+  qotion:
+    # Set QOTION_NET (the first three numbers) in .env if this range is already in use.
+    ipam:
+      config:
+        - subnet: ${QOTION_NET:-10.213.47}.0/24
+          gateway: ${QOTION_NET:-10.213.47}.1
+
+volumes:
+  pgdata:
+  appdata:
+  files:

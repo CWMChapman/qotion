@@ -1,0 +1,29 @@
+{
+  "update": "AQvvxp4WAAcBDmRvY3VtZW50LXN0b3JlAwpibG9ja0dyb3VwBwDvxp4WAAMOYmxvY2tDb250YWluZXIHAO/GnhYBAwlwYXJhZ3JhcGgHAO/GnhYCBgYA78aeFgMEbGluax57ImhyZWYiOiJqYXZhc2NyaXB0OmFsZXJ0KDEpIn2E78aeFgQIQ2xpY2sgbWWG78aeFgwEbGluawRudWxsKADvxp4WAg9iYWNrZ3JvdW5kQ29sb3IBdwdkZWZhdWx0KADvxp4WAgl0ZXh0Q29sb3IBdwdkZWZhdWx0KADvxp4WAg10ZXh0QWxpZ25tZW50AXcEbGVmdCgA78aeFgECaWQBdwZoLWpzLTEA",
+  "blocks": [
+    {
+      "id": "h-js-1",
+      "type": "paragraph",
+      "props": {
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+      },
+      "content": [
+        {
+          "type": "link",
+          "href": "javascript:alert(1)",
+          "content": [
+            {
+              "type": "text",
+              "text": "Click me",
+              "styles": {}
+            }
+          ]
+        }
+      ],
+      "children": []
+    }
+  ],
+  "markdown": "[Click me]()\n"
+}

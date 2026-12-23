@@ -1,0 +1,82 @@
+{
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "one\ntwo",
+          "styles": {}
+        }
+      ]
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p1"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "one"
+                      }
+                    ]
+                  },
+                  {
+                    "nodeName": "hardBreak",
+                    "children": []
+                  },
+                  {
+                    "delta": [
+                      {
+                        "insert": "two"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "p1",
+      "text": "one two",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 3,
+          "kind": "text",
+          "refIndex": 0
+        },
+        {
+          "start": 3,
+          "length": 1,
+          "kind": "break",
+          "refIndex": 1
+        },
+        {
+          "start": 4,
+          "length": 3,
+          "kind": "text",
+          "refIndex": 2
+        }
+      ]
+    }
+  ]
+}

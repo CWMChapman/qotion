@@ -1,0 +1,92 @@
+.delete-workspace__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--modal-backdrop);
+}
+
+.delete-workspace__card {
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+
+.delete-workspace__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.delete-workspace__text {
+  margin: 0 0 14px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.delete-workspace__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.delete-workspace__label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.delete-workspace__input {
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.delete-workspace__input:focus {
+  border-color: var(--accent-border);
+  outline: 2px solid var(--input-focus-ring);
+}
+
+.delete-workspace__error {
+  margin: 0;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.delete-workspace__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.delete-workspace__btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.delete-workspace__btn:disabled {
+  opacity: 0.4;
+}
+
+.delete-workspace__confirm {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--bg);
+}

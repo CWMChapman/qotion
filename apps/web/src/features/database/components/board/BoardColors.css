@@ -1,0 +1,204 @@
+/* Board colouring, card sizes and drag states. Colours come from the --board-<color>-* tokens. */
+.board-column--default {
+  --tone-column: var(--board-default-column);
+  --tone-pill-bg: var(--board-default-pill-bg);
+  --tone-pill-fg: var(--board-default-pill-fg);
+  --tone-card: var(--board-default-card);
+  --tone-ring: var(--board-default-ring);
+  --tone-text: var(--board-default-text);
+}
+
+.board-column--gray {
+  --tone-column: var(--board-gray-column);
+  --tone-pill-bg: var(--board-gray-pill-bg);
+  --tone-pill-fg: var(--board-gray-pill-fg);
+  --tone-card: var(--board-gray-card);
+  --tone-ring: var(--board-gray-ring);
+  --tone-text: var(--board-gray-text);
+}
+
+.board-column--brown {
+  --tone-column: var(--board-brown-column);
+  --tone-pill-bg: var(--board-brown-pill-bg);
+  --tone-pill-fg: var(--board-brown-pill-fg);
+  --tone-card: var(--board-brown-card);
+  --tone-ring: var(--board-brown-ring);
+  --tone-text: var(--board-brown-text);
+}
+
+.board-column--orange {
+  --tone-column: var(--board-orange-column);
+  --tone-pill-bg: var(--board-orange-pill-bg);
+  --tone-pill-fg: var(--board-orange-pill-fg);
+  --tone-card: var(--board-orange-card);
+  --tone-ring: var(--board-orange-ring);
+  --tone-text: var(--board-orange-text);
+}
+
+.board-column--yellow {
+  --tone-column: var(--board-yellow-column);
+  --tone-pill-bg: var(--board-yellow-pill-bg);
+  --tone-pill-fg: var(--board-yellow-pill-fg);
+  --tone-card: var(--board-yellow-card);
+  --tone-ring: var(--board-yellow-ring);
+  --tone-text: var(--board-yellow-text);
+}
+
+.board-column--green {
+  --tone-column: var(--board-green-column);
+  --tone-pill-bg: var(--board-green-pill-bg);
+  --tone-pill-fg: var(--board-green-pill-fg);
+  --tone-card: var(--board-green-card);
+  --tone-ring: var(--board-green-ring);
+  --tone-text: var(--board-green-text);
+}
+
+.board-column--blue {
+  --tone-column: var(--board-blue-column);
+  --tone-pill-bg: var(--board-blue-pill-bg);
+  --tone-pill-fg: var(--board-blue-pill-fg);
+  --tone-card: var(--board-blue-card);
+  --tone-ring: var(--board-blue-ring);
+  --tone-text: var(--board-blue-text);
+}
+
+.board-column--purple {
+  --tone-column: var(--board-purple-column);
+  --tone-pill-bg: var(--board-purple-pill-bg);
+  --tone-pill-fg: var(--board-purple-pill-fg);
+  --tone-card: var(--board-purple-card);
+  --tone-ring: var(--board-purple-ring);
+  --tone-text: var(--board-purple-text);
+}
+
+.board-column--pink {
+  --tone-column: var(--board-pink-column);
+  --tone-pill-bg: var(--board-pink-pill-bg);
+  --tone-pill-fg: var(--board-pink-pill-fg);
+  --tone-card: var(--board-pink-card);
+  --tone-ring: var(--board-pink-ring);
+  --tone-text: var(--board-pink-text);
+}
+
+.board-column--red {
+  --tone-column: var(--board-red-column);
+  --tone-pill-bg: var(--board-red-pill-bg);
+  --tone-pill-fg: var(--board-red-pill-fg);
+  --tone-card: var(--board-red-card);
+  --tone-ring: var(--board-red-ring);
+  --tone-text: var(--board-red-text);
+}
+
+/* The lifted copy that follows the finger. */
+.b-ghost {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.b-ghost .b-card {
+  box-shadow: var(--shadow-pop);
+  transform: scale(1.02);
+}
+
+.colored .b-col,
+.colored.b-ghost {
+  --column-tint: var(--tone-column);
+}
+
+.colored .b-col {
+  border-radius: 10px;
+}
+
+.colored .b-head .pill {
+  height: 20px;
+  border-radius: 4px;
+  background: var(--tone-pill-bg);
+  color: var(--tone-pill-fg);
+  font-weight: 500;
+}
+
+.colored .b-col .b-count {
+  color: var(--tone-text);
+}
+
+.colored .b-card {
+  background: var(--tone-card);
+}
+
+.colored .b-card:not(.is-peeked) {
+  box-shadow: var(--board-card-shadow), 0 0 0 1px var(--tone-ring);
+}
+
+.colored .b-card:hover {
+  background: var(--tone-card);
+  filter: var(--board-card-hover-filter);
+}
+
+.colored .b-new {
+  height: 40px;
+  border-radius: 10px;
+  color: var(--tone-text);
+  box-shadow: inset 0 0 0 1px var(--tone-ring);
+}
+
+.colored .b-new:hover {
+  background: var(--hover);
+}
+
+/* Card size: column width (cards are the column less its padding) and preview height. */
+.board.size-small .b-col {
+  width: 220px;
+}
+
+.board.size-large .b-col {
+  width: 340px;
+}
+
+.size-small .b-preview {
+  height: 96px;
+}
+
+.size-large .b-preview {
+  height: 200px;
+}
+
+/* Drag: the target column is outlined, a line marks the gap. */
+.b-col.drop-target {
+  box-shadow: inset 0 0 0 2px var(--drop-target-ring);
+}
+
+.colored .b-col.drop-target {
+  box-shadow: inset 0 0 0 2px var(--tone-ring);
+}
+
+.b-card.drop-before::before,
+.b-card.drop-after::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+.b-card.drop-before::before {
+  top: -5px;
+}
+
+.b-card.drop-after::after {
+  bottom: -5px;
+}
+
+.view-board.is-touch-dragging {
+  scroll-snap-type: none;
+}
+
+@media (width <= 768px) {
+  /* [class] ties the specificity of the card-size rules above, so a phone ignores them. */
+  .board[class] .b-col {
+    width: max(85vw, 260px);
+    scroll-snap-align: start;
+  }
+}

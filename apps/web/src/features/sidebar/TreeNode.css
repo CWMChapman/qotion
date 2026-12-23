@@ -1,0 +1,174 @@
+/* One page row: icon slot, title, inline rename field. */
+.sb-page {
+  position: relative;
+}
+
+/* Notion: icon slot at 17 + 8 per level; rows stay full width. */
+.sidebar .sb-item.sb-page {
+  padding-left: calc(9px + var(--sb-depth, 0) * 8px);
+  font-weight: 400;
+}
+
+.sidebar .sb-item.sb-page:not(.sb-view) {
+  margin-bottom: 1px;
+}
+
+.sb-page .sb-link {
+  gap: 9px;
+}
+
+.sb-emoji {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.sb-rename {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  outline: 2px solid var(--editing-ring);
+}
+
+/* Row actions float over the right edge, so the title keeps the full width. */
+.sb-row-actions {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sb-page:hover .sb-row-actions,
+.sb-page:focus-within .sb-row-actions,
+.sb-row-actions.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* With a pointer the buttons sit 8px in, and the title ellipsizes before them. */
+@media (hover: hover) and (width > 768px) {
+  .sb-row-actions {
+    right: 8px;
+  }
+
+  .sb-row-actions .icon-btn {
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0;
+  }
+
+  .sb-page:hover:has(.sb-row-actions) .sb-link,
+  .sb-page:focus-within:has(.sb-row-actions) .sb-link,
+  .sb-page:has(.sb-row-actions.open) .sb-link {
+    margin-right: 46px;
+  }
+
+  .sb-page[data-favorite-id]:hover .sb-link,
+  .sb-page[data-favorite-id]:focus-within .sb-link,
+  .sb-page[data-favorite-id]:has(.sb-row-actions.open) .sb-link {
+    margin-right: 24px;
+  }
+}
+
+@media (hover: none) {
+  .sb-row-actions {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* A wide touch screen keeps the page chevron before the icon, so view rows and leaf pages reserve its slot. */
+.sidebar .sb-view-spacer {
+  display: none;
+}
+
+@media (hover: none) and (width > 768px) {
+  .sidebar .sb-view-spacer {
+    display: block;
+  }
+}
+
+.sb-empty {
+  padding: 4px 8px 4px calc(24px + var(--sb-depth, 0) * 8px);
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+/* Where a dragged page would land: a line between rows, or a tint on the new parent. */
+.sb-row--drop-before::before,
+.sb-row--drop-after::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.sb-row--drop-before::before {
+  top: -1px;
+}
+
+.sb-row--drop-after::after {
+  bottom: -1px;
+}
+
+.sb-row--drop-inside,
+.sb-row--drop-inside:hover {
+  background: var(--drop-target-bg);
+  box-shadow: inset 0 0 0 1px var(--drop-target-ring);
+}
+
+/* Touch drawer: one "…" per row (plus "+" on the open page). */
+@media (width <= 768px) {
+  /* Wide enough that its 44px hit area stops short of the row link beside it. */
+  .sidebar .sb-toggle {
+    width: 24px;
+    margin-right: 0;
+  }
+
+  .sidebar button.sb-toggle {
+    position: relative;
+    z-index: 1;
+    height: 44px;
+  }
+
+  .sidebar button.sb-toggle::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: -6px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .sidebar .sb-row-actions {
+    position: static;
+    gap: 4px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (hover: none) {
+  .sidebar .sb-page {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}

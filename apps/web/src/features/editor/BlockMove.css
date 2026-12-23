@@ -1,0 +1,17 @@
+/* "Move to" while it cannot run (offline, a database in the selection). */
+.block-commands__item[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.block-commands__item[aria-disabled="true"] .block-menu__shortcut {
+  max-width: 130px;
+  white-space: normal;
+  text-align: right;
+}
+
+.block-move__reason {
+  margin-left: auto;
+  font-size: 12px;
+  text-align: right;
+}

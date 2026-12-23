@@ -1,0 +1,230 @@
+{
+  "blocks": [
+    {
+      "id": "t1",
+      "type": "table",
+      "content": {
+        "type": "tableContent",
+        "headerRows": 1,
+        "rows": [
+          {
+            "cells": [
+              [
+                {
+                  "type": "text",
+                  "text": "Name",
+                  "styles": {}
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "Owner",
+                  "styles": {}
+                }
+              ]
+            ]
+          },
+          {
+            "cells": [
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": "Ask ",
+                  "styles": {}
+                },
+                {
+                  "type": "mention",
+                  "props": {
+                    "userId": "01950000-0000-7000-8000-000000000001"
+                  }
+                },
+                {
+                  "type": "text",
+                  "text": " now",
+                  "styles": {}
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "t1"
+            },
+            "children": [
+              {
+                "nodeName": "table",
+                "children": [
+                  {
+                    "nodeName": "tableRow",
+                    "children": [
+                      {
+                        "nodeName": "tableHeader",
+                        "children": [
+                          {
+                            "nodeName": "tableParagraph",
+                            "children": [
+                              {
+                                "delta": [
+                                  {
+                                    "insert": "Name"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "nodeName": "tableHeader",
+                        "children": [
+                          {
+                            "nodeName": "tableParagraph",
+                            "children": [
+                              {
+                                "delta": [
+                                  {
+                                    "insert": "Owner"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "nodeName": "tableRow",
+                    "children": [
+                      {
+                        "nodeName": "tableCell",
+                        "children": [
+                          {
+                            "nodeName": "tableParagraph",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "nodeName": "tableCell",
+                        "children": [
+                          {
+                            "nodeName": "tableParagraph",
+                            "children": [
+                              {
+                                "delta": [
+                                  {
+                                    "insert": "Ask "
+                                  }
+                                ]
+                              },
+                              {
+                                "nodeName": "mention",
+                                "attributes": {
+                                  "userId": "01950000-0000-7000-8000-000000000001"
+                                },
+                                "children": []
+                              },
+                              {
+                                "delta": [
+                                  {
+                                    "insert": " now"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "t1",
+      "text": "",
+      "nonText": true,
+      "runs": []
+    },
+    {
+      "blockId": "t1",
+      "cell": 0,
+      "text": "Name",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 4,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    },
+    {
+      "blockId": "t1",
+      "cell": 1,
+      "text": "Owner",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 5,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    },
+    {
+      "blockId": "t1",
+      "cell": 2,
+      "text": "",
+      "nonText": false,
+      "runs": []
+    },
+    {
+      "blockId": "t1",
+      "cell": 3,
+      "text": "Ask ￼ now",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 4,
+          "kind": "text",
+          "refIndex": 0
+        },
+        {
+          "start": 4,
+          "length": 1,
+          "kind": "atom",
+          "refIndex": 1
+        },
+        {
+          "start": 5,
+          "length": 4,
+          "kind": "text",
+          "refIndex": 2
+        }
+      ]
+    }
+  ]
+}

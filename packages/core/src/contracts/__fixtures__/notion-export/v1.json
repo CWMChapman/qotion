@@ -1,0 +1,36 @@
+[
+  {
+    "v": 1,
+    "source": "fixture",
+    "database": { "id": "5a1c0de0000040008000000000000001", "title": "Event Planner", "description": "One row = one event." },
+    "properties": [
+      { "name": "Event", "type": "title", "notionType": "title" },
+      {
+        "name": "Category",
+        "type": "select",
+        "notionType": "select",
+        "options": [{ "name": "Workshop", "color": "red" }, { "name": "Talk", "color": "blue" }]
+      }
+    ],
+    "views": [{ "id": "00000000-0000-4000-8000-000000000101", "name": "Default view", "type": "table", "visible": ["Event", "Category"], "widths": { "Event": 400 } }],
+    "rows": [
+      {
+        "id": "58fb676af0f446b58e576e1422aedb02",
+        "createdTime": "2026-10-01T09:30:00.000Z",
+        "props": {
+          "Event": { "type": "rich_text", "spans": [{ "text": "Opening night" }] },
+          "Category": { "type": "option", "name": "Workshop" }
+        }
+      }
+    ],
+    "bodies": {
+      "58fb676af0f446b58e576e1422aedb02": [
+        { "type": "paragraph", "content": [{ "type": "text", "text": "Agenda goes here" }] },
+        {
+          "type": "image",
+          "image": { "kind": "notion-hosted", "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/x/cover.png", "notionBlockId": "5f1c0a2b3d4e", "caption": "Cover" }
+        }
+      ]
+    }
+  }
+]

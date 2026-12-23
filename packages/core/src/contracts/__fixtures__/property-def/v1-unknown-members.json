@@ -1,0 +1,36 @@
+[
+  {
+    "v": 1,
+    "id": "0b9e3c4a-5d61-4e2f-8a7b-1c2d3e4f5a60",
+    "name": "Assignee",
+    "type": "person",
+    "config": { "limit": 1 }
+  },
+  {
+    "v": 1,
+    "id": "754a3bed-846b-80af-8ad7-bf6b81d5d1bd",
+    "name": "Venue",
+    "type": "select",
+    "config": {
+      "options": [
+        { "id": "7d939f6b-be67-8f51-9fe9-059575fc53fb", "name": "Maple Hall", "color": "teal" },
+        { "id": "fe24ae44-d165-8aee-9c1c-33b28b68f3b4", "name": "River Room", "color": "gray" }
+      ]
+    }
+  },
+  {
+    "v": 1,
+    "id": "112bd22a-7832-8573-a203-23d59e4e88c6",
+    "name": "Invites",
+    "type": "number",
+    "config": { "format": "euro" }
+  },
+  {
+    "v": 1,
+    "id": "afa1bf48-9c43-8146-b344-e84ad64d9658",
+    "name": "Event",
+    "type": "title",
+    "config": {},
+    "description": "added by a newer release"
+  }
+]

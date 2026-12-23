@@ -1,0 +1,210 @@
+[
+  {
+    "id": "b-paragraph",
+    "type": "paragraph",
+    "content": [
+      {
+        "type": "text",
+        "text": "Text",
+        "styles": {}
+      }
+    ],
+    "children": []
+  },
+  {
+    "id": "b-heading",
+    "type": "heading",
+    "content": [
+      {
+        "type": "text",
+        "text": "Text",
+        "styles": {}
+      }
+    ],
+    "children": [],
+    "props": {
+      "level": 2
+    }
+  },
+  {
+    "id": "b-quote",
+    "type": "quote",
+    "content": [
+      {
+        "type": "text",
+        "text": "Text",
+        "styles": {}
+      }
+    ],
+    "children": []
+  },
+  {
+    "id": "b-bullet",
+    "type": "bulletListItem",
+    "content": [
+      {
+        "type": "text",
+        "text": "Text",
+        "styles": {}
+      }
+    ],
+    "children": []
+  },
+  {
+    "id": "b-numbered",
+    "type": "numberedListItem",
+    "content": [
+      {
+        "type": "text",
+        "text": "Text",
+        "styles": {}
+      }
+    ],
+    "children": []
+  },
+  {
+    "id": "b-check",
+    "type": "checkListItem",
+    "content": [
+      {
+        "type": "text",
+        "text": "Text",
+        "styles": {}
+      }
+    ],
+    "children": [],
+    "props": {
+      "checked": true
+    }
+  },
+  {
+    "id": "b-toggle",
+    "type": "toggleListItem",
+    "content": [
+      {
+        "type": "text",
+        "text": "Toggle",
+        "styles": {
+          "bold": true,
+          "textColor": "red"
+        }
+      }
+    ],
+    "children": [
+      {
+        "id": "b-nested",
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "link",
+            "href": "https://example.com",
+            "content": [
+              {
+                "type": "text",
+                "text": "link",
+                "styles": {
+                  "underline": true
+                }
+              }
+            ]
+          },
+          {
+            "type": "mention",
+            "props": {
+              "userId": "01950000-0000-7000-8000-000000000001"
+            }
+          }
+        ],
+        "children": []
+      }
+    ]
+  },
+  {
+    "id": "b-code",
+    "type": "codeBlock",
+    "props": {
+      "language": "ts"
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "const x = 1;",
+        "styles": {}
+      }
+    ],
+    "children": []
+  },
+  {
+    "id": "b-divider",
+    "type": "divider",
+    "children": []
+  },
+  {
+    "id": "b-table",
+    "type": "table",
+    "content": {
+      "type": "tableContent",
+      "rows": [
+        {
+          "cells": [
+            [
+              {
+                "type": "text",
+                "text": "a",
+                "styles": {}
+              }
+            ],
+            [
+              {
+                "type": "text",
+                "text": "b",
+                "styles": {}
+              }
+            ]
+          ]
+        },
+        {
+          "cells": [
+            [
+              {
+                "type": "text",
+                "text": "c",
+                "styles": {}
+              }
+            ],
+            []
+          ]
+        }
+      ]
+    },
+    "children": []
+  },
+  {
+    "id": "b-image",
+    "type": "image",
+    "props": {
+      "url": "/api/v1/files/01950000-0000-7000-8000-000000000040",
+      "caption": "A diagram",
+      "previewWidth": 512
+    },
+    "children": []
+  },
+  {
+    "id": "b-file",
+    "type": "file",
+    "props": {
+      "url": "https://example.com/a.pdf",
+      "name": "a.pdf"
+    },
+    "children": []
+  },
+  {
+    "id": "b-db",
+    "type": "databaseView",
+    "props": {
+      "databaseId": "01950000-0000-7000-8000-000000000031",
+      "viewId": "01950000-0000-7000-8000-000000000021"
+    },
+    "children": []
+  }
+]

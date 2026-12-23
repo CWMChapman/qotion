@@ -1,0 +1,13 @@
+/* The folded discussion of a row on a phone (RowDiscussion), in the peek and on its page. */
+@media (width <= 768px) {
+  .peek-comments__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    color: var(--text-3);
+    font-size: 16px;
+    text-align: left;
+  }
+}

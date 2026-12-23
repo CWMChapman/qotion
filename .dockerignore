@@ -1,0 +1,13 @@
+.env*
+**/client_secret*.json
+**/*firebase-adminsdk*.json
+**/google-services.json
+!.env.example
+.data
+data
+.git
+**/node_modules
+**/dist
+scripts/notion-raw
+test-results
+playwright-report

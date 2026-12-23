@@ -1,0 +1,36 @@
+{
+  "manifest_version": "0.3",
+  "name": "qotion",
+  "display_name": "Qotion",
+  "description": "Lets Claude read and update your Qotion pages.",
+  "long_description": "Connects Claude Desktop to your team's Qotion server. After installing, paste your Qotion address (Settings → Connections in Qotion) and sign in when your browser opens.",
+  "author": { "name": "Qotion" },
+  "license": "MIT",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "${user_config.server_url}",
+        "--static-oauth-client-metadata",
+        "{\"client_name\":\"Claude Desktop\"}"
+      ],
+      "env": {}
+    }
+  },
+  "user_config": {
+    "server_url": {
+      "type": "string",
+      "title": "Qotion address",
+      "description": "Copy it from Settings → Connections in Qotion. It ends in /mcp.",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

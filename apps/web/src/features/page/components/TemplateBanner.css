@@ -1,0 +1,28 @@
+/* Notion's amber bar, centred under the top bar. */
+.template-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 6px;
+  padding: 6px 16px;
+  background: var(--pill-yellow-bg);
+  color: var(--pill-yellow-fg);
+  font-size: 13px;
+  text-align: center;
+}
+
+.template-banner__db {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (width <= 768px) {
+  .template-banner__db {
+    min-height: 44px;
+  }
+}

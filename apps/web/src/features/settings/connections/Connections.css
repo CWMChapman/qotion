@@ -1,0 +1,64 @@
+/* Settings → Connections. Rows and buttons come from SettingsControls.css; colours only through tokens. */
+.connections-tab__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--text-3);
+}
+
+.connections-tab__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.connections-tab__name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.connections-tab__meta {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.connections-tab__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.connections-tab__error {
+  margin: 0 0 8px;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.connections-tab__empty {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.connections-tab__empty p {
+  margin: 0;
+}
+
+.connections-tab__skeleton .skeleton__line:nth-child(n + 4) {
+  display: none;
+}
+
+.connections-tab__empty .connections-tab__hint {
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: 13px;
+}

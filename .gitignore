@@ -1,0 +1,24 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+# Google OAuth client download and any cloud key files.
+client_secret*.json
+*firebase-adminsdk*.json
+google-services.json
+**/dist
+# Built by apps/desktop-extension.
+apps/web/public/downloads/
+test-results
+playwright-report
+.data
+data/
+.DS_Store
+.claude/
+
+# Screenshots stay local: this repository is kept safe to publish.
+docs/screenshots/
+
+# Local agent run data, reports and private notes.
+.vitest/

@@ -1,0 +1,19 @@
+{
+  "update": "AQuf/eSoDwAHAQ5kb2N1bWVudC1zdG9yZQMKYmxvY2tHcm91cAcAn/3kqA8AAw5ibG9ja0NvbnRhaW5lcgcAn/3kqA8BAwVpbWFnZSgAn/3kqA8CDXRleHRBbGlnbm1lbnQBdwRsZWZ0KACf/eSoDwIPYmFja2dyb3VuZENvbG9yAXcHZGVmYXVsdCgAn/3kqA8CBG5hbWUBdwAoAJ/95KgPAgN1cmwBdx9odHRwOi8vZXZpbC5leGFtcGxlL3RyYWNrZXIucG5nKACf/eSoDwIHY2FwdGlvbgF3B1RyYWNrZXIoAJ/95KgPAgtzaG93UHJldmlldwF4KACf/eSoDwIMcHJldmlld1dpZHRoAX8oAJ/95KgPAQJpZAF3CGgtaHR0cC0xAA==",
+  "blocks": [
+    {
+      "id": "h-http-1",
+      "type": "image",
+      "props": {
+        "textAlignment": "left",
+        "backgroundColor": "default",
+        "name": "",
+        "url": "http://evil.example/tracker.png",
+        "caption": "Tracker",
+        "showPreview": true
+      },
+      "children": []
+    }
+  ],
+  "markdown": "<figure><img src=\"http://evil.example/tracker.png\"><figcaption>Tracker</figcaption></figure>\n"
+}

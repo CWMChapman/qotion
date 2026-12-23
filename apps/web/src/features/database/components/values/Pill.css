@@ -1,0 +1,73 @@
+/* Pill, StatusPill and status dot. Colours come from the --pill-<color>-* tokens (colors.ts PILL). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 1;
+  min-width: 0;
+  max-width: 100%;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 120%;
+  white-space: nowrap;
+}
+
+.pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-pill {
+  border-radius: 10px;
+  padding: 0 8px 0 7px;
+}
+
+.status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.pill-x {
+  display: inline-flex;
+  margin-left: 4px;
+  opacity: 0.6;
+}
+
+.pill-x:hover {
+  opacity: 1;
+}
+
+.pill--default { background: var(--pill-default-bg); color: var(--pill-default-fg); }
+.pill--gray { background: var(--pill-gray-bg); color: var(--pill-gray-fg); }
+.pill--brown { background: var(--pill-brown-bg); color: var(--pill-brown-fg); }
+.pill--orange { background: var(--pill-orange-bg); color: var(--pill-orange-fg); }
+.pill--yellow { background: var(--pill-yellow-bg); color: var(--pill-yellow-fg); }
+.pill--green { background: var(--pill-green-bg); color: var(--pill-green-fg); }
+.pill--blue { background: var(--pill-blue-bg); color: var(--pill-blue-fg); }
+.pill--purple { background: var(--pill-purple-bg); color: var(--pill-purple-fg); }
+.pill--pink { background: var(--pill-pink-bg); color: var(--pill-pink-fg); }
+.pill--red { background: var(--pill-red-bg); color: var(--pill-red-fg); }
+
+.status-dot--default { background: var(--pill-default-dot); }
+.status-dot--gray { background: var(--pill-gray-dot); }
+.status-dot--brown { background: var(--pill-brown-dot); }
+.status-dot--orange { background: var(--pill-orange-dot); }
+.status-dot--yellow { background: var(--pill-yellow-dot); }
+.status-dot--green { background: var(--pill-green-dot); }
+.status-dot--blue { background: var(--pill-blue-dot); }
+.status-dot--purple { background: var(--pill-purple-dot); }
+.status-dot--pink { background: var(--pill-pink-dot); }
+.status-dot--red { background: var(--pill-red-dot); }
+
+/* A long option wraps in the row page's property list on a phone. */
+@media (width <= 768px) {
+  .prop-value .pill {
+    height: auto;
+    min-height: 20px;
+    white-space: normal;
+  }
+}

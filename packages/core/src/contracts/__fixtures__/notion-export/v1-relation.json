@@ -1,0 +1,16 @@
+[
+  {
+    "v": 1,
+    "source": "api",
+    "database": { "id": "b41f0d3a6c1e4a0f9d2c7e5a8b9c0d1f", "title": "Projects" },
+    "properties": [
+      { "name": "Name", "type": "title", "notionType": "title" },
+      { "name": "Tasks", "type": "relation", "notionType": "relation", "relation": { "targetNotionDatabaseId": "c41f0d3a6c1e4a0f9d2c7e5a8b9c0d1f", "pairPropertyName": "Project" } }
+    ],
+    "views": [],
+    "rows": [
+      { "id": "7c1d9e0f2a3b4c5d8e9f0a1b2c3d4e60", "createdTime": "2026-10-01T09:30:00.000Z", "props": { "Name": { "type": "rich_text", "spans": [{ "text": "Launch" }] }, "Tasks": { "type": "relation", "notionPageIds": ["8c1d9e0f2a3b4c5d8e9f0a1b2c3d4e60"] } } }
+    ],
+    "bodies": {}
+  }
+]

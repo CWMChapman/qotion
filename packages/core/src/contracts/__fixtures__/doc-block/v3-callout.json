@@ -1,0 +1,9 @@
+[
+  {
+    "id": "b-callout",
+    "type": "callout",
+    "props": { "icon": "💡", "backgroundColor": "gray", "textColor": "default" },
+    "content": [{ "type": "text", "text": "Remember this", "styles": { "bold": true } }],
+    "children": [{ "id": "b-callout-child", "type": "paragraph", "content": [{ "type": "text", "text": "Inside", "styles": {} }], "children": [] }]
+  }
+]

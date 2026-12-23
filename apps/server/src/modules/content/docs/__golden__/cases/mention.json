@@ -1,0 +1,29 @@
+{
+  "update": "AQukg/S1CAAHAQ5kb2N1bWVudC1zdG9yZQMKYmxvY2tHcm91cAcApIP0tQgAAw5ibG9ja0NvbnRhaW5lcgcApIP0tQgBAwlwYXJhZ3JhcGgHAKSD9LUIAgYEAKSD9LUIAwxBc3NpZ25lZCB0byCHpIP0tQgDAwdtZW50aW9uKACkg/S1CBAGdXNlcklkAXckMDE5NTAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDAxKACkg/S1CAIPYmFja2dyb3VuZENvbG9yAXcHZGVmYXVsdCgApIP0tQgCCXRleHRDb2xvcgF3B2RlZmF1bHQoAKSD9LUIAg10ZXh0QWxpZ25tZW50AXcEbGVmdCgApIP0tQgBAmlkAXcDbS0xAA==",
+  "blocks": [
+    {
+      "id": "m-1",
+      "type": "paragraph",
+      "props": {
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Assigned to ",
+          "styles": {}
+        },
+        {
+          "type": "mention",
+          "props": {
+            "userId": "01950000-0000-7000-8000-000000000001"
+          }
+        }
+      ],
+      "children": []
+    }
+  ],
+  "markdown": "Assigned to @01950000-0000-7000-8000-000000000001\n"
+}

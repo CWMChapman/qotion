@@ -1,0 +1,70 @@
+/* "Move to" on a phone: a full-screen sheet with two-line rows. Desktop keeps PageMenu.css. */
+.sb-move-path {
+  display: none;
+}
+
+@media (width <= 768px) {
+  .sheet .sb-move-picker {
+    display: flex;
+    flex-direction: column;
+    height: calc(var(--vvh, 100dvh) - env(safe-area-inset-top, 0px) - 52px);
+  }
+
+  .sheet .sb-move-filter {
+    flex: none;
+    width: calc(100% - 32px);
+    height: 44px;
+    margin: 0 16px 8px;
+    font-size: 16px;
+  }
+
+  .sheet .sb-move-picker .menu-scroll {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overscroll-behavior: contain;
+  }
+
+  .sheet .sb-move-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-content: center;
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .sheet .sb-move-item > svg {
+    grid-row: span 2;
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .sheet .sb-move-item .sb-text,
+  .sheet .sb-move-path {
+    grid-column: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .sheet .sb-move-path {
+    display: block;
+    font-size: 13px;
+    color: var(--text-3);
+  }
+
+  .sheet .sb-move-item .sb-menu-hint {
+    grid-row: 1 / span 2;
+    grid-column: 3;
+    align-self: center;
+  }
+
+  .sheet__button.sb-move-cancel {
+    width: auto;
+    padding: 0 8px;
+    font-size: 16px;
+  }
+}

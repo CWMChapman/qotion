@@ -1,0 +1,104 @@
+/* The "New" split button's caret and the templates menu. Colours only through tokens. */
+.new-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  border-left: 1px solid color-mix(in srgb, var(--on-accent) 28%, transparent);
+  color: var(--on-accent);
+}
+
+.new-caret:hover {
+  background: var(--primary-hover-bg);
+}
+
+.tpl-menu__head {
+  padding: 6px 12px 4px;
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tpl-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.tpl-row .tpl-row__pick {
+  flex: 1;
+  min-width: 0;
+}
+
+.tpl-row__icon {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  width: 18px;
+}
+
+.tpl-row__title {
+  flex: 1;
+  overflow: hidden;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tpl-row__tag {
+  flex: none;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.tpl-row__more {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-3);
+  opacity: 0;
+}
+
+.tpl-row__more:hover {
+  background: var(--hover);
+}
+
+.tpl-row__more:focus-visible,
+.tpl-row__more[aria-expanded="true"],
+.tpl-row:hover .tpl-row__more {
+  opacity: 1;
+}
+
+.tpl-sub {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (hover: none) {
+  .tpl-row__more {
+    opacity: 1;
+  }
+}
+
+@media (width <= 768px) {
+  .database .new-caret {
+    width: 44px;
+    height: 44px;
+  }
+
+  .tpl-row .tpl-row__pick,
+  .tpl-menu > .menu-item {
+    min-height: 44px;
+  }
+
+  .tpl-row__more {
+    width: 44px;
+    height: 44px;
+  }
+}

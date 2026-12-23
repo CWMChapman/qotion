@@ -1,0 +1,32 @@
+[
+  {
+    "v": 1,
+    "kind": "range",
+    "start": {
+      "fmt": "y13",
+      "b64": "AAEC-_8x"
+    },
+    "end": {
+      "fmt": "y13",
+      "b64": "AQID_-4y"
+    },
+    "blockId": "f1a2b3c4-d5e6-47f8-9a0b-1c2d3e4f5a6b",
+    "quote": "ship it on Friday"
+  },
+  {
+    "v": 1,
+    "kind": "range",
+    "start": {
+      "fmt": "y13",
+      "b64": "AAEC-_8x"
+    },
+    "end": {
+      "fmt": "y13",
+      "b64": "AQID_-4y"
+    },
+    "blockId": "f1a2b3c4-d5e6-47f8-9a0b-1c2d3e4f5a6b",
+    "endBlockId": "a2b3c4d5-e6f7-4809-8a1b-2c3d4e5f6a7b",
+    "quote": "first line\nsecond line",
+    "quoteTruncated": true
+  }
+]

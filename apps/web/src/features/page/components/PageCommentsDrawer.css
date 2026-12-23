@@ -1,0 +1,84 @@
+/* Right-side comments drawer; full-screen sheet under the mobile breakpoint. */
+.page-comments-drawer {
+  position: fixed;
+
+  /* Starts under the top bar so its actions stay clickable; 45px is `.topbar`'s height in app/TopBar.css. */
+  top: var(--page-drawer-top, 45px);
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  width: min(360px, 100vw);
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-pop);
+}
+
+.page-comments-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-comments-drawer__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.page-comments-drawer__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.page-comments-drawer__close:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.page-comments-drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* On a phone the drawer is the content of a full sheet, which fills it so the composer can sit at the bottom. */
+@media (width <= 768px) {
+  .page-comments-drawer.page-comments-drawer--sheet {
+    position: static;
+    flex: 1 0 auto;
+    width: auto;
+    border-left: 0;
+    box-shadow: none;
+  }
+
+  .sheet--full .sheet__body:has(.page-comments-drawer--sheet) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sheet__panel:not([hidden]):has(> .page-comments-drawer--sheet) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+}
+
+/* Wide screens: the page makes room for the drawer instead of being covered. */
+@media (width > 1200px) {
+  .page:has(> .page-comments-drawer) {
+    padding-right: 360px;
+  }
+}

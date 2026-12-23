@@ -1,0 +1,80 @@
+/* Settings → General. Rows and controls come from Settings; only what is particular to this section is here. */
+.workspace-settings .settings-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  border-color: var(--border-strong);
+  font-size: 14px;
+}
+
+.workspace-settings__emoji {
+  font-size: 18px;
+  line-height: 20px;
+}
+
+.workspace-settings__no-icon {
+  display: flex;
+}
+
+.workspace-settings__no-icon,
+.workspace-settings__none {
+  color: var(--text-3);
+}
+
+.workspace-settings .settings-icon-remove {
+  height: 28px;
+}
+
+.workspace-settings__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.workspace-settings__error {
+  margin: 8px 0 0;
+  color: var(--red);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.workspace-settings__hint {
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+@media (width <= 768px) {
+  .workspace-settings .settings-icon-button,
+  .workspace-settings .settings-icon-remove {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  .workspace-settings .settings-icon-button {
+    width: 44px;
+  }
+
+  /* The icon button stays on the label's line, on the right. */
+  .workspace-settings .settings-row:has(.settings-icon-button) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .workspace-settings .settings-row:has(.settings-icon-button) > .settings-row__text {
+    flex: 1;
+  }
+
+  .workspace-settings .settings-row:has(.settings-icon-button) > .settings-row__control {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .workspace-settings__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

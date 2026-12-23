@@ -1,0 +1,29 @@
+{
+  "update": "AQv0lIerAQAHAQ5kb2N1bWVudC1zdG9yZQMKYmxvY2tHcm91cAcA9JSHqwEAAw5ibG9ja0NvbnRhaW5lcgcA9JSHqwEBAwlwYXJhZ3JhcGgHAPSUh6sBAgYEAPSUh6sBAwREdWUgh/SUh6sBAwMLZGF0ZU1lbnRpb24oAPSUh6sBCARkYXRlAXcKMjAyNi0wMy0wNSgA9JSHqwECD2JhY2tncm91bmRDb2xvcgF3B2RlZmF1bHQoAPSUh6sBAgl0ZXh0Q29sb3IBdwdkZWZhdWx0KAD0lIerAQINdGV4dEFsaWdubWVudAF3BGxlZnQoAPSUh6sBAQJpZAF3BGRtLTEA",
+  "blocks": [
+    {
+      "id": "dm-1",
+      "type": "paragraph",
+      "props": {
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Due ",
+          "styles": {}
+        },
+        {
+          "type": "dateMention",
+          "props": {
+            "date": "2026-03-05"
+          }
+        }
+      ],
+      "children": []
+    }
+  ],
+  "markdown": "Due @2026-03-05\n"
+}

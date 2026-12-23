@@ -1,0 +1,303 @@
+/* Board view. */
+.view-board {
+  overflow-x: auto;
+}
+
+.board {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px var(--pad-x) 24px;
+  width: max-content;
+  min-width: 100%;
+}
+
+.b-col {
+  flex: none;
+  width: 276px;
+  border-radius: 12px;
+  padding: 4px 8px 6px;
+  background: var(--column-tint);
+  transition: box-shadow 120ms;
+}
+
+.b-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+
+  /* Opaque (the column's tint over the page) and edge to edge, so cards pass under it. */
+  position: relative;
+  z-index: 2;
+  margin: 0 -6px;
+  padding: 0 8px;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(var(--column-tint), var(--column-tint)), var(--bg);
+}
+
+.b-count {
+  font-weight: 500;
+}
+
+.b-head-actions {
+  margin-left: auto;
+  display: none;
+}
+
+.b-col:hover .b-head-actions {
+  display: inline-flex;
+}
+
+.b-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.b-card {
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  transition: background 20ms ease-in;
+  scroll-margin: 48px 0 8px; /* clear of the stuck column heading */
+}
+
+.b-card.is-peeked {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--accent), var(--shadow-card);
+}
+
+.b-card:focus-visible {
+  outline: 2px solid var(--drop-target-ring);
+  outline-offset: 1px;
+}
+
+.b-card:hover {
+  background: var(--card-hover-bg);
+}
+
+.b-card.dragging {
+  opacity: 0.4;
+}
+
+.b-card-head {
+  display: flex;
+  align-items: flex-start;
+  padding: 9px 10px;
+}
+
+.b-card-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-3);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.b-card-menu:focus-visible {
+  opacity: 1;
+}
+
+.b-card-menu:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.b-card:hover .b-card-menu {
+  opacity: 1;
+}
+
+.b-title {
+  display: flex;
+  align-items: flex-start;
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* The icon takes the title's first line (15px x 1.45) and is centred in it. */
+.b-title .row-icon {
+  height: calc(15px * 1.45);
+  line-height: calc(15px * 1.45);
+}
+
+.b-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.b-title .row-title-input {
+  width: 100%;
+}
+
+.b-props {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: -3px;
+  padding: 0 10px 10px;
+}
+
+.b-props:empty {
+  display: none;
+}
+
+/* Compact layout: the properties sit inline after the title. */
+.compact .b-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.compact .b-preview {
+  flex: 1 0 100%;
+}
+
+.compact .b-props {
+  flex-flow: row wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0 10px 0 0;
+}
+
+.b-prop {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12px;
+}
+
+.b-prop .pill {
+  height: 18px;
+  font-size: 12px;
+  padding: 0 6px;
+}
+
+.b-prop .status-pill {
+  padding: 0 7px 0 6px;
+}
+
+.b-date,
+.b-number,
+.b-text,
+.b-url {
+  color: var(--text-2);
+}
+
+.card-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.card-check .checkbox {
+  width: 14px;
+  height: 14px;
+}
+
+.b-new {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.b-new:hover {
+  background: var(--hover);
+}
+
+.board-column--default { --column-tint: var(--pill-default-column); }
+.board-column--gray { --column-tint: var(--pill-gray-column); }
+.board-column--brown { --column-tint: var(--pill-brown-column); }
+.board-column--orange { --column-tint: var(--pill-orange-column); }
+.board-column--yellow { --column-tint: var(--pill-yellow-column); }
+.board-column--green { --column-tint: var(--pill-green-column); }
+.board-column--blue { --column-tint: var(--pill-blue-column); }
+.board-column--purple { --column-tint: var(--pill-purple-column); }
+.board-column--pink { --column-tint: var(--pill-pink-column); }
+.board-column--red { --column-tint: var(--pill-red-column); }
+
+/* Color columns off: every column takes the neutral tint, whatever its option colour. */
+.board:not(.colored) .b-col { --column-tint: var(--pill-default-column); }
+
+.board-column--default .b-count { color: var(--pill-default-dot); }
+.board-column--gray .b-count { color: var(--pill-gray-dot); }
+.board-column--brown .b-count { color: var(--pill-brown-dot); }
+.board-column--orange .b-count { color: var(--pill-orange-dot); }
+.board-column--yellow .b-count { color: var(--pill-yellow-dot); }
+.board-column--green .b-count { color: var(--pill-green-dot); }
+.board-column--blue .b-count { color: var(--pill-blue-dot); }
+.board-column--purple .b-count { color: var(--pill-purple-dot); }
+.board-column--pink .b-count { color: var(--pill-pink-dot); }
+.board-column--red .b-count { color: var(--pill-red-dot); }
+
+/* Touch: no hover, so the card and column actions are always there. */
+@media (hover: none), (width <= 768px) {
+  .b-card-menu {
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    opacity: 1;
+  }
+
+  .b-card-head {
+    min-height: 44px;
+    padding-right: 44px;
+  }
+
+  .b-head {
+    height: 44px;
+  }
+
+  .b-head-actions {
+    display: inline-flex;
+  }
+
+  .b-head-actions .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .b-card {
+    -webkit-touch-callout: none;
+  }
+
+  /* stylelint-disable-next-line no-descending-specificity -- a different property than the hover rule */
+  .b-new {
+    min-height: 44px;
+  }
+}
+
+@media (width <= 768px) {
+  .view-board {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--pad-x);
+    overscroll-behavior-x: contain;
+  }
+}

@@ -1,0 +1,23 @@
+/** tag → description. Every `routeSchema` tag must be declared here; new areas append lines. */
+export const API_TAGS: Readonly<Record<string, string>> = {
+  meta: "API metadata and documentation",
+  accounts: "Device accounts and sign-in",
+  me: "The signed-in user",
+  workspaces: "Workspaces and their teams",
+  prefs: "Per-user preferences",
+  ops: "Health and operations",
+  pages: "Pages and the page tree",
+  trash: "Trashed pages: list, restore, delete forever",
+  files: "File uploads and downloads",
+  search: "Workspace search",
+  invitations: "Workspace invitations: invite by email or link, preview, accept, revoke",
+  teams: "Teamspaces: create, visibility, membership and join requests",
+  members: "Workspace members: list, change role, remove, leave",
+  databases: "Collections, properties, rows, views and inline/linked databases",
+  oauth: "OAuth for MCP clients: registration, authorize, token, consent and connected clients",
+  "api-tokens": "Personal API tokens bound to one workspace",
+  comments: "Comment threads on pages and blocks, replies, resolve and @mention suggestions",
+  notifications: "Inbox, notification preferences, page watches and Web Push subscriptions",
+  mcp: "The MCP endpoint for AI clients (JSON-RPC over Streamable HTTP)",
+  "test-only": "Test-only routes, registered only when test auth is enabled",
+};

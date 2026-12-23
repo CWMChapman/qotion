@@ -1,0 +1,23 @@
+/* Database notices strip (store info/error messages). Colours only through tokens. */
+.db-notices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.db-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--hover);
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.db-notice.error {
+  color: var(--red);
+}

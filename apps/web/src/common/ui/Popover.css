@@ -1,0 +1,20 @@
+/* Floating popover. Colours only through tokens. */
+.popover {
+  position: fixed;
+  z-index: 1000;
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+  padding: 6px 0;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+/* Inside a sheet the panel scrolls and carries the surface; the popover is only its content. */
+.sheet .popover.popover--sheet {
+  position: static;
+  z-index: auto;
+  overflow: visible;
+  border-radius: 0;
+  box-shadow: none;
+}

@@ -1,0 +1,109 @@
+/* Emoji picker: search row plus a 10-column grid. */
+.emoji-picker {
+  padding: 8px;
+}
+
+.emoji-picker__bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.emoji-picker__search {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.emoji-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.emoji-picker__heading {
+  grid-column: 1 / -1;
+  padding: 4px 4px 2px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.emoji-picker__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.emoji-picker__btn:hover,
+.emoji-picker__btn:focus-visible,
+.emoji-picker__btn--active {
+  background: var(--hover);
+}
+
+.emoji-picker__action {
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.emoji-picker__action:hover {
+  background: var(--hover);
+}
+
+.emoji-picker__empty {
+  padding: 12px;
+  color: var(--text-3);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Phone: a bottom sheet of about 70dvh with 44px cells. */
+@media (width <= 768px) {
+  .popover--sheet .emoji-picker {
+    display: flex;
+    flex-direction: column;
+    height: min(70dvh, calc(var(--vvh, 100dvh) - 80px));
+  }
+
+  .popover--sheet .emoji-picker__search,
+  .popover--sheet .emoji-picker__action {
+    height: 44px;
+    min-width: 44px;
+    font-size: 16px;
+  }
+
+  .popover--sheet .emoji-picker__grid {
+    flex: 1;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    align-content: start;
+    max-height: none;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+
+  .popover--sheet .emoji-picker__btn {
+    height: 44px;
+    font-size: 24px;
+  }
+}

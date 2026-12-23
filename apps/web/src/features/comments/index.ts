@@ -1,0 +1,13 @@
+export { CommentsPanel, type CommentsPanelProps } from "./CommentsPanel.tsx";
+export { commentsStore } from "./useStore.ts";
+export { useOpenThreadCount } from "./openCount.ts";
+export { useThreadsSettled } from "./threadsSettled.ts";
+export { useCommentSummary } from "./panelHooks.ts";
+export { useInlineThreads } from "./inlineThreads.ts";
+export type { InlineAnchor, InlineThread } from "./types.ts";
+export { currentOrphans, reportOrphans } from "./orphans.ts";
+export { resolvedRangesOf } from "./optimistic.ts";
+export { PageDiscussion, type PageDiscussionProps } from "./PageDiscussion.tsx";
+export { requestPageComment, requestedPageComment, subscribePageCommentRequest } from "./discussionRequest.ts";
+export { InlineComposerPopover, type InlineComposerPopoverProps } from "./components/InlineComposerPopover.tsx";
+export { ThreadPopover, type ThreadPopoverProps } from "./components/ThreadPopover.tsx";

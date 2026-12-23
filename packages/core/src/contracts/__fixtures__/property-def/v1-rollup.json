@@ -1,0 +1,4 @@
+[
+  {"v": 1, "id": "01950000-0000-7000-8000-000000000092", "name": "Total", "type": "rollup", "config": {"rollupVersion": 1, "relationPropertyId": "01950000-0000-7000-8000-000000000090", "targetPropertyId": "01950000-0000-7000-8000-000000000093", "function": "sum"}},
+  {"v": 1, "id": "01950000-0000-7000-8000-000000000092", "name": "Done", "type": "rollup", "config": {"rollupVersion": 1, "relationPropertyId": "01950000-0000-7000-8000-000000000090", "targetPropertyId": "01950000-0000-7000-8000-000000000093", "function": "percent_checked", "numberFormat": "percent"}}
+]

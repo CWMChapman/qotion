@@ -1,0 +1,5865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/WsClientMessage"
+    },
+    {
+      "$ref": "#/$defs/WsServerMessage"
+    }
+  ],
+  "$defs": {
+    "WsClientMessage": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WsHello"
+        },
+        {
+          "$ref": "#/$defs/WsPing"
+        }
+      ],
+      "description": "Messages a client sends on /ws",
+      "examples": [
+        {
+          "type": "ping"
+        }
+      ]
+    },
+    "WsHello": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "hello"
+        },
+        "protocol": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "since": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "epoch": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "protocol",
+        "workspaceId",
+        "since",
+        "epoch"
+      ],
+      "additionalProperties": false,
+      "description": "First client message: asks for events after `since` in the given workspace and epoch",
+      "examples": [
+        {
+          "type": "hello",
+          "protocol": 1,
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "since": 41,
+          "epoch": "e1"
+        }
+      ]
+    },
+    "WorkspaceId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "Uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Lowercase hyphenated UUID"
+    },
+    "WsPing": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "ping"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Client keep-alive; the server answers `pong`",
+      "examples": [
+        {
+          "type": "ping"
+        }
+      ]
+    },
+    "WsServerMessage": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/WsPageEvent"
+        },
+        {
+          "$ref": "#/$defs/WsDbEvent"
+        },
+        {
+          "$ref": "#/$defs/WsCommentEvent"
+        },
+        {
+          "$ref": "#/$defs/WsNotice"
+        },
+        {
+          "$ref": "#/$defs/WsCaughtUp"
+        },
+        {
+          "$ref": "#/$defs/WsReset"
+        },
+        {
+          "$ref": "#/$defs/WsUpgradeRequired"
+        },
+        {
+          "$ref": "#/$defs/WsPong"
+        },
+        {
+          "$ref": "#/$defs/WsError"
+        }
+      ],
+      "description": "Messages the server sends on /ws",
+      "examples": [
+        {
+          "type": "pong"
+        }
+      ]
+    },
+    "WsPageEvent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WsPageCreated"
+        },
+        {
+          "$ref": "#/$defs/WsPageUpdated"
+        },
+        {
+          "$ref": "#/$defs/WsPageMoved"
+        },
+        {
+          "$ref": "#/$defs/WsPageLeft"
+        },
+        {
+          "$ref": "#/$defs/WsPageTrashed"
+        },
+        {
+          "$ref": "#/$defs/WsPageRestored"
+        },
+        {
+          "$ref": "#/$defs/WsPageDeleted"
+        }
+      ],
+      "description": "Every page event as delivered on /ws, discriminated by `event`",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.created",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "parentType": "team",
+          "parentPageId": null,
+          "title": "Roadmap",
+          "position": "a0",
+          "version": 1
+        }
+      ]
+    },
+    "WsPageCreated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "page.created"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "parentType": {
+          "$ref": "#/$defs/PageParentType"
+        },
+        "parentPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "icon": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 16
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "hasChildren": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "parentType",
+        "parentPageId",
+        "title",
+        "position",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A page was created in a team the recipient can see",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.created",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "parentType": "team",
+          "parentPageId": null,
+          "title": "Roadmap",
+          "position": "a0",
+          "version": 1
+        }
+      ]
+    },
+    "Instant": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d\\.\\d{3}(?:Z))$",
+      "description": "UTC instant YYYY-MM-DDTHH:MM:SS.sssZ"
+    },
+    "TeamId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "UserId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "PageId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "PageParentType": {
+      "type": "string",
+      "enum": [
+        "team",
+        "page",
+        "collection"
+      ],
+      "description": "What a page hangs under: a team root, another page, or a database",
+      "examples": [
+        "team"
+      ]
+    },
+    "WsPageUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "page.updated"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "changed": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "icon": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 16
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "fullWidth": {
+              "type": "boolean"
+            },
+            "smallText": {
+              "type": "boolean"
+            },
+            "cover": {
+              "default": null,
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/PageCover"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "version",
+        "changed"
+      ],
+      "additionalProperties": false,
+      "description": "A page title or icon changed",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.updated",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "version": 2,
+          "changed": {
+            "title": "Roadmap 2027"
+          }
+        }
+      ]
+    },
+    "PageCover": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "kind": {
+              "type": "string",
+              "const": "gallery"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "v",
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "kind": {
+              "type": "string",
+              "const": "file"
+            },
+            "fileId": {
+              "$ref": "#/$defs/FileId"
+            },
+            "positionY": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "v",
+            "kind",
+            "fileId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "kind": {
+              "type": "string",
+              "const": "link"
+            },
+            "url": {
+              "$ref": "#/$defs/SafeUrl"
+            },
+            "positionY": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "v",
+            "kind",
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "A page cover: a gallery colour or gradient, an uploaded image file or an https image link",
+      "examples": [
+        {
+          "v": 1,
+          "kind": "file",
+          "fileId": "01950000-0000-7000-8000-000000000090",
+          "positionY": 50
+        }
+      ]
+    },
+    "FileId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "SafeUrl": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048,
+      "description": "http(s) or mailto URL, at most 2048 characters"
+    },
+    "WsPageMoved": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "page.moved"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "fromTeamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "parentType": {
+          "$ref": "#/$defs/PageParentType"
+        },
+        "parentPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "movedIds": {
+          "maxItems": 10000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PageId"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "fromTeamId",
+        "parentType",
+        "parentPageId",
+        "position",
+        "version",
+        "movedIds"
+      ],
+      "additionalProperties": false,
+      "description": "A page and its subtree moved; `teamId` is the destination team",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.moved",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "fromTeamId": "01950000-0000-7000-8000-000000000021",
+          "parentType": "team",
+          "parentPageId": null,
+          "position": "a1",
+          "version": 3,
+          "movedIds": [
+            "01950000-0000-7000-8000-000000000030",
+            "01950000-0000-7000-8000-000000000031"
+          ]
+        }
+      ]
+    },
+    "WsPageLeft": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "page.left"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "pageIds": {
+          "maxItems": 10000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PageId"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "pageIds"
+      ],
+      "additionalProperties": false,
+      "description": "Ids only: pages moved out of a team the recipient can see into one they cannot; `teamId` is the source team",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.left",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "pageIds": [
+            "01950000-0000-7000-8000-000000000030",
+            "01950000-0000-7000-8000-000000000031"
+          ]
+        }
+      ]
+    },
+    "WsPageTrashed": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "page.trashed"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "pageIds": {
+          "maxItems": 10000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PageId"
+          }
+        },
+        "parentType": {
+          "$ref": "#/$defs/PageParentType"
+        },
+        "parentPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "pageIds",
+        "parentType",
+        "parentPageId"
+      ],
+      "additionalProperties": false,
+      "description": "A page subtree was moved to the trash",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.trashed",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "pageIds": [
+            "01950000-0000-7000-8000-000000000030",
+            "01950000-0000-7000-8000-000000000031"
+          ],
+          "parentType": "team",
+          "parentPageId": null
+        }
+      ]
+    },
+    "WsPageRestored": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "page.restored"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "pageIds": {
+          "maxItems": 10000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PageId"
+          }
+        },
+        "parentType": {
+          "$ref": "#/$defs/PageParentType"
+        },
+        "parentPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "pageIds",
+        "parentType",
+        "parentPageId",
+        "position"
+      ],
+      "additionalProperties": false,
+      "description": "A trashed page subtree was restored",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.restored",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "pageIds": [
+            "01950000-0000-7000-8000-000000000030",
+            "01950000-0000-7000-8000-000000000031"
+          ],
+          "parentType": "team",
+          "parentPageId": null,
+          "position": "a0"
+        }
+      ]
+    },
+    "WsPageDeleted": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "page.deleted"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "pageIds": {
+          "maxItems": 10000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PageId"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "pageIds"
+      ],
+      "additionalProperties": false,
+      "description": "A trashed page subtree was deleted forever",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "page.deleted",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "pageIds": [
+            "01950000-0000-7000-8000-000000000030",
+            "01950000-0000-7000-8000-000000000031"
+          ]
+        }
+      ]
+    },
+    "WsDbEvent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WsRowCreated"
+        },
+        {
+          "$ref": "#/$defs/WsRowUpdated"
+        },
+        {
+          "$ref": "#/$defs/WsRowMoved"
+        },
+        {
+          "$ref": "#/$defs/WsPropertyCreated"
+        },
+        {
+          "$ref": "#/$defs/WsPropertyUpdated"
+        },
+        {
+          "$ref": "#/$defs/WsPropertyDeleted"
+        },
+        {
+          "$ref": "#/$defs/WsViewCreated"
+        },
+        {
+          "$ref": "#/$defs/WsViewUpdated"
+        },
+        {
+          "$ref": "#/$defs/WsViewDeleted"
+        },
+        {
+          "$ref": "#/$defs/WsCollectionUpdated"
+        },
+        {
+          "$ref": "#/$defs/WsCollectionTemplatesChanged"
+        }
+      ],
+      "description": "Every database event as delivered on /ws, discriminated by `event`",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "row.updated",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "rowId": "01950000-0000-7000-8000-000000000031",
+          "version": 3,
+          "changedIds": [
+            "01950000-0000-7000-8000-000000000061"
+          ],
+          "changed": {
+            "01950000-0000-7000-8000-000000000061": "01950000-0000-7000-8000-000000000072"
+          }
+        }
+      ]
+    },
+    "WsRowCreated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "row.created"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "rowId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "row": {
+          "$ref": "#/$defs/Row"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "rowId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A row was created in a database the recipient can see; `row` is present when small",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "row.created",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "rowId": "01950000-0000-7000-8000-000000000031",
+          "version": 2,
+          "row": {
+            "id": "01950000-0000-7000-8000-000000000031",
+            "collectionId": "01950000-0000-7000-8000-000000000050",
+            "title": "Write the spec",
+            "props": {
+              "01950000-0000-7000-8000-000000000060": [
+                {
+                  "text": "Write the spec"
+                }
+              ],
+              "01950000-0000-7000-8000-000000000061": "01950000-0000-7000-8000-000000000071"
+            },
+            "position": "a0",
+            "version": 2,
+            "createdAt": "2026-12-09T11:00:00.000Z",
+            "createdBy": "01950000-0000-7000-8000-000000000001",
+            "updatedAt": "2026-12-09T11:00:00.000Z",
+            "updatedBy": "01950000-0000-7000-8000-000000000001"
+          }
+        }
+      ]
+    },
+    "CollectionId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "Row": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/PageId"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "props": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/PropertyId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/PropertyValue"
+          }
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Instant"
+        },
+        "createdBy": {
+          "$ref": "#/$defs/UserId"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Instant"
+        },
+        "updatedBy": {
+          "$ref": "#/$defs/UserId"
+        },
+        "lastEditedAt": {
+          "$ref": "#/$defs/Instant"
+        },
+        "lastEditedBy": {
+          "$ref": "#/$defs/UserId"
+        },
+        "preview": {
+          "$ref": "#/$defs/RowPreviewV1"
+        },
+        "cover": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageCover"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "icon": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "rollups": {
+          "$ref": "#/$defs/RowRollups"
+        }
+      },
+      "required": [
+        "id",
+        "collectionId",
+        "title",
+        "props",
+        "position",
+        "version",
+        "createdAt",
+        "createdBy",
+        "updatedAt",
+        "updatedBy"
+      ],
+      "additionalProperties": false,
+      "description": "A database row (a page): `title` is the read-only plain-text mirror of the title property; `props` never holds formula or other computed values",
+      "examples": [
+        {
+          "id": "01950000-0000-7000-8000-000000000031",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "title": "Write the spec",
+          "props": {
+            "01950000-0000-7000-8000-000000000060": [
+              {
+                "text": "Write the spec"
+              }
+            ],
+            "01950000-0000-7000-8000-000000000061": "01950000-0000-7000-8000-000000000071"
+          },
+          "position": "a0",
+          "version": 2,
+          "createdAt": "2026-12-09T11:00:00.000Z",
+          "createdBy": "01950000-0000-7000-8000-000000000001",
+          "updatedAt": "2026-12-09T11:00:00.000Z",
+          "updatedBy": "01950000-0000-7000-8000-000000000001"
+        }
+      ]
+    },
+    "PropertyId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "PropertyValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RichText"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "#/$defs/OptionId"
+        },
+        {
+          "$ref": "#/$defs/DateValue"
+        },
+        {
+          "$ref": "#/$defs/SafeUrl"
+        },
+        {
+          "$ref": "#/$defs/PlainValue"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "$ref": "#/$defs/MultiSelectValue"
+        },
+        {
+          "$ref": "#/$defs/FilesValue"
+        },
+        {
+          "$ref": "#/$defs/PersonValue"
+        },
+        {
+          "$ref": "#/$defs/RelationValue"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Stored row value; shape depends on the property type"
+    },
+    "RichText": {
+      "maxItems": 2000,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/RichTextSpan"
+      },
+      "description": "Inline rich text (title and text property values)"
+    },
+    "RichTextSpan": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "href": {
+          "$ref": "#/$defs/SafeUrl"
+        },
+        "bold": {
+          "type": "boolean"
+        },
+        "italic": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "boolean"
+        },
+        "strike": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "A run of text with optional link and marks"
+    },
+    "OptionId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "DateValue": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DayKey"
+            },
+            {
+              "$ref": "#/$defs/Instant"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DayKey"
+            },
+            {
+              "$ref": "#/$defs/Instant"
+            }
+          ]
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "start"
+      ],
+      "additionalProperties": false,
+      "description": "Date-only or instant value, optional range end and IANA zone"
+    },
+    "DayKey": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+      "description": "Calendar date YYYY-MM-DD (no zone)"
+    },
+    "PlainValue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 320,
+      "description": "Value of an email or phone property"
+    },
+    "MultiSelectValue": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/OptionId"
+      },
+      "description": "Value of a multi_select property"
+    },
+    "FilesValue": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/FileItem"
+      },
+      "description": "Value of a files property"
+    },
+    "FileItem": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "file"
+            },
+            "fileId": {
+              "$ref": "#/$defs/FileId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            },
+            "mime": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "kind",
+            "fileId",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "link"
+            },
+            "url": {
+              "$ref": "#/$defs/SafeUrl"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "kind",
+            "url",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "One entry of a files property: an uploaded file or a link"
+    },
+    "PersonValue": {
+      "maxItems": 50,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/UserId"
+      },
+      "description": "Value of a person property"
+    },
+    "RelationValue": {
+      "maxItems": 100,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/PageId"
+      },
+      "description": "Value of a relation property"
+    },
+    "RowPreviewV1": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "text",
+            "image",
+            "empty"
+          ]
+        },
+        "lines": {
+          "maxItems": 8,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text",
+                  "todo",
+                  "bullet",
+                  "heading"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "checked": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "$ref": "#/$defs/FileId"
+        }
+      },
+      "required": [
+        "v",
+        "kind"
+      ],
+      "additionalProperties": false,
+      "description": "Page content preview of a row (stored JSONB, v1, at most 1 KB)"
+    },
+    "RowRollups": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/PropertyId"
+      },
+      "additionalProperties": {
+        "default": {
+          "kind": "none"
+        },
+        "$ref": "#/$defs/RollupValue"
+      },
+      "description": "Rollup values by property id"
+    },
+    "RollupValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "number"
+            },
+            "value": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "number",
+                "number_with_commas",
+                "percent"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "date"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/DateValue"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "list"
+            },
+            "items": {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 500
+              }
+            }
+          },
+          "required": [
+            "kind",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "none"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "A rollup's value for the caller; computed on read, never stored"
+    },
+    "WsRowUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "row.updated"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "rowId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "changedIds": {
+          "minItems": 1,
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PropertyId"
+          }
+        },
+        "changed": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/PropertyId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/PropertyValue"
+          }
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "rowId",
+        "version",
+        "changedIds"
+      ],
+      "additionalProperties": false,
+      "description": "Row values changed: `changedIds` lists every patched property, `changed` holds the new values it fits (null = cleared)",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "row.updated",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "rowId": "01950000-0000-7000-8000-000000000031",
+          "version": 3,
+          "changedIds": [
+            "01950000-0000-7000-8000-000000000061"
+          ],
+          "changed": {
+            "01950000-0000-7000-8000-000000000061": "01950000-0000-7000-8000-000000000072"
+          }
+        }
+      ]
+    },
+    "WsRowMoved": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "row.moved"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "rowId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "rowId",
+        "version",
+        "position"
+      ],
+      "additionalProperties": false,
+      "description": "A row moved in its database's manual order",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "row.moved",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "rowId": "01950000-0000-7000-8000-000000000031",
+          "version": 4,
+          "position": "a1"
+        }
+      ]
+    },
+    "WsPropertyCreated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "property.created"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "propertyId": {
+          "$ref": "#/$defs/PropertyId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "collectionVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "property": {
+          "$ref": "#/$defs/Property"
+        },
+        "valuesConverted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "propertyId",
+        "version",
+        "collectionVersion",
+        "valuesConverted"
+      ],
+      "additionalProperties": false,
+      "description": "A property was added to a database",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "property.created",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "propertyId": "01950000-0000-7000-8000-000000000061",
+          "version": 1,
+          "collectionVersion": 2,
+          "property": {
+            "collectionId": "01950000-0000-7000-8000-000000000050",
+            "def": {
+              "v": 1,
+              "id": "01950000-0000-7000-8000-000000000061",
+              "name": "Status",
+              "type": "status",
+              "config": {
+                "options": [
+                  {
+                    "id": "01950000-0000-7000-8000-000000000070",
+                    "name": "Not started",
+                    "color": "gray"
+                  },
+                  {
+                    "id": "01950000-0000-7000-8000-000000000071",
+                    "name": "In progress",
+                    "color": "blue"
+                  },
+                  {
+                    "id": "01950000-0000-7000-8000-000000000072",
+                    "name": "Done",
+                    "color": "green"
+                  }
+                ],
+                "groups": [
+                  {
+                    "id": "to_do",
+                    "name": "To-do",
+                    "optionIds": [
+                      "01950000-0000-7000-8000-000000000070"
+                    ]
+                  },
+                  {
+                    "id": "in_progress",
+                    "name": "In progress",
+                    "optionIds": [
+                      "01950000-0000-7000-8000-000000000071"
+                    ]
+                  },
+                  {
+                    "id": "complete",
+                    "name": "Complete",
+                    "optionIds": [
+                      "01950000-0000-7000-8000-000000000072"
+                    ]
+                  }
+                ]
+              }
+            },
+            "position": "a1",
+            "version": 1
+          },
+          "valuesConverted": false
+        }
+      ]
+    },
+    "Property": {
+      "type": "object",
+      "properties": {
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "def": {
+          "$ref": "#/$defs/PropertyDefV1"
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "collectionId",
+        "def",
+        "position",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A database property: its definition, order among the properties and version (bumped on every change)",
+      "examples": [
+        {
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "def": {
+            "v": 1,
+            "id": "01950000-0000-7000-8000-000000000061",
+            "name": "Status",
+            "type": "status",
+            "config": {
+              "options": [
+                {
+                  "id": "01950000-0000-7000-8000-000000000070",
+                  "name": "Not started",
+                  "color": "gray"
+                },
+                {
+                  "id": "01950000-0000-7000-8000-000000000071",
+                  "name": "In progress",
+                  "color": "blue"
+                },
+                {
+                  "id": "01950000-0000-7000-8000-000000000072",
+                  "name": "Done",
+                  "color": "green"
+                }
+              ],
+              "groups": [
+                {
+                  "id": "to_do",
+                  "name": "To-do",
+                  "optionIds": [
+                    "01950000-0000-7000-8000-000000000070"
+                  ]
+                },
+                {
+                  "id": "in_progress",
+                  "name": "In progress",
+                  "optionIds": [
+                    "01950000-0000-7000-8000-000000000071"
+                  ]
+                },
+                {
+                  "id": "complete",
+                  "name": "Complete",
+                  "optionIds": [
+                    "01950000-0000-7000-8000-000000000072"
+                  ]
+                }
+              ]
+            }
+          },
+          "position": "a1",
+          "version": 1
+        }
+      ]
+    },
+    "PropertyDefV1": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "title"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "text"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "number"
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "format": {
+                  "default": "number",
+                  "$ref": "#/$defs/NumberFormat"
+                }
+              },
+              "required": [
+                "format"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "select"
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "options": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/SelectOption"
+                  }
+                }
+              },
+              "required": [
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "multi_select"
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "options": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/SelectOption"
+                  }
+                }
+              },
+              "required": [
+                "options"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "status"
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "options": {
+                  "maxItems": 200,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/SelectOption"
+                  }
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/StatusGroup"
+                  }
+                },
+                "defaultOptionId": {
+                  "$ref": "#/$defs/OptionId"
+                }
+              },
+              "required": [
+                "options",
+                "groups"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "date"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "url"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "email"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "phone"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "checkbox"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "files"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "formula"
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "formulaVersion": {
+                  "type": "number",
+                  "const": 1
+                },
+                "expression": {
+                  "type": "string",
+                  "maxLength": 1000
+                }
+              },
+              "required": [
+                "formulaVersion",
+                "expression"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "created_time"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "last_edited_time"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "created_by"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "last_edited_by"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "person"
+            },
+            "config": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "relation"
+            },
+            "config": {
+              "$ref": "#/$defs/RelationConfig"
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "v": {
+              "type": "number",
+              "const": 1
+            },
+            "id": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "type": {
+              "type": "string",
+              "const": "rollup"
+            },
+            "config": {
+              "type": "object",
+              "properties": {
+                "rollupVersion": {
+                  "type": "number",
+                  "const": 1
+                },
+                "relationPropertyId": {
+                  "$ref": "#/$defs/PropertyId"
+                },
+                "targetPropertyId": {
+                  "$ref": "#/$defs/PropertyId"
+                },
+                "function": {
+                  "$ref": "#/$defs/RollupFunction"
+                },
+                "numberFormat": {
+                  "$ref": "#/$defs/NumberFormat"
+                }
+              },
+              "required": [
+                "rollupVersion",
+                "relationPropertyId",
+                "targetPropertyId",
+                "function"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "v",
+            "id",
+            "name",
+            "type",
+            "config"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Database property definition (stored JSONB, v1)"
+    },
+    "NumberFormat": {
+      "type": "string",
+      "enum": [
+        "number",
+        "number_with_commas",
+        "percent"
+      ]
+    },
+    "SelectOption": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/OptionId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "color": {
+          "$ref": "#/$defs/OptionColor"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "color"
+      ],
+      "additionalProperties": false,
+      "description": "Select/status option; rows store its id"
+    },
+    "OptionColor": {
+      "type": "string",
+      "enum": [
+        "default",
+        "gray",
+        "brown",
+        "orange",
+        "yellow",
+        "green",
+        "blue",
+        "purple",
+        "pink",
+        "red"
+      ],
+      "description": "Select/status option colour"
+    },
+    "StatusGroup": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/StatusGroupId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "optionIds": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/OptionId"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "optionIds"
+      ],
+      "additionalProperties": false,
+      "description": "One of the three fixed status groups and its option ids"
+    },
+    "StatusGroupId": {
+      "type": "string",
+      "enum": [
+        "to_do",
+        "in_progress",
+        "complete"
+      ]
+    },
+    "RelationConfig": {
+      "type": "object",
+      "properties": {
+        "targetCollectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "limit": {
+          "default": "no_limit",
+          "$ref": "#/$defs/RelationLimit"
+        },
+        "pair": {
+          "default": null,
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelationPair"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "targetCollectionId",
+        "limit",
+        "pair"
+      ],
+      "additionalProperties": false,
+      "description": "Config of a relation property"
+    },
+    "RelationLimit": {
+      "type": "string",
+      "enum": [
+        "no_limit",
+        "one"
+      ]
+    },
+    "RelationPair": {
+      "type": "object",
+      "properties": {
+        "propertyId": {
+          "$ref": "#/$defs/PropertyId"
+        }
+      },
+      "required": [
+        "propertyId"
+      ],
+      "additionalProperties": false,
+      "description": "The reverse property on the target database"
+    },
+    "RollupFunction": {
+      "type": "string",
+      "enum": [
+        "show_original",
+        "show_unique",
+        "count_all",
+        "count_values",
+        "count_unique",
+        "count_empty",
+        "count_not_empty",
+        "percent_empty",
+        "percent_not_empty",
+        "sum",
+        "average",
+        "median",
+        "min",
+        "max",
+        "range",
+        "earliest_date",
+        "latest_date",
+        "date_range",
+        "checked",
+        "unchecked",
+        "percent_checked"
+      ]
+    },
+    "WsPropertyUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "property.updated"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "propertyId": {
+          "$ref": "#/$defs/PropertyId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "collectionVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "property": {
+          "$ref": "#/$defs/Property"
+        },
+        "valuesConverted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "propertyId",
+        "version",
+        "collectionVersion",
+        "valuesConverted"
+      ],
+      "additionalProperties": false,
+      "description": "A property changed; `valuesConverted` is true when its type change rewrote row values (rows must be refetched)",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "property.updated",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "propertyId": "01950000-0000-7000-8000-000000000061",
+          "version": 2,
+          "collectionVersion": 3,
+          "property": {
+            "collectionId": "01950000-0000-7000-8000-000000000050",
+            "def": {
+              "v": 1,
+              "id": "01950000-0000-7000-8000-000000000061",
+              "name": "Status",
+              "type": "status",
+              "config": {
+                "options": [
+                  {
+                    "id": "01950000-0000-7000-8000-000000000070",
+                    "name": "Not started",
+                    "color": "gray"
+                  },
+                  {
+                    "id": "01950000-0000-7000-8000-000000000071",
+                    "name": "In progress",
+                    "color": "blue"
+                  },
+                  {
+                    "id": "01950000-0000-7000-8000-000000000072",
+                    "name": "Done",
+                    "color": "green"
+                  }
+                ],
+                "groups": [
+                  {
+                    "id": "to_do",
+                    "name": "To-do",
+                    "optionIds": [
+                      "01950000-0000-7000-8000-000000000070"
+                    ]
+                  },
+                  {
+                    "id": "in_progress",
+                    "name": "In progress",
+                    "optionIds": [
+                      "01950000-0000-7000-8000-000000000071"
+                    ]
+                  },
+                  {
+                    "id": "complete",
+                    "name": "Complete",
+                    "optionIds": [
+                      "01950000-0000-7000-8000-000000000072"
+                    ]
+                  }
+                ]
+              }
+            },
+            "position": "a1",
+            "version": 2
+          },
+          "valuesConverted": true
+        }
+      ]
+    },
+    "WsPropertyDeleted": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "property.deleted"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "propertyId": {
+          "$ref": "#/$defs/PropertyId"
+        },
+        "collectionVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "propertyId",
+        "collectionVersion"
+      ],
+      "additionalProperties": false,
+      "description": "A property was removed from a database",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "property.deleted",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "propertyId": "01950000-0000-7000-8000-000000000061",
+          "collectionVersion": 4
+        }
+      ]
+    },
+    "WsViewCreated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "view.created"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "viewId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "hostPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "view": {
+          "$ref": "#/$defs/View"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "viewId",
+        "hostPageId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A view was created; a linked view (`hostPageId` set) carries ids only and `teamId` is the host page's team",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "view.created",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "viewId": "01950000-0000-7000-8000-000000000080",
+          "hostPageId": null,
+          "version": 1,
+          "view": {
+            "collectionId": "01950000-0000-7000-8000-000000000050",
+            "hostPageId": null,
+            "config": {
+              "v": 1,
+              "id": "01950000-0000-7000-8000-000000000080",
+              "name": "Table",
+              "type": "table",
+              "visible": [
+                "01950000-0000-7000-8000-000000000060"
+              ],
+              "widths": {},
+              "sorts": [],
+              "quickFilters": []
+            },
+            "position": "a0",
+            "version": 1
+          }
+        },
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "view.created",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "viewId": "01950000-0000-7000-8000-000000000080",
+          "hostPageId": "01950000-0000-7000-8000-000000000030",
+          "version": 2
+        }
+      ]
+    },
+    "ViewId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "View": {
+      "type": "object",
+      "properties": {
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "hostPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "config": {
+          "$ref": "#/$defs/ViewConfigV1"
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "collectionId",
+        "hostPageId",
+        "config",
+        "position",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A database view; `hostPageId` is null for a view owned by the database and a page id for a linked view",
+      "examples": [
+        {
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "hostPageId": null,
+          "config": {
+            "v": 1,
+            "id": "01950000-0000-7000-8000-000000000080",
+            "name": "Table",
+            "type": "table",
+            "visible": [
+              "01950000-0000-7000-8000-000000000060"
+            ],
+            "widths": {},
+            "sorts": [],
+            "quickFilters": []
+          },
+          "position": "a0",
+          "version": 1
+        }
+      ]
+    },
+    "ViewConfigV1": {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "type": {
+          "$ref": "#/$defs/ViewType"
+        },
+        "visible": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PropertyId"
+          }
+        },
+        "widths": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/PropertyId"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 32,
+            "maximum": 2000
+          }
+        },
+        "calculations": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/PropertyId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/ViewCalculation"
+          }
+        },
+        "filter": {
+          "$ref": "#/$defs/FilterGroup"
+        },
+        "sorts": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "propertyId": {
+                "$ref": "#/$defs/PropertyId"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            "required": [
+              "propertyId",
+              "direction"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "group": {
+          "type": "object",
+          "properties": {
+            "propertyId": {
+              "$ref": "#/$defs/PropertyId"
+            },
+            "hideEmpty": {
+              "type": "boolean"
+            },
+            "sort": {
+              "type": "string",
+              "enum": [
+                "ascending",
+                "descending",
+                "manual"
+              ]
+            },
+            "order": {
+              "maxItems": 200,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/OptionId"
+              }
+            }
+          },
+          "required": [
+            "propertyId",
+            "hideEmpty",
+            "sort"
+          ],
+          "additionalProperties": false
+        },
+        "calendarBy": {
+          "$ref": "#/$defs/PropertyId"
+        },
+        "cardLayout": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "default"
+          ]
+        },
+        "cardPreview": {
+          "$ref": "#/$defs/CardPreview"
+        },
+        "cardSize": {
+          "type": "string",
+          "enum": [
+            "small",
+            "medium",
+            "large"
+          ]
+        },
+        "colorColumns": {
+          "type": "boolean"
+        },
+        "quickFilters": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/QuickFilter"
+          }
+        },
+        "defaultTemplateId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "id",
+        "name",
+        "type",
+        "visible",
+        "widths",
+        "sorts",
+        "quickFilters"
+      ],
+      "additionalProperties": false,
+      "description": "Database view configuration (stored JSONB, v1)"
+    },
+    "ViewType": {
+      "type": "string",
+      "enum": [
+        "table",
+        "board",
+        "calendar",
+        "list"
+      ]
+    },
+    "ViewCalculation": {
+      "type": "string",
+      "enum": [
+        "count_all",
+        "count_values",
+        "count_unique",
+        "count_empty",
+        "count_not_empty",
+        "percent_empty",
+        "percent_not_empty",
+        "sum",
+        "average",
+        "median",
+        "min",
+        "max",
+        "range",
+        "earliest",
+        "latest",
+        "checked",
+        "unchecked",
+        "percent_checked"
+      ]
+    },
+    "FilterGroup": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "group"
+        },
+        "operator": {
+          "$ref": "#/$defs/FilterGroupOperator"
+        },
+        "filters": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/FilterRule"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "group"
+                  },
+                  "operator": {
+                    "$ref": "#/$defs/FilterGroupOperator"
+                  },
+                  "filters": {
+                    "type": "array",
+                    "items": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/$defs/FilterRule"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "const": "group"
+                            },
+                            "operator": {
+                              "$ref": "#/$defs/FilterGroupOperator"
+                            },
+                            "filters": {
+                              "type": "array",
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "$ref": "#/$defs/FilterRule"
+                                  },
+                                  {
+                                    "type": "object",
+                                    "properties": {
+                                      "type": {
+                                        "type": "string",
+                                        "const": "group"
+                                      },
+                                      "operator": {
+                                        "$ref": "#/$defs/FilterGroupOperator"
+                                      },
+                                      "filters": {
+                                        "type": "array",
+                                        "items": {
+                                          "$ref": "#/$defs/FilterRule"
+                                        }
+                                      }
+                                    },
+                                    "required": [
+                                      "type",
+                                      "operator",
+                                      "filters"
+                                    ],
+                                    "additionalProperties": false
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "operator",
+                            "filters"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "type",
+                  "operator",
+                  "filters"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "type",
+        "operator",
+        "filters"
+      ],
+      "additionalProperties": false
+    },
+    "FilterGroupOperator": {
+      "type": "string",
+      "enum": [
+        "and",
+        "or"
+      ]
+    },
+    "FilterRule": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "property"
+        },
+        "propertyId": {
+          "$ref": "#/$defs/PropertyId"
+        },
+        "operator": {
+          "$ref": "#/$defs/FilterOperator"
+        },
+        "value": {
+          "$ref": "#/$defs/FilterValue"
+        }
+      },
+      "required": [
+        "type",
+        "propertyId",
+        "operator"
+      ],
+      "additionalProperties": false
+    },
+    "FilterOperator": {
+      "type": "string",
+      "enum": [
+        "is_empty",
+        "is_not_empty",
+        "string_is",
+        "string_is_not",
+        "string_contains",
+        "string_does_not_contain",
+        "string_starts_with",
+        "string_ends_with",
+        "number_equals",
+        "number_does_not_equal",
+        "number_greater_than",
+        "number_greater_than_or_equal_to",
+        "number_less_than",
+        "number_less_than_or_equal_to",
+        "date_is",
+        "date_is_before",
+        "date_is_after",
+        "date_is_on_or_before",
+        "date_is_on_or_after",
+        "date_is_within",
+        "enum_is",
+        "enum_is_not",
+        "status_is",
+        "status_is_not",
+        "status_is_group",
+        "checkbox_is",
+        "checkbox_is_not",
+        "person_is",
+        "person_is_not",
+        "relation_contains",
+        "relation_does_not_contain"
+      ]
+    },
+    "FilterValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "exact"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1000
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "relative"
+            },
+            "value": {
+              "$ref": "#/$defs/RelativeDay"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "range"
+            },
+            "value": {
+              "$ref": "#/$defs/RelativeRange"
+            }
+          },
+          "required": [
+            "type",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "option"
+            },
+            "optionId": {
+              "$ref": "#/$defs/OptionId"
+            }
+          },
+          "required": [
+            "type",
+            "optionId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "status_group"
+            },
+            "groupId": {
+              "$ref": "#/$defs/StatusGroupId"
+            }
+          },
+          "required": [
+            "type",
+            "groupId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "user"
+            },
+            "userId": {
+              "$ref": "#/$defs/UserId"
+            }
+          },
+          "required": [
+            "type",
+            "userId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "me"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "row"
+            },
+            "rowId": {
+              "$ref": "#/$defs/PageId"
+            }
+          },
+          "required": [
+            "type",
+            "rowId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "RelativeDay": {
+      "type": "string",
+      "enum": [
+        "today",
+        "tomorrow",
+        "yesterday",
+        "one_week_ago",
+        "one_week_from_now",
+        "one_month_ago",
+        "one_month_from_now"
+      ]
+    },
+    "RelativeRange": {
+      "type": "string",
+      "enum": [
+        "this_week",
+        "past_week",
+        "next_week",
+        "this_month",
+        "past_month",
+        "next_month"
+      ]
+    },
+    "CardPreview": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "none",
+            "page_content",
+            "page_cover",
+            "property"
+          ]
+        },
+        "propertyId": {
+          "$ref": "#/$defs/PropertyId"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "What a board card shows above its title; `propertyId` only with type `property`"
+    },
+    "QuickFilter": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Uuid"
+        },
+        "propertyId": {
+          "$ref": "#/$defs/PropertyId"
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "enum_is",
+            "status_is_group"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "propertyId",
+        "operator"
+      ],
+      "additionalProperties": false
+    },
+    "WsViewUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "view.updated"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "viewId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "hostPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "view": {
+          "$ref": "#/$defs/View"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "viewId",
+        "hostPageId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A view's configuration or position changed; a linked view (`hostPageId` set) carries ids only and `teamId` is the host page's team",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "view.updated",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "viewId": "01950000-0000-7000-8000-000000000080",
+          "hostPageId": null,
+          "version": 2,
+          "view": {
+            "collectionId": "01950000-0000-7000-8000-000000000050",
+            "hostPageId": null,
+            "config": {
+              "v": 1,
+              "id": "01950000-0000-7000-8000-000000000080",
+              "name": "Table",
+              "type": "table",
+              "visible": [
+                "01950000-0000-7000-8000-000000000060"
+              ],
+              "widths": {},
+              "sorts": [],
+              "quickFilters": []
+            },
+            "position": "a0",
+            "version": 2
+          }
+        },
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "view.updated",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "viewId": "01950000-0000-7000-8000-000000000080",
+          "hostPageId": "01950000-0000-7000-8000-000000000030",
+          "version": 2
+        }
+      ]
+    },
+    "WsViewDeleted": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "view.deleted"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "viewId": {
+          "$ref": "#/$defs/ViewId"
+        },
+        "hostPageId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PageId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "viewId",
+        "hostPageId"
+      ],
+      "additionalProperties": false,
+      "description": "A view was deleted; `hostPageId` is set for a linked view",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "view.deleted",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "viewId": "01950000-0000-7000-8000-000000000080",
+          "hostPageId": null
+        }
+      ]
+    },
+    "WsCollectionUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "collection.updated"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "descriptionHidden": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A database's description changed or was hidden or shown",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "collection.updated",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "version": 2,
+          "description": "Team tasks"
+        }
+      ]
+    },
+    "WsCollectionTemplatesChanged": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "collection.templates_changed"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "collectionId",
+        "version"
+      ],
+      "additionalProperties": false,
+      "description": "A database's templates or default template changed; refetch them",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "collection.templates_changed",
+          "collectionId": "01950000-0000-7000-8000-000000000050",
+          "version": 3
+        }
+      ]
+    },
+    "WsCommentEvent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WsCommentCreated"
+        },
+        {
+          "$ref": "#/$defs/WsCommentUpdated"
+        },
+        {
+          "$ref": "#/$defs/WsCommentAnchorsHealed"
+        }
+      ],
+      "description": "Every comment event as delivered on /ws, discriminated by `event`",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "comment.created",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "threadId": "01950000-0000-7000-8000-000000000a01",
+          "commentId": "01950000-0000-7000-8000-000000000a02",
+          "blockId": "block-1",
+          "anchorKind": "block"
+        }
+      ]
+    },
+    "WsCommentCreated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "comment.created"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "threadId": {
+          "$ref": "#/$defs/ThreadId"
+        },
+        "commentId": {
+          "$ref": "#/$defs/CommentId"
+        },
+        "blockId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BlockAnchor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "anchorKind": {
+          "description": "Known values: \"page\", \"block\", \"range\"",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "threadId",
+        "commentId",
+        "blockId"
+      ],
+      "additionalProperties": false,
+      "description": "A comment started a thread or replied in one on a page the recipient can read; ids only, never the text",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "comment.created",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "threadId": "01950000-0000-7000-8000-000000000a01",
+          "commentId": "01950000-0000-7000-8000-000000000a02",
+          "blockId": "block-1",
+          "anchorKind": "block"
+        }
+      ]
+    },
+    "ThreadId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "CommentId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "BlockAnchor": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$",
+      "description": "BlockNote block id a comment thread is anchored to (letters, digits, `_` and `-`, 1 to 64 characters)",
+      "examples": [
+        "f1a2b3c4-d5e6-47f8-9a0b-1c2d3e4f5a6b"
+      ]
+    },
+    "WsCommentUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "comment.updated"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "threadId": {
+          "$ref": "#/$defs/ThreadId"
+        },
+        "commentId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CommentId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change": {
+          "type": "string",
+          "enum": [
+            "edited",
+            "deleted",
+            "resolved",
+            "reopened"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "threadId",
+        "commentId",
+        "change"
+      ],
+      "additionalProperties": false,
+      "description": "A comment was edited or deleted, or its thread resolved or reopened (`commentId` is null for resolve/reopen); ids only",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "comment.updated",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "threadId": "01950000-0000-7000-8000-000000000a01",
+          "commentId": "01950000-0000-7000-8000-000000000a02",
+          "change": "edited"
+        },
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "comment.updated",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "threadId": "01950000-0000-7000-8000-000000000a01",
+          "commentId": null,
+          "change": "resolved"
+        }
+      ]
+    },
+    "WsCommentAnchorsHealed": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "event"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "prev": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "at": {
+          "$ref": "#/$defs/Instant"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "teamId": {
+          "$ref": "#/$defs/TeamId"
+        },
+        "actor": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "user",
+                "agent",
+                "system"
+              ]
+            },
+            "id": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/UserId"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "clientId": {
+              "type": "string",
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "additionalProperties": false
+        },
+        "clientMutationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "event": {
+          "type": "string",
+          "const": "comment.anchors_healed"
+        },
+        "pageId": {
+          "$ref": "#/$defs/PageId"
+        },
+        "threadIds": {
+          "minItems": 1,
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ThreadId"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "prev",
+        "at",
+        "workspaceId",
+        "teamId",
+        "actor",
+        "event",
+        "pageId",
+        "threadIds"
+      ],
+      "additionalProperties": false,
+      "description": "Text anchors of these threads on one page were repaired; refetch them. Ids only",
+      "examples": [
+        {
+          "type": "event",
+          "seq": 42,
+          "prev": 41,
+          "at": "2026-12-09T11:00:00.000Z",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "teamId": "01950000-0000-7000-8000-000000000020",
+          "actor": {
+            "kind": "user",
+            "id": "01950000-0000-7000-8000-000000000001"
+          },
+          "event": "comment.anchors_healed",
+          "pageId": "01950000-0000-7000-8000-000000000030",
+          "threadIds": [
+            "01950000-0000-7000-8000-000000000a01"
+          ]
+        }
+      ]
+    },
+    "WsNotice": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/WsNoticeCreated"
+        },
+        {
+          "$ref": "#/$defs/WsNoticeRead"
+        },
+        {
+          "$ref": "#/$defs/WsFavoritesChanged"
+        },
+        {
+          "$ref": "#/$defs/WsNoticeRemoved"
+        },
+        {
+          "$ref": "#/$defs/WsRowDerived"
+        },
+        {
+          "$ref": "#/$defs/WsWorkspaceUpdated"
+        }
+      ],
+      "description": "A message outside the event sequence (lossy, never replayed), discriminated by `notice`",
+      "examples": [
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "notification.created",
+          "notificationId": "01950000-0000-7000-8000-000000000c01"
+        }
+      ]
+    },
+    "WsNoticeCreated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notice"
+        },
+        "notice": {
+          "type": "string",
+          "const": "notification.created"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "notificationId": {
+          "$ref": "#/$defs/NotificationId"
+        }
+      },
+      "required": [
+        "type",
+        "notice",
+        "workspaceId",
+        "notificationId"
+      ],
+      "additionalProperties": false,
+      "description": "A new notification for the connected user in this workspace; only that user's sockets receive it",
+      "examples": [
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "notification.created",
+          "notificationId": "01950000-0000-7000-8000-000000000c01"
+        }
+      ]
+    },
+    "NotificationId": {
+      "$ref": "#/$defs/Uuid"
+    },
+    "WsNoticeRead": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notice"
+        },
+        "notice": {
+          "type": "string",
+          "const": "notification.read"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "ids": {
+          "anyOf": [
+            {
+              "maxItems": 100,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/NotificationId"
+              }
+            },
+            {
+              "type": "string",
+              "const": "all"
+            }
+          ]
+        },
+        "unreadCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "notice",
+        "workspaceId",
+        "ids",
+        "unreadCount"
+      ],
+      "additionalProperties": false,
+      "description": "Notifications were marked read (on another device); `ids` lists up to 100 or is \"all\"",
+      "examples": [
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "notification.read",
+          "ids": [
+            "01950000-0000-7000-8000-000000000c01"
+          ],
+          "unreadCount": 2
+        },
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "notification.read",
+          "ids": "all",
+          "unreadCount": 0
+        }
+      ]
+    },
+    "WsFavoritesChanged": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notice"
+        },
+        "notice": {
+          "type": "string",
+          "const": "favorites.changed"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        }
+      },
+      "required": [
+        "type",
+        "notice",
+        "workspaceId"
+      ],
+      "additionalProperties": false,
+      "description": "The connected user's favorites list changed in this workspace (on another device)",
+      "examples": [
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "favorites.changed"
+        }
+      ]
+    },
+    "WsNoticeRemoved": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notice"
+        },
+        "notice": {
+          "type": "string",
+          "const": "notification.removed"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "ids": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/NotificationId"
+          }
+        },
+        "unreadCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "notice",
+        "workspaceId",
+        "ids",
+        "unreadCount"
+      ],
+      "additionalProperties": false,
+      "description": "Notifications left or may have rejoined the inbox (comment deleted, archived, or their page trashed, restored or deleted for good); set the unread count. Drop `ids`; an empty `ids` means fetch the list again",
+      "examples": [
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "notification.removed",
+          "ids": [
+            "01950000-0000-7000-8000-000000000c01"
+          ],
+          "unreadCount": 0
+        }
+      ]
+    },
+    "WsRowDerived": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notice"
+        },
+        "notice": {
+          "type": "string",
+          "const": "row.derived"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        },
+        "collectionId": {
+          "$ref": "#/$defs/CollectionId"
+        },
+        "rowId": {
+          "$ref": "#/$defs/PageId"
+        }
+      },
+      "required": [
+        "type",
+        "notice",
+        "workspaceId",
+        "collectionId",
+        "rowId"
+      ],
+      "additionalProperties": false,
+      "description": "A database row's card preview changed when it was rebuilt from its body; re-read the row",
+      "examples": [
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "row.derived",
+          "collectionId": "01950000-0000-7000-8000-0000000000c0",
+          "rowId": "01950000-0000-7000-8000-000000000030"
+        }
+      ]
+    },
+    "WsWorkspaceUpdated": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "notice"
+        },
+        "notice": {
+          "type": "string",
+          "const": "workspace.updated"
+        },
+        "workspaceId": {
+          "$ref": "#/$defs/WorkspaceId"
+        }
+      },
+      "required": [
+        "type",
+        "notice",
+        "workspaceId"
+      ],
+      "additionalProperties": false,
+      "description": "The workspace was renamed or its icon changed; every member's socket receives it, re-read the workspace",
+      "examples": [
+        {
+          "type": "notice",
+          "workspaceId": "01950000-0000-7000-8000-000000000010",
+          "notice": "workspace.updated"
+        }
+      ]
+    },
+    "WsCaughtUp": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "caught_up"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "epoch": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "type",
+        "seq",
+        "epoch"
+      ],
+      "additionalProperties": false,
+      "description": "Replay finished; live events follow with `prev` chained from this seq",
+      "examples": [
+        {
+          "type": "caught_up",
+          "seq": 41,
+          "epoch": "e1"
+        }
+      ]
+    },
+    "WsReset": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "reset"
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "epoch",
+            "too_far",
+            "access_changed",
+            "server"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "description": "The client must drop its cursor and refetch the visible screen",
+      "examples": [
+        {
+          "type": "reset",
+          "reason": "access_changed"
+        }
+      ]
+    },
+    "WsUpgradeRequired": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "upgrade_required"
+        },
+        "minProtocol": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "type",
+        "minProtocol"
+      ],
+      "additionalProperties": false,
+      "description": "The client protocol is too old; it must reload and stop reconnecting",
+      "examples": [
+        {
+          "type": "upgrade_required",
+          "minProtocol": 2
+        }
+      ]
+    },
+    "WsPong": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "pong"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Answer to `ping`",
+      "examples": [
+        {
+          "type": "pong"
+        }
+      ]
+    },
+    "WsError": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "error"
+        },
+        "code": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "type",
+        "code"
+      ],
+      "additionalProperties": false,
+      "description": "A protocol error before the socket closes",
+      "examples": [
+        {
+          "type": "error",
+          "code": "VALIDATION_FAILED"
+        }
+      ]
+    }
+  }
+}

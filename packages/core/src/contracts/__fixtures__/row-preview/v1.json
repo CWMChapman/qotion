@@ -1,0 +1,39 @@
+[
+  {
+    "v": 1,
+    "kind": "text",
+    "lines": [
+      {
+        "type": "heading",
+        "text": "Plan"
+      },
+      {
+        "type": "todo",
+        "text": "Draft",
+        "checked": true
+      },
+      {
+        "type": "todo",
+        "text": "",
+        "checked": false
+      },
+      {
+        "type": "bullet",
+        "text": "Ship"
+      },
+      {
+        "type": "text",
+        "text": "Notes"
+      }
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "image",
+    "fileId": "01950000-0000-7000-8000-000000000090"
+  },
+  {
+    "v": 1,
+    "kind": "empty"
+  }
+]

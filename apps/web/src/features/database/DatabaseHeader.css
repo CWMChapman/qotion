@@ -1,0 +1,171 @@
+/* Full-page database header: hover controls, icon, title, actions, description. Colours only through tokens. */
+.db-header {
+  padding-top: 24px;
+}
+
+.db-header-controls {
+  display: flex;
+  gap: 4px;
+  height: 28px;
+  opacity: 0;
+}
+
+.db-header:hover .db-header-controls,
+.db-header:focus-within .db-header-controls {
+  opacity: 1;
+}
+
+.db-header-control {
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: transparent;
+  color: var(--text-3);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.db-header-control:hover {
+  background: var(--hover);
+}
+
+/* Touch: nothing to hover, so the controls are always there. */
+@media (hover: none) {
+  .db-header-controls {
+    height: 44px;
+    opacity: 1;
+  }
+
+  .db-header-control {
+    min-height: 44px;
+  }
+}
+
+.db-header-icon {
+  display: block;
+  width: max-content;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 56px;
+  line-height: 1.2;
+}
+
+button.db-header-icon {
+  cursor: pointer;
+}
+
+/* A full-page database's icon overlaps the bottom edge of its cover, so it goes above the hover controls. */
+.page--has-cover > .database .db-header {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+}
+
+.page--has-cover > .database .db-header-icon {
+  position: relative;
+  z-index: 1;
+  order: -1;
+  align-self: flex-start;
+  margin-top: -32px;
+}
+
+.db-icon-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px;
+}
+
+.db-header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.db-header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.db-title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+textarea.db-title {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+}
+
+textarea.db-title::placeholder {
+  color: var(--text-placeholder);
+}
+
+.db-desc {
+  margin: 6px 0 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 21px;
+  max-width: 708px;
+}
+
+.db-desc-input {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  padding: 0;
+  field-sizing: content;
+  background: transparent;
+  font-family: inherit;
+}
+
+@media (width <= 768px) {
+  .db-header {
+    padding-top: 8px;
+  }
+
+  /* The buttons' text, not their padding, starts on the page's left edge. */
+  .db-header-controls {
+    height: auto;
+    margin-left: -8px;
+    opacity: 1;
+  }
+
+  .db-header-controls .db-header-control {
+    min-height: 44px;
+    padding: 0 8px;
+  }
+
+  .db-header-controls .db-header-control--in-menu {
+    display: none;
+  }
+
+  .db-title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+@media (hover: none) {
+  .db-header-controls {
+    opacity: 1;
+  }
+}

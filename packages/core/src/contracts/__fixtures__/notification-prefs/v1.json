@@ -1,0 +1,26 @@
+[
+  {
+    "v": 1,
+    "muted": false,
+    "push": "all",
+    "email": "mentions",
+    "digest": false,
+    "zone": "UTC"
+  },
+  {
+    "v": 1,
+    "muted": true,
+    "push": "off",
+    "email": "off",
+    "digest": true,
+    "zone": "Asia/Kolkata"
+  },
+  {
+    "v": 1,
+    "muted": false,
+    "push": "mentions",
+    "email": "all",
+    "digest": true,
+    "zone": "America/New_York"
+  }
+]

@@ -1,0 +1,97 @@
+/* Design tokens, dark theme. Imported by tokens.css. Surfaces, text, lines, shadows and the dark pill set. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --text: rgb(240 239 237);
+  --text-2: rgb(255 255 255 / 46%);
+  --text-3: rgb(125 122 117);
+  --text-4: rgb(255 255 255 / 28%);
+  --text-placeholder: rgb(255 255 255 / 18%);
+  --sidebar-text: rgb(255 255 255 / 60%);
+  --sb-icon: rgb(255 255 255 / 45%);
+  --danger-hover-text: rgb(255 115 105);
+  --editor-text: rgb(240 239 237);
+  --link-underline: rgb(255 255 255 / 40%);
+  --link-underline-soft: rgb(255 255 255 / 25%);
+  --editor-side-menu: rgb(255 255 255 / 35%);
+  --bg: #191919;
+  --sidebar-bg: #202020;
+  --sidebar-edge: rgb(255 255 255 / 4%);
+  --sb-active-bg: rgb(255 255 255 / 8%);
+  --sb-divider: rgb(255 255 255 / 6%);
+  --surface-muted: rgb(38 38 38);
+  --card-hover-bg: rgb(44 44 44);
+  --weekend-bg: rgb(31 31 31);
+  --open-btn-hover-bg: rgb(55 55 55);
+  --table-row-hover: rgb(255 255 255 / 3%);
+  --hover: rgb(255 255 255 / 5.5%);
+  --hover-strong: rgb(255 255 255 / 10%);
+  --border: rgb(47 47 47);
+  --border-strong: rgb(255 255 255 / 16%);
+  --checkbox-border: rgb(255 255 255 / 40%);
+  --modal-backdrop: rgb(0 0 0 / 50%);
+  --team-icon-purple-bg: hsl(275deg 25% 26%);
+  --team-icon-purple-fg: hsl(275deg 60% 78%);
+  --team-icon-yellow-bg: hsl(40deg 50% 25%);
+  --team-icon-yellow-fg: hsl(40deg 70% 65%);
+  --shadow-pop: rgb(0 0 0 / 30%) 0 0 0 1px, rgb(0 0 0 / 40%) 0 3px 6px, rgb(0 0 0 / 50%) 0 9px 24px;
+  --shadow-card: rgb(0 0 0 / 40%) 0 0 0 1px, rgb(0 0 0 / 30%) 0 2px 4px;
+  --shadow-peek: rgb(0 0 0 / 30%) 0 0 0 1px, rgb(0 0 0 / 30%) 0 3px 6px, rgb(0 0 0 / 40%) 0 9px 24px;
+  --shadow-home-card: rgb(0 0 0 / 40%) 0 0 0 1px, rgb(0 0 0 / 50%) 0 4px 10px;
+
+  /* pills: same hue as light, bg lightness about 25-30% */
+  --pill-default-bg: rgb(255 255 255 / 10%);
+  --pill-default-fg: rgb(255 255 255 / 81%);
+  --pill-default-dot: hsl(0deg 0% 55%);
+  --pill-default-column: rgb(37 37 37);
+  --pill-gray-bg: hsl(0deg 0% 27%);
+  --pill-gray-fg: rgb(255 255 255 / 81%);
+  --pill-gray-dot: hsl(0deg 0% 55%);
+  --pill-gray-column: hsl(0deg 0% 17%);
+  --pill-brown-bg: hsl(20deg 25% 27%);
+  --pill-brown-fg: rgb(255 255 255 / 81%);
+  --pill-brown-dot: hsl(20deg 30% 55%);
+  --pill-brown-column: hsl(20deg 8% 17%);
+  --pill-orange-bg: hsl(25deg 55% 28%);
+  --pill-orange-fg: rgb(255 255 255 / 81%);
+  --pill-orange-dot: hsl(25deg 80% 52%);
+  --pill-orange-column: hsl(25deg 15% 17%);
+  --pill-yellow-bg: hsl(42deg 60% 27%);
+  --pill-yellow-fg: rgb(255 255 255 / 81%);
+  --pill-yellow-dot: hsl(42deg 65% 52%);
+  --pill-yellow-column: hsl(42deg 15% 17%);
+  --pill-green-bg: hsl(140deg 30% 25%);
+  --pill-green-fg: rgb(255 255 255 / 81%);
+  --pill-green-dot: hsl(140deg 40% 50%);
+  --pill-green-column: hsl(140deg 10% 16%);
+  --pill-blue-bg: hsl(205deg 45% 25%);
+  --pill-blue-fg: rgb(255 255 255 / 81%);
+  --pill-blue-dot: hsl(205deg 55% 52%);
+  --pill-blue-column: hsl(205deg 15% 16%);
+  --pill-purple-bg: hsl(275deg 30% 28%);
+  --pill-purple-fg: rgb(255 255 255 / 81%);
+  --pill-purple-dot: hsl(275deg 40% 60%);
+  --pill-purple-column: hsl(275deg 12% 17%);
+  --pill-pink-bg: hsl(330deg 40% 28%);
+  --pill-pink-fg: rgb(255 255 255 / 81%);
+  --pill-pink-dot: hsl(330deg 55% 58%);
+  --pill-pink-column: hsl(330deg 12% 17%);
+  --pill-red-bg: hsl(5deg 45% 28%);
+  --pill-red-fg: rgb(255 255 255 / 81%);
+  --pill-red-dot: hsl(5deg 65% 58%);
+  --pill-red-column: hsl(5deg 12% 17%);
+}
+
+/* Accent level overrides in dark mode (must outrank :root[data-theme="dark"]). */
+:root[data-theme="dark"][data-accent-level="l2"], :root[data-theme="dark"][data-accent-level="l3"] {
+  --border: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 20%);
+  --border-strong: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 30%);
+  --hover: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 90% / 5.5%);
+  --hover-strong: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 90% / 10%);
+}
+
+/* The two lightnesses are #191919 and #202020, so tinting keeps the default's sidebar step. */
+:root[data-theme="dark"][data-accent-level="l3"] {
+  --bg: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 9.8%);
+  --sidebar-bg: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 12.5%);
+}

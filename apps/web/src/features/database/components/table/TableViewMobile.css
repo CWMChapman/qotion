@@ -1,0 +1,48 @@
+/* The table on a phone. Column widths are clamped in useColumnWidths. */
+@media (width <= 768px) {
+  .table-scroll {
+    overscroll-behavior-x: contain;
+  }
+
+  /* A mask, not an overlay: it stays at the edge while the content scrolls under it. */
+  .table-scroll.table-scroll--more {
+    mask-image: linear-gradient(to left, transparent, var(--bg) 16px);
+  }
+
+  /* The name column stays while the others scroll. */
+  .table .t-cell.t-title,
+  .table .t-cell.t-htitle {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--bg);
+    box-shadow:
+      1px 0 0 var(--border),
+      6px 0 8px -6px var(--modal-backdrop);
+  }
+
+  /* A long press opens the row actions, not the text selection. */
+  .table .t-body {
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .table .t-body input {
+    user-select: text;
+  }
+}
+
+/* No hover: the invisible buttons would be hit zones. Tap opens, a long press has the actions. */
+@media (width <= 768px) and (hover: none) {
+  .table .row-add-btn,
+  .table .row-handle-btn,
+  .table .t-title .open-btn {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .table .t-resizer {
+    display: none;
+  }
+}

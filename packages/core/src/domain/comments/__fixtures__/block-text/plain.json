@@ -1,0 +1,82 @@
+{
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Hello world",
+          "styles": {}
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "type": "paragraph",
+      "content": []
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p1"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "Hello world"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p2"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "p1",
+      "text": "Hello world",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 11,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    },
+    {
+      "blockId": "p2",
+      "text": "",
+      "nonText": false,
+      "runs": []
+    }
+  ]
+}

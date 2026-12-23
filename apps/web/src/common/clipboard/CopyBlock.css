@@ -1,0 +1,65 @@
+/* Text to paste somewhere else, with a Copy button. Colours only through tokens. */
+.copy-block {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+
+.copy-block .copy-block__text {
+  flex: 1;
+  min-width: 0;
+  max-height: 180px;
+  margin: 0;
+  padding: 6px 8px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-family: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.copy-block .copy-block__text code {
+  padding: 0;
+  background: none;
+}
+
+.copy-block__copy {
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.copy-block__copy:hover {
+  background: var(--hover);
+}
+
+.copy-block__status {
+  flex-basis: 100%;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.copy-block__status:empty {
+  flex-basis: 0;
+}
+
+@media (width <= 768px) {
+  .copy-block__copy {
+    height: auto;
+    min-height: 44px;
+  }
+}

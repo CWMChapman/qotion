@@ -1,0 +1,192 @@
+/* Page header: Notion hover chrome, comments + actions, and big editable title. */
+.page-header {
+  padding-top: 8px;
+}
+
+.page-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.page-header__spacer {
+  flex: 1;
+}
+
+.page-header__actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.page-header__edited {
+  margin-right: 4px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.page-header__star--active {
+  color: var(--text);
+}
+
+.page-header__star--active svg {
+  fill: currentcolor;
+}
+
+.page-header__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.page-header__comments {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.page-header__comments:hover,
+.page-header__comments--active {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.page-header__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 4px 0 4px -4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 44px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.page-header__icon:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.page-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  margin-top: 4px;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.page-header:hover .page-header__controls,
+.page-header:focus-within .page-header__controls,
+.page-header__controls--open {
+  opacity: 1;
+}
+
+.page-header__control {
+  height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.page-header__control:hover {
+  background: var(--hover);
+  color: var(--text-2);
+}
+
+.page-title {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  padding: 3px 0;
+  margin: 4px 0 8px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  background: transparent;
+  color: var(--text);
+}
+
+.page-title::placeholder {
+  color: var(--text-placeholder);
+}
+
+@media (width <= 768px) {
+  .page-header__edited,
+  .page-header__comments-label {
+    display: none;
+  }
+}
+
+/* Touch: nothing to hover, so the controls are always there. */
+@media (hover: none) {
+  .page-header__controls {
+    min-height: 44px;
+    margin-top: 0;
+    opacity: 1;
+  }
+
+  .page-header__control {
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+/* Phone: one left edge at 16px (the full page pads 20px), less space above the title. */
+@media (width <= 768px) {
+  .page.mode-full .page-inner:has(> .page-header) {
+    padding-top: 16px;
+  }
+
+  .page.mode-full .page-header {
+    margin-inline: -4px;
+    padding-top: 0;
+  }
+
+  /* Button padding must not push their text off the edge. Always shown: some phones report hover (a stylus). */
+  .page-header__controls {
+    min-height: 44px;
+    margin-top: 0;
+    margin-left: -8px;
+    opacity: 1;
+  }
+
+  .page-header__control {
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .page-title {
+    font-size: 30px;
+    line-height: 36px;
+  }
+}
+
+/* The icon overlaps the bottom edge of the page's cover. */
+.page--has-cover .page-header .page-header__icon {
+  position: relative;
+  z-index: 1;
+  margin-top: -36px;
+}

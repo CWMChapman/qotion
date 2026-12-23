@@ -1,0 +1,23 @@
+/* The "No results" empty state: centred in the fixed-size list, without a section heading. */
+.search-modal__results:has(> .search-modal__empty) {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-modal__results > .search-modal__empty {
+  margin: auto 0;
+}
+
+.search-modal__results:has(.search-modal__hint) > .search-modal__heading {
+  display: none;
+}
+
+.search-modal__hint {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+/* Nothing to list yet: the palette is only as tall as it needs. */
+.search-modal:has(.search-modal__no-recents) {
+  height: auto;
+}

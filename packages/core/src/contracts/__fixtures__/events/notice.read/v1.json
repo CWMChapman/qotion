@@ -1,0 +1,18 @@
+[
+  {
+    "type": "notice",
+    "notice": "notification.read",
+    "workspaceId": "01950000-0000-7000-8000-000000000010",
+    "ids": [
+      "01950000-0000-7000-8000-000000000c01"
+    ],
+    "unreadCount": 2
+  },
+  {
+    "type": "notice",
+    "notice": "notification.read",
+    "workspaceId": "01950000-0000-7000-8000-000000000010",
+    "ids": "all",
+    "unreadCount": 0
+  }
+]

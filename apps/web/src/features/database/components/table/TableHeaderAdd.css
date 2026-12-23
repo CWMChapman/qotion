@@ -1,0 +1,56 @@
+/* The "+" after the last column, and the room a table inside a page needs for its row buttons. */
+.t-head-cols {
+  display: contents;
+}
+
+.t-hadd {
+  display: flex;
+  flex: none;
+  border-left: 1px solid var(--border);
+}
+
+.t-hadd .prop-editor__add {
+  display: flex;
+}
+
+/* A drawn "+": the button keeps its "+ Property" name. */
+.t-hadd .prop-editor__add-btn {
+  width: 32px;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0;
+  cursor: pointer;
+  color: var(--text-3);
+  background:
+    linear-gradient(currentcolor 0 0) center / 12px 1.5px no-repeat,
+    linear-gradient(currentcolor 0 0) center / 1.5px 12px no-repeat;
+}
+
+.t-hadd .prop-editor__add-btn:hover {
+  background-color: var(--hover);
+}
+
+/* A table inside a page has no page gutter: it makes its own for the row buttons, without moving. */
+@media (width > 768px) {
+  .page-body .database .view-table .table-scroll {
+    margin-left: -40px;
+  }
+
+  .page-body .database .view-table .page-pad-left {
+    padding-left: 40px;
+  }
+}
+
+@media (width <= 768px) {
+  /* Properties are not added from a phone's table. */
+  .t-hadd {
+    display: none;
+  }
+}
+
+/* A narrow window with a mouse: the 16px phone gutter would clip the row buttons. */
+@media (width <= 768px) and (hover: hover) {
+  .database .view-table .table-scroll .page-pad-left {
+    padding-left: 40px;
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "type": "event",
+    "seq": 42,
+    "prev": 41,
+    "at": "2026-12-10T11:00:00.000Z",
+    "workspaceId": "01950000-0000-7000-8000-000000000010",
+    "teamId": "01950000-0000-7000-8000-000000000020",
+    "actor": {
+      "kind": "user",
+      "id": "01950000-0000-7000-8000-000000000001"
+    },
+    "event": "page.created",
+    "pageId": "01950000-0000-7000-8000-000000000030",
+    "parentType": "team",
+    "parentPageId": null,
+    "title": "Par (copy)",
+    "icon": null,
+    "position": "a1",
+    "version": 1,
+    "hasChildren": true
+  }
+]

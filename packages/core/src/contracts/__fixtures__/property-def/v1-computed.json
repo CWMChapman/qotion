@@ -1,0 +1,30 @@
+[
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000063",
+    "name": "Date Created",
+    "type": "created_time",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000064",
+    "name": "Last edited",
+    "type": "last_edited_time",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000065",
+    "name": "Created by",
+    "type": "created_by",
+    "config": {}
+  },
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000066",
+    "name": "Last edited by",
+    "type": "last_edited_by",
+    "config": {}
+  }
+]

@@ -1,0 +1,2 @@
+ALTER TABLE "user_prefs" ADD COLUMN "last_workspace_id" text;--> statement-breakpoint
+ALTER TABLE "user_prefs" ADD CONSTRAINT "user_prefs_last_workspace_id_workspaces_id_fk" FOREIGN KEY ("last_workspace_id") REFERENCES "public"."workspaces"("id") ON DELETE set null ON UPDATE no action;

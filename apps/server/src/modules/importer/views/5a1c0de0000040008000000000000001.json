@@ -1,0 +1,389 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000101",
+    "name": "Default view",
+    "type": "table",
+    "visible": [
+      "Attendees",
+      "Budget OK",
+      "Category",
+      "Event",
+      "Event Date",
+      "Event URL",
+      "Flyer Link",
+      "Host",
+      "Invites",
+      "Needs Volunteer",
+      "Retro Notes",
+      "Season",
+      "Signup Link",
+      "Status",
+      "Style",
+      "Summary",
+      "Theme",
+      "Turnout %",
+      "Venue",
+      "Waitlist"
+    ],
+    "widths": {
+      "Attendees": 180,
+      "Budget OK": 180,
+      "Category": 180,
+      "Event": 400,
+      "Event Date": 180,
+      "Event URL": 180,
+      "Flyer Link": 180,
+      "Host": 180,
+      "Invites": 180,
+      "Needs Volunteer": 180,
+      "Retro Notes": 180,
+      "Season": 180,
+      "Signup Link": 180,
+      "Status": 180,
+      "Style": 180,
+      "Summary": 360,
+      "Theme": 180,
+      "Turnout %": 180,
+      "Venue": 180,
+      "Waitlist": 180
+    }
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000102",
+    "name": "Calendar",
+    "type": "calendar",
+    "calendarBy": "Event Date",
+    "visible": [
+      "Event",
+      "Venue",
+      "Category",
+      "Status"
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000103",
+    "name": "Pipeline",
+    "type": "board",
+    "cardLayout": "compact",
+    "visible": [
+      "Event",
+      "Venue",
+      "Category",
+      "Event Date",
+      "Budget OK"
+    ],
+    "groupBy": {
+      "property": "Status",
+      "hideEmpty": false,
+      "sort": "ascending"
+    },
+    "sorts": [
+      {
+        "property": "Event Date",
+        "direction": "ascending"
+      }
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000104",
+    "name": "Next 7 Days",
+    "type": "table",
+    "filter": {
+      "type": "group",
+      "operator": "and",
+      "filters": [
+        {
+          "type": "property",
+          "property": "Event Date",
+          "propertyType": "date",
+          "operator": "date_is_on_or_after",
+          "value": {
+            "type": "relative",
+            "value": "today"
+          }
+        },
+        {
+          "type": "property",
+          "property": "Event Date",
+          "propertyType": "date",
+          "operator": "date_is_on_or_before",
+          "value": {
+            "type": "relative",
+            "value": "one_week_from_now"
+          }
+        }
+      ]
+    },
+    "sorts": [
+      {
+        "property": "Event Date",
+        "direction": "ascending"
+      }
+    ],
+    "visible": [
+      "Event",
+      "Event Date",
+      "Venue",
+      "Category",
+      "Style",
+      "Status",
+      "Host",
+      "Budget OK",
+      "Summary"
+    ],
+    "widths": {
+      "Event": 420,
+      "Event Date": 180,
+      "Venue": 180,
+      "Category": 180,
+      "Style": 180,
+      "Status": 180,
+      "Host": 180,
+      "Budget OK": 180,
+      "Summary": 360
+    }
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000105",
+    "name": "By Category",
+    "type": "table",
+    "groupBy": {
+      "property": "Category",
+      "hideEmpty": true,
+      "sort": "manual"
+    },
+    "quickFilters": [
+      {
+        "id": "00000000-0000-4000-9000-000000000001",
+        "property": "Venue",
+        "operator": "enum_is"
+      },
+      {
+        "id": "00000000-0000-4000-9000-000000000002",
+        "property": "Season",
+        "operator": "enum_is"
+      },
+      {
+        "id": "00000000-0000-4000-9000-000000000003",
+        "property": "Status",
+        "operator": "status_is_group"
+      }
+    ],
+    "sorts": [
+      {
+        "property": "Event Date",
+        "direction": "ascending"
+      }
+    ],
+    "visible": [
+      "Event",
+      "Event Date",
+      "Venue",
+      "Style",
+      "Status",
+      "Host"
+    ],
+    "widths": {
+      "Event": 380,
+      "Event Date": 180,
+      "Venue": 180,
+      "Style": 180,
+      "Status": 180,
+      "Host": 180
+    }
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000106",
+    "name": "Volunteer Queue",
+    "type": "table",
+    "filter": {
+      "type": "group",
+      "operator": "and",
+      "filters": [
+        {
+          "type": "group",
+          "operator": "or",
+          "filters": [
+            {
+              "type": "property",
+              "property": "Needs Volunteer",
+              "propertyType": "select",
+              "operator": "enum_is",
+              "value": {
+                "type": "exact",
+                "value": "Greeter"
+              }
+            },
+            {
+              "type": "property",
+              "property": "Needs Volunteer",
+              "propertyType": "select",
+              "operator": "enum_is",
+              "value": {
+                "type": "exact",
+                "value": "Cook"
+              }
+            },
+            {
+              "type": "property",
+              "property": "Needs Volunteer",
+              "propertyType": "select",
+              "operator": "enum_is",
+              "value": {
+                "type": "exact",
+                "value": "Greeter + Cook"
+              }
+            }
+          ]
+        },
+        {
+          "type": "property",
+          "property": "Status",
+          "propertyType": "status",
+          "operator": "status_is_not",
+          "value": {
+            "type": "is_option",
+            "value": "Done"
+          }
+        }
+      ]
+    },
+    "sorts": [
+      {
+        "property": "Event Date",
+        "direction": "ascending"
+      }
+    ],
+    "visible": [
+      "Event",
+      "Needs Volunteer",
+      "Event Date",
+      "Venue",
+      "Category",
+      "Status",
+      "Flyer Link",
+      "Summary"
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000107",
+    "name": "Wrap-up",
+    "type": "table",
+    "filter": {
+      "type": "group",
+      "operator": "and",
+      "filters": [
+        {
+          "type": "property",
+          "property": "Status",
+          "propertyType": "status",
+          "operator": "status_is",
+          "value": {
+            "type": "is_option",
+            "value": "Done"
+          }
+        }
+      ]
+    },
+    "quickFilters": [
+      {
+        "id": "00000000-0000-4000-9000-000000000004",
+        "property": "Venue",
+        "operator": "enum_is"
+      },
+      {
+        "id": "00000000-0000-4000-9000-000000000005",
+        "property": "Category",
+        "operator": "enum_is"
+      }
+    ],
+    "sorts": [
+      {
+        "property": "Event Date",
+        "direction": "descending"
+      }
+    ],
+    "visible": [
+      "Event",
+      "Event Date",
+      "Venue",
+      "Category",
+      "Invites",
+      "Attendees",
+      "Turnout %",
+      "Waitlist",
+      "Event URL",
+      "Retro Notes"
+    ]
+  },
+  {
+    "id": "00000000-0000-4000-8000-000000000108",
+    "name": "Suggestion Box",
+    "type": "table",
+    "filter": {
+      "type": "group",
+      "operator": "or",
+      "filters": [
+        {
+          "type": "property",
+          "property": "Status",
+          "propertyType": "status",
+          "operator": "status_is",
+          "value": {
+            "type": "is_option",
+            "value": "Proposed"
+          }
+        },
+        {
+          "type": "property",
+          "property": "Status",
+          "propertyType": "status",
+          "operator": "status_is",
+          "value": {
+            "type": "is_option",
+            "value": "On Hold"
+          }
+        }
+      ]
+    },
+    "quickFilters": [
+      {
+        "id": "00000000-0000-4000-9000-000000000006",
+        "property": "Category",
+        "operator": "enum_is"
+      },
+      {
+        "id": "00000000-0000-4000-9000-000000000007",
+        "property": "Venue",
+        "operator": "enum_is"
+      },
+      {
+        "id": "00000000-0000-4000-9000-000000000008",
+        "property": "Theme",
+        "operator": "enum_is"
+      }
+    ],
+    "sorts": [
+      {
+        "property": "Event",
+        "direction": "ascending"
+      }
+    ],
+    "visible": [
+      "Event",
+      "Status",
+      "Venue",
+      "Category",
+      "Theme",
+      "Summary"
+    ],
+    "widths": {
+      "Event": 300,
+      "Status": 180,
+      "Venue": 180,
+      "Category": 180,
+      "Theme": 180,
+      "Summary": 360
+    }
+  }
+]

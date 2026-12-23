@@ -1,0 +1,111 @@
+/* Database page layout: header, view bar, table scroll.
+   Colours only through tokens. */
+.page-pad {
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.page-pad-left {
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+  width: max-content;
+  min-width: 100%;
+}
+
+.view-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  min-height: 42px;
+  position: relative;
+}
+
+.view-bar::after {
+  content: "";
+  position: absolute;
+  left: var(--pad-x);
+  right: var(--pad-x);
+  bottom: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.database.inline .view-bar {
+  margin-top: 4px;
+}
+
+.view-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.view-body {
+  padding-top: 0;
+  padding-bottom: 80px;
+}
+
+.database.inline .view-body {
+  padding-bottom: 24px;
+}
+
+.table-scroll {
+  overflow: auto visible;
+}
+
+@media (width <= 768px) {
+  .view-bar {
+    flex-wrap: wrap;
+  }
+
+  .view-tools {
+    margin-left: auto;
+  }
+
+  .view-bar::after {
+    left: 0;
+    right: 0;
+  }
+}
+
+.db-state {
+  padding: 96px var(--pad-x) 0;
+  color: var(--text-3);
+}
+
+.page-body .database .page-pad,
+.page-body .database .page-pad-left {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.page-body .database .view-bar::after {
+  left: 0;
+  right: 0;
+}
+
+.page-body .database .board,
+.page-body .database .calendar {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.db-skeleton {
+  margin-top: 18px;
+}
+
+.page-body .database .db-skeleton {
+  padding-inline: 0;
+}
+
+/* Phone: an inline table or board scrolls from screen edge to screen edge; its content keeps the gutter. */
+@media (width <= 768px) {
+  .page-body .database .view-body:is(.view-table, .view-board) {
+    margin-inline: calc(-1 * var(--pad-x));
+  }
+
+  .page-body .database .view-body :is(.page-pad-left, .board) {
+    padding-inline: var(--pad-x);
+  }
+}

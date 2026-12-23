@@ -1,0 +1,17 @@
+[
+  {
+    "v": 1,
+    "source": "fixture",
+    "databaseId": "5a1c0de0000040008000000000000001",
+    "dryRun": false,
+    "collection": { "action": "create", "collectionId": "01950000-0000-7000-8000-000000000101", "pageId": "01950000-0000-7000-8000-000000000100" },
+    "properties": { "created": 2, "updated": 0, "unchanged": 0, "skipped": 0 },
+    "options": { "created": 2, "updated": 0, "unchanged": 0, "skipped": 0 },
+    "views": { "created": 1, "updated": 0, "unchanged": 0, "skipped": 0 },
+    "rows": { "created": 1, "updated": 0, "unchanged": 0, "skipped": 0 },
+    "bodies": { "written": 1, "skipped": 0 },
+    "files": { "downloaded": 1, "linked": 0, "failed": 0 },
+    "unsupported": [{ "kind": "block", "name": "Callout", "notionType": "callout", "detail": "imported as a paragraph" }],
+    "warnings": []
+  }
+]

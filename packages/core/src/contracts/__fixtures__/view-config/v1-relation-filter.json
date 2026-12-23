@@ -1,0 +1,21 @@
+[
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000080",
+    "widths": {},
+    "sorts": [],
+    "quickFilters": [],
+    "name": "Linked",
+    "type": "table",
+    "visible": ["01950000-0000-7000-8000-000000000060"],
+    "filter": {
+      "type": "group",
+      "operator": "and",
+      "filters": [
+        { "type": "property", "propertyId": "01950000-0000-7000-8000-000000000090", "operator": "relation_contains", "value": { "type": "row", "rowId": "01950000-0000-7000-8000-000000000031" } },
+        { "type": "property", "propertyId": "01950000-0000-7000-8000-000000000090", "operator": "relation_does_not_contain", "value": { "type": "row", "rowId": "01950000-0000-7000-8000-000000000032" } },
+        { "type": "property", "propertyId": "01950000-0000-7000-8000-000000000090", "operator": "relation_contains" }
+      ]
+    }
+  }
+]

@@ -1,0 +1,76 @@
+/* The list of templates: the dialog's side column, or the phone's first screen. */
+.template-list-nav__category {
+  margin: 12px 8px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.template-list-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.template-list-nav__item:hover {
+  background: var(--hover);
+}
+
+.template-list-nav__item[aria-current="true"] {
+  background: var(--hover-strong);
+  font-weight: 500;
+}
+
+.template-list-nav__icon {
+  flex: none;
+  width: 20px;
+  text-align: center;
+}
+
+.template-list-nav__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.template-list-nav--detailed {
+  padding: 0 8px 24px;
+}
+
+.template-list-nav--detailed .template-list-nav__item {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 10px 8px;
+  font-size: 16px;
+}
+
+.template-list-nav--detailed .template-list-nav__icon {
+  grid-row: span 2;
+  width: 32px;
+  font-size: 24px;
+}
+
+.template-list-nav__about {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* Import from Notion stands apart from the templates. */
+.template-list-nav--import {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.template-list-nav--import .template-list-nav__icon {
+  display: inline-flex;
+  justify-content: center;
+  color: var(--text-2);
+}

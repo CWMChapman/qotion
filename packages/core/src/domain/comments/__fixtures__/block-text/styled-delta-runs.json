@@ -1,0 +1,120 @@
+{
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "a ",
+          "styles": {}
+        },
+        {
+          "type": "text",
+          "text": "bold",
+          "styles": {
+            "bold": true
+          }
+        },
+        {
+          "type": "text",
+          "text": " and ",
+          "styles": {}
+        },
+        {
+          "type": "text",
+          "text": "italic",
+          "styles": {
+            "italic": true
+          }
+        },
+        {
+          "type": "text",
+          "text": " ",
+          "styles": {}
+        },
+        {
+          "type": "link",
+          "href": "https://example.com",
+          "content": [
+            {
+              "type": "text",
+              "text": "link",
+              "styles": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p1"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "a "
+                      },
+                      {
+                        "insert": "bold",
+                        "attributes": {
+                          "bold": {}
+                        }
+                      },
+                      {
+                        "insert": " and "
+                      },
+                      {
+                        "insert": "italic",
+                        "attributes": {
+                          "italic": {}
+                        }
+                      },
+                      {
+                        "insert": " "
+                      },
+                      {
+                        "insert": "link",
+                        "attributes": {
+                          "link": {
+                            "href": "https://example.com"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "p1",
+      "text": "a bold and italic link",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 22,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    }
+  ]
+}

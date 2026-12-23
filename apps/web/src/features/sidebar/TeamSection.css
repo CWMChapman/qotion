@@ -1,0 +1,198 @@
+/* Team row and its page list; the shared `.sb-item` frame lives in Sidebar.css. */
+.sb-team {
+  font-weight: 500;
+}
+
+.sb-item.sb-team {
+  gap: 9px;
+  margin-bottom: 1px;
+}
+
+.sb-item.sb-team--drop {
+  background: var(--drop-target-bg);
+  box-shadow: inset 0 0 0 1px var(--drop-target-ring);
+}
+
+.team-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--team-icon-yellow-bg);
+  color: var(--team-icon-yellow-fg);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.sb-new-page {
+  flex: none;
+  opacity: 0;
+}
+
+.sb-new-page:focus-visible,
+.sb-team:focus-within .sb-new-page,
+.sb-team:hover .sb-new-page {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .sb-new-page {
+    opacity: 1;
+  }
+}
+
+/* With a pointer, the buttons float over the right edge like a page row's, so the name gets the full row. */
+@media (hover: hover) and (width > 768px) {
+  .sb-team {
+    position: relative;
+  }
+
+  .sb-team > .sb-new-page {
+    position: absolute;
+    right: 8px;
+    width: 20px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0;
+  }
+
+  /* Notion's order is "+" then "…": the "+" is the one that follows the menu button. */
+  .sb-team > .sb-new-page ~ .sb-new-page {
+    right: 30px;
+  }
+
+  .sb-team:hover > .sb-text,
+  .sb-team:focus-within > .sb-text {
+    margin-right: 46px;
+  }
+
+  .sb-team.sb-team--label:hover > .sb-text,
+  .sb-team.sb-team--label:focus-within > .sb-text {
+    margin-right: 24px;
+  }
+}
+
+/* Tree rows shared by TeamSection and TreeNode: disclosure toggle, row link and nesting indent. */
+.sb-toggle {
+  flex: none;
+  width: 16px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: -4px;
+  border-radius: 4px;
+  color: var(--text-3);
+  background: transparent;
+  border: 0;
+}
+
+.sb-toggle.clickable:hover {
+  background: var(--hover-strong);
+}
+
+.sb-link {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+}
+
+/* Rows stay full width; each one indents itself by its depth (TreeNode.css). */
+.sb-children {
+  padding-left: 0;
+}
+
+/* The personal team reads as a section label, like "Teamspaces" (PAR-SP-PRIVHDR). */
+.sb-item.sb-team--label {
+  margin-bottom: 4px;
+}
+
+.sb-team--label {
+  min-height: 24px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.sb-team__label {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* With a pointer, a row's chevron takes the icon's slot on hover (a teamspace's, its avatar's), so icons line up (Notion). */
+@media (hover: hover) {
+  .sb-row.sb-page > .sb-toggle {
+    position: absolute;
+    z-index: 1; /* above the link */
+    left: calc(9px + var(--sb-depth, 0) * 8px);
+    width: 20px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .sb-item.sb-team {
+    position: relative;
+  }
+
+  .sb-item.sb-team > .sb-toggle {
+    position: absolute;
+    z-index: 1;
+    left: 8px;
+    width: 20px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .sb-item.sb-team:hover > .sb-toggle,
+  .sb-item.sb-team > .sb-toggle:focus-visible {
+    opacity: 1;
+  }
+
+  .sb-item.sb-team:hover > .sb-toggle ~ .team-icon,
+  .sb-item.sb-team > .sb-toggle:focus-visible ~ .team-icon {
+    visibility: hidden;
+  }
+
+  .sb-row.sb-page:hover > button.sb-toggle,
+  .sb-row.sb-page > button.sb-toggle:focus-visible {
+    opacity: 1;
+  }
+
+  .sb-row.sb-page:hover > button.sb-toggle ~ .sb-link .sb-emoji,
+  .sb-row.sb-page > button.sb-toggle:focus-visible ~ .sb-link .sb-emoji {
+    visibility: hidden;
+  }
+
+  .sb-row.sb-page:has(> .sb-rename) > .sb-toggle {
+    display: none;
+  }
+
+  .sb-row.sb-page > .sb-rename {
+    margin-left: 0;
+  }
+}
+
+@media (width <= 768px) {
+  /* Section headers ("Private", "Teamspaces") stay secondary text on a full-height row; a tap toggles. */
+  .sidebar .sb-team--label,
+  .sidebar .sb-label {
+    height: auto;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .sidebar .sb-team {
+    cursor: pointer;
+  }
+}

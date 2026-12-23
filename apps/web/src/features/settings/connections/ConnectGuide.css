@@ -1,0 +1,141 @@
+/* Settings → Connections → Connect Claude. Colours only through tokens. */
+.connect-guide {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.connect-guide__title {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.connect-guide__intro {
+  margin: 4px 0 12px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.connect-guide__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.connect-guide__tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.connect-guide__os {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.connect-guide__os span {
+  margin-right: 4px;
+}
+
+.connect-guide__os-option {
+  padding: 2px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.connect-guide__os-option[aria-pressed="true"] {
+  border-color: var(--border-strong);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.connect-guide__tab {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  cursor: pointer;
+}
+
+.connect-guide__tab:hover {
+  background: var(--hover);
+}
+
+.connect-guide__tab[aria-selected="true"] {
+  background: var(--hover);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.connect-guide__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.connect-guide__steps li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.connect-guide__tip {
+  margin: 12px 0 0;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.connect-guide code,
+.connect-guide kbd {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  font-family: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+  font-size: 12px;
+}
+
+.connect-guide a.connect-guide__download {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.connect-guide a.connect-guide__download:hover {
+  background: var(--hover);
+}
+
+.connect-guide a.connect-guide__link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.connect-guide a.connect-guide__link:hover {
+  text-decoration: underline;
+}
+
+.connect-guide__address {
+  margin: 16px 0 0;
+  color: var(--text-3);
+  font-size: 13px;
+}

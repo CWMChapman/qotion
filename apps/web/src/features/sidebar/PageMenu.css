@@ -1,0 +1,60 @@
+/* Move-to picker inside the page action popover. Colours only through tokens. */
+.sb-move-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 6px;
+}
+
+.sb-move-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: var(--text-2);
+}
+
+.sb-move-back:hover {
+  background: var(--hover);
+}
+
+.sb-move-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.sb-move-filter {
+  width: calc(100% - 16px);
+  height: 28px;
+  margin: 0 8px 6px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.sb-move-item {
+  font-size: 13px;
+}
+
+.sb-move-item.menu-item--active {
+  background: var(--hover);
+}
+
+.sb-move-item[aria-disabled="true"] {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.sb-menu-hint {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--text-3);
+}

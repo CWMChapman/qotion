@@ -1,0 +1,111 @@
+.comments-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  min-height: 100%;
+  box-sizing: border-box;
+  font-family: var(--font);
+}
+
+.comments-panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.comments-panel__person {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+/* The page composer is the panel's footer. */
+.comments-panel__compose {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: auto;
+  padding: 8px 0;
+  background: var(--bg);
+}
+
+.comments-panel__tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.comments-panel__tab {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.comments-panel__tab[aria-selected="true"] {
+  background: var(--hover);
+  font-weight: 600;
+}
+
+.comments-panel__error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--red);
+  font-size: 12px;
+}
+
+.comments-panel__status {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* Two of `Skeleton`'s bars stand for the first comments. */
+.comments-skeleton .skeleton__line:nth-child(n + 3) {
+  display: none;
+}
+
+@media (width <= 768px) {
+  .comments-panel .comments-panel__tab,
+  .comments-panel .comments-panel__error button,
+  .comments-panel .comments-panel__person {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .page-comments-drawer--sheet .comments-panel {
+    flex: 1 0 auto;
+    padding: 12px 16px 0;
+    overflow: visible;
+  }
+
+  .page-comments-drawer--sheet .comments-panel__compose {
+    margin: auto -16px 0;
+    padding: 8px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .comments-panel__screen {
+    padding: 0 16px 12px;
+  }
+
+  .comments-panel__screen .comments-thread {
+    border-bottom: 0;
+  }
+}

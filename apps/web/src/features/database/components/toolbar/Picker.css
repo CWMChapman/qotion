@@ -1,0 +1,31 @@
+/* Button-and-menu picker used by filter, sort and group rows. Colours only through tokens. */
+.picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 160px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.picker:hover {
+  background: var(--hover);
+}
+
+.picker > svg {
+  flex: none;
+  color: var(--text-3);
+}
+
+.picker-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}

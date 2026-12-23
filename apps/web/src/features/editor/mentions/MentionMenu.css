@@ -1,0 +1,121 @@
+.mention-menu {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  min-width: 200px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.mention-menu__heading {
+  padding: 6px 8px 2px;
+  color: var(--editor-text);
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.mention-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--editor-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mention-menu__item:hover,
+.mention-menu [aria-selected="true"] > .mention-menu__item {
+  background: var(--hover);
+}
+
+.mention-menu__empty {
+  padding: 6px 8px;
+  color: var(--editor-text);
+}
+
+.mention-menu__avatar,
+.mention-menu__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+}
+
+.mention-menu__avatar {
+  border-radius: 50%;
+  background: var(--hover-strong);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mention-menu__avatar::before {
+  content: attr(data-initial);
+}
+
+/* Phone: full width, docked above the keyboard bar. The floating wrapper's transform would capture `fixed`. */
+@media (width <= 768px) {
+  .bn-root div:has(> .mention-menu),
+  .bn-root div:has(> .mention-menu__empty) {
+    /* !important: beats floating-ui's inline styles */
+    position: static !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .bn-root .mention-menu,
+  .bn-root .mention-menu__empty {
+    position: fixed;
+    z-index: 95;
+    right: 0;
+    bottom: calc(var(--kb-inset, 0px) + var(--mobile-bar-h));
+    left: 0;
+    box-sizing: border-box;
+    max-height: calc(var(--vvh, 100dvh) * 0.45);
+    border-width: 1px 0 0;
+    border-radius: 0;
+    background: var(--bg);
+  }
+
+  .bn-root .mention-menu__item {
+    min-height: 48px;
+    gap: 10px;
+    padding-inline: 16px;
+    font-size: 16px;
+  }
+
+  .bn-root .mention-menu__heading {
+    padding-inline: 16px;
+  }
+
+  .bn-root .mention-menu__avatar,
+  .bn-root .mention-menu__icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .bn-root .mention-menu__avatar {
+    font-size: 13px;
+  }
+}
+
+/* Drawn from the attribute so the row's text stays the date word. */
+.mention-menu__date::before {
+  content: attr(data-date);
+  margin-left: 8px;
+  color: var(--text-3);
+  font-size: 12px;
+}

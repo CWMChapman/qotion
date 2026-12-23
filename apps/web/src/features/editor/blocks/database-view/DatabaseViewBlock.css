@@ -1,0 +1,29 @@
+.database-view-block {
+  width: 100%;
+}
+
+.database-view-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.database-view-title input {
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+.database-view-title input::placeholder {
+  color: var(--text-3);
+}
+
+.database-view-title [role="alert"] {
+  color: var(--text-2);
+  font-size: 12px;
+}

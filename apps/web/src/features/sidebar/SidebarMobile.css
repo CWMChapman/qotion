@@ -1,0 +1,134 @@
+/* The sidebar as a touch drawer, plus the few size-specific layout rules. */
+
+@media (width <= 768px) {
+  .app .sidebar {
+    width: min(320px, 86vw);
+    flex-basis: min(320px, 86vw);
+    padding-top: env(safe-area-inset-top, 0);
+    padding-left: env(safe-area-inset-left, 0);
+  }
+
+  .app.sb-open .sidebar {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform 220ms ease-out,
+      visibility 0s;
+  }
+
+  .app.sb-closed .sidebar {
+    display: flex;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 220ms ease-out,
+      visibility 0s 220ms;
+  }
+
+  .sidebar .sb-top {
+    height: auto;
+    min-height: 52px;
+  }
+
+  .sidebar .sb-collapse,
+  .sidebar .sb-kbd {
+    display: none;
+  }
+
+  .sidebar .sb-top .icon-btn,
+  .sidebar .sb-item .icon-btn,
+  .sidebar .sb-label .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .sidebar .sb-item,
+  .sidebar .sb-page,
+  .sidebar .sb-team,
+  .sidebar .sb-link {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  /* Renaming removes the 44px buttons; the row keeps its height. */
+  .sidebar .sb-item:has(> .sb-rename) {
+    min-height: 44px;
+  }
+
+  .sidebar .sb-item > svg,
+  .sidebar .sb-link svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .sidebar .sb-emoji {
+    width: 20px;
+    font-size: 18px;
+  }
+
+  .sidebar .sb-scroll {
+    overscroll-behavior: contain;
+  }
+
+  .sidebar .sb-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+}
+
+/* Short screens: the whole drawer scrolls, so the bottom section does not crush the tree. */
+@media (width <= 768px) and (height <= 500px) {
+  .app .sidebar {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sidebar > * {
+    flex-shrink: 0;
+  }
+
+  .sidebar .sb-scroll {
+    flex: none;
+    overflow: visible;
+  }
+}
+
+@media (width <= 768px) and (prefers-reduced-motion: reduce) {
+  .app.sb-open .sidebar,
+  .app.sb-closed .sidebar {
+    transition: none;
+  }
+}
+
+@media (hover: none) {
+  .sidebar a {
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+}
+
+/* Rows line up with Home: no chevron slot before the icon; the chevron follows the title. */
+@media (width <= 768px) and (hover: none) {
+  .sidebar .sb-page > button.sb-toggle,
+  .sidebar .sb-team > button.sb-toggle {
+    order: 1;
+    width: 44px;
+  }
+
+  .sidebar .sb-page > button.sb-toggle::after,
+  .sidebar .sb-team > button.sb-toggle::after {
+    right: 0;
+  }
+
+  .sidebar .sb-page > .sb-row-actions,
+  .sidebar .sb-team > .sb-new-page {
+    order: 2;
+  }
+}
+
+/* Nav icons are 22px with a pointer, so their text lands at 46 as in Notion. */
+@media (width > 768px) {
+  .sb-section .sb-item > svg {
+    width: 22px;
+    height: 22px;
+  }
+}

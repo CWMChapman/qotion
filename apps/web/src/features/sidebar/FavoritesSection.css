@@ -1,0 +1,9 @@
+/* Favorites section at the top of the sidebar scroll area. Colours only through tokens. */
+.sb-favorites-section {
+  margin-bottom: 12px;
+}
+
+.sb-favorites-list {
+  display: flex;
+  flex-direction: column;
+}

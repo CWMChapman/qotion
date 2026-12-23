@@ -1,0 +1,180 @@
+/* Settings: the desktop modal, its nav and pane, and the rows and controls every section shares. */
+@import url("./SettingsControls.css");
+@import url("./AppearanceTab.css");
+
+.settings-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--modal-backdrop);
+  animation: settings-fade 120ms ease-out;
+}
+
+.settings-modal {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 240px minmax(0, 1fr);
+  width: min(1150px, 100vw - 96px);
+  height: min(820px, 100dvh - 96px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+}
+
+.settings-modal:focus {
+  outline: none;
+}
+
+:root[data-theme="dark"] .settings-modal {
+  box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-pop);
+}
+
+@keyframes settings-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.settings-nav {
+  padding: 12px 8px;
+  overflow-y: auto;
+  background: var(--sidebar-bg);
+}
+
+.settings__group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.settings__group-label {
+  padding: 6px 8px;
+  color: var(--text-3);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.settings__group + .settings__group {
+  margin-top: 12px;
+}
+
+.settings__tab {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--sidebar-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: background 80ms ease-out;
+}
+
+.settings__tab > svg {
+  flex: none;
+  width: 18px;
+  color: var(--sb-icon);
+}
+
+.settings__tab .my-account__avatar {
+  width: 20px;
+  height: 20px;
+  font-size: 11px;
+}
+
+.settings__tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings__tab:hover {
+  background: var(--hover);
+}
+
+.settings__tab--active,
+.settings__tab--active:hover {
+  background: var(--sb-active-bg);
+  color: var(--text);
+}
+
+.settings-pane {
+  padding: 36px 60px 44px;
+  overflow-y: auto;
+}
+
+.settings-pane__inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.settings-modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--text-3);
+}
+
+.settings-modal__close:hover {
+  background: var(--hover);
+}
+
+.settings :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--input-focus-ring);
+  outline-offset: 2px;
+}
+
+.settings-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.settings-section__title {
+  margin: 0;
+  color: var(--text);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.settings-section__subtitle {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* The section title above already names these panels. */
+.settings__content :is(.connections-tab__heading, .api-tokens-tab__heading, .members-tab__heading, .teams__heading, .workspace-settings__heading) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-backdrop {
+    animation: none;
+  }
+}
+
+.settings-unavailable {
+  margin: 12px 0;
+  color: var(--text-2);
+  font-size: 14px;
+}

@@ -1,0 +1,34 @@
+/* The phone's ancestors sheet, opened from the top bar's title. */
+.ancestors {
+  padding: 0 8px 8px;
+}
+
+.ancestors__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 16px;
+  text-align: left;
+}
+
+.ancestors__row:active {
+  background: var(--hover);
+}
+
+.ancestors__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+}
+
+.ancestors__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,36 @@
+/* One line box per editor block (30px), so real content lands where the bars were. */
+.skeleton {
+  animation: skeleton-show 0s linear 150ms both;
+}
+
+.skeleton__line {
+  height: 14px;
+  margin: 8px 0;
+  border-radius: 4px;
+  background: var(--hover);
+}
+
+/* The editor's own gutter: `.page-body` bleeds into it. */
+.page-body .editor-skeleton {
+  padding-inline: 54px;
+}
+
+.peek .peek-body .editor-skeleton {
+  padding-inline: 48px 0;
+}
+
+@media (width <= 768px) {
+  .page-body .editor-skeleton {
+    padding-inline: 16px;
+  }
+}
+
+@keyframes skeleton-show {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}

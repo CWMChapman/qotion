@@ -1,0 +1,122 @@
+.cover-picker__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cover-picker__tabs {
+  display: flex;
+  gap: 2px;
+}
+
+.cover-picker__tab {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cover-picker__tab:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cover-picker__tab:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.cover-picker__tab[aria-selected="true"] {
+  border-bottom-color: var(--text);
+  color: var(--text);
+}
+
+.cover-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px 12px 6px;
+}
+
+.cover-picker__swatch {
+  height: 56px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.cover-picker__swatch[aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.cover-picker__pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.cover-picker__button,
+.cover-picker__url {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.cover-picker__button {
+  cursor: pointer;
+}
+
+.cover-picker__button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cover-picker__button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.cover-picker__hint,
+.cover-picker__error {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.cover-picker__hint--offline {
+  padding-top: 8px;
+}
+
+.cover-picker__error {
+  color: var(--text);
+}
+
+@media (width <= 768px) {
+  .cover-picker__tab,
+  .cover-picker__button,
+  .cover-picker__url {
+    min-height: 44px;
+  }
+
+  .cover-picker__tab {
+    min-width: 44px;
+    font-size: 15px;
+  }
+
+  /* 16px: iOS zooms into anything smaller. */
+  .cover-picker__url {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,155 @@
+/* View settings popover. Colours only through tokens. */
+.view-settings-name {
+  display: block;
+  width: calc(100% - 24px);
+  height: 30px;
+  margin: 2px 12px 4px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.view-settings-layouts {
+  display: flex;
+  gap: 6px;
+  padding: 2px 12px 8px;
+}
+
+.view-settings-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-2);
+}
+
+.view-settings-layout[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.view-settings-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-weight: 600;
+}
+
+.view-settings-all {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 14px;
+}
+
+.view-settings-props {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.view-settings-prop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 14px;
+}
+
+/* A row without a drag handle lines its name up with the rows that have one. */
+.view-settings-prop--plain {
+  padding-left: calc(14px + 22px + 8px);
+}
+
+/* On a phone the handle is 44px wide (plus its 4px margin). */
+@media (width <= 768px) {
+  .view-settings-prop--plain {
+    padding-left: calc(14px + 48px + 8px);
+  }
+}
+
+.view-settings-heading {
+  padding: 6px 14px 2px;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.view-settings-prop-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-settings-off {
+  color: var(--text-3);
+}
+
+.view-settings-value {
+  margin-left: auto;
+  overflow: hidden;
+  color: var(--text-3);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-settings-value + .menu-check {
+  margin-left: 0;
+}
+
+.pv-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.pv-toggle:disabled {
+  color: var(--text-4);
+}
+
+.pv-toggle:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.view-settings-switch {
+  width: 100%;
+  padding: 0 14px;
+}
+
+.view-settings-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 14px;
+  text-align: left;
+}
+
+.view-settings-choice:disabled {
+  color: var(--text-4);
+}
+
+.view-settings-choice:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+@media (width <= 768px) {
+  .view-settings-choice,
+  .view-settings-switch,
+  .view-settings-layout {
+    min-height: 44px;
+  }
+}

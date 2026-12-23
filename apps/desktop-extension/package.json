@@ -1,0 +1,16 @@
+{
+  "name": "@tn/desktop-extension",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "bundle": "node build.ts",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "mcp-remote": "0.17.4",
+    "vitest": "5.1.2"
+  }
+}

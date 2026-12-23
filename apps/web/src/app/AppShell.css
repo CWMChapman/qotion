@@ -1,0 +1,125 @@
+/* App shell layout. */
+.app {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+}
+
+/* The closed sidebar slides out instead of leaving the layout (overrides Sidebar.css). */
+.app .sidebar {
+  transition:
+    margin-left 180ms ease,
+    transform 180ms ease,
+    visibility 180ms;
+}
+
+.app.sb-closed .sidebar {
+  display: flex;
+  margin-left: calc(-1 * var(--sidebar-w));
+  visibility: hidden;
+}
+
+.sb-backdrop {
+  display: none;
+}
+
+.sb-peek-zone {
+  display: none;
+}
+
+/* Peek: the collapsed sidebar floats over the page after hovering the left edge (useSidebarPeek). */
+@media (hover: hover) and (width > 768px) {
+  .sb-peek-zone {
+    display: block;
+    position: fixed;
+    top: 45px;
+    bottom: 0;
+    left: 0;
+    width: 12px;
+    z-index: 19;
+  }
+
+  /* The closed margin stays, so closing the peek never animates through the layout; `left` cancels it. */
+  .app.sb-closed.sb-peek .sidebar {
+    position: fixed;
+    top: 45px;
+    bottom: 45px;
+    left: var(--sidebar-w);
+    width: var(--sidebar-w);
+    visibility: visible;
+    border-radius: 0 8px 8px 0;
+    box-shadow: var(--shadow-pop);
+    animation: sb-peek-in 180ms ease-out;
+  }
+
+  @keyframes sb-peek-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app.sb-closed.sb-peek .sidebar {
+    animation: none;
+  }
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.scroller {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+@media (width <= 768px) {
+  .sb-open .sb-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: var(--modal-backdrop);
+  }
+
+  /* The scrim while a closed drawer is being pulled out (useDrawerGestures). */
+  .app[data-drawer-drag]::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: var(--modal-backdrop);
+    opacity: var(--drawer-progress, 0);
+    pointer-events: none;
+  }
+
+  /* The drawer is fixed on mobile: it slides by its own width. */
+  .app .sidebar {
+    animation: none;
+  }
+
+  .app.sb-closed .sidebar {
+    margin-left: 0;
+    transform: translateX(-100%);
+  }
+
+  .app .scroller {
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+    scroll-padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--kb-inset, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app .sidebar {
+    transition: none;
+  }
+}

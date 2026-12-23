@@ -1,0 +1,3 @@
+[
+  { "v": 1, "id": "01950000-0000-7000-8000-000000000090", "name": "Tasks", "type": "relation", "config": { "targetCollectionId": "not-an-id" } }
+]

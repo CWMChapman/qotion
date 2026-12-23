@@ -1,0 +1,3 @@
+ALTER TABLE "notifications" DROP CONSTRAINT "notifications_type_chk";--> statement-breakpoint
+ALTER TABLE "mcp_grants" ADD COLUMN "consented_at" timestamp with time zone;--> statement-breakpoint
+ALTER TABLE "notifications" ADD CONSTRAINT "notifications_type_chk" CHECK ("notifications"."type" IN ('mention', 'comment', 'status_change', 'team_join_request', 'team_join_approved', 'team_added', 'role_changed', 'person_assigned', 'invite_accepted', 'invite_declined'));

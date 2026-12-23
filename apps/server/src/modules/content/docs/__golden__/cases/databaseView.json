@@ -1,0 +1,15 @@
+{
+  "update": "AQb5wvTiBwAHAQ5kb2N1bWVudC1zdG9yZQMKYmxvY2tHcm91cAcA+cL04gcAAw5ibG9ja0NvbnRhaW5lcgcA+cL04gcBAwxkYXRhYmFzZVZpZXcoAPnC9OIHAgpkYXRhYmFzZUlkAXckMDE5NTAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDIwKAD5wvTiBwIGdmlld0lkAXckMDE5NTAwMDAtMDAwMC03MDAwLTgwMDAtMDAwMDAwMDAwMDIxKAD5wvTiBwECaWQBdwVkYnYtMQA=",
+  "blocks": [
+    {
+      "id": "dbv-1",
+      "type": "databaseView",
+      "props": {
+        "databaseId": "01950000-0000-7000-8000-000000000020",
+        "viewId": "01950000-0000-7000-8000-000000000021"
+      },
+      "children": []
+    }
+  ],
+  "markdown": "\n"
+}

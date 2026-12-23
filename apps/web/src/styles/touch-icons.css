@@ -1,0 +1,52 @@
+/* Notion-sized icons on a phone. Desktop is unaffected. */
+
+/* stylelint-disable no-descending-specificity -- each rule names a different icon */
+@media (width <= 768px) {
+  /* Icons */
+  html body .topbar :is(.icon-btn, .page-header__comments) svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  html body :is(.view-tools, .peek-bar, .sidebar .sb-top, .sidebar .sb-row-actions, .dp-head, .cal-nav) .icon-btn > svg,
+  html body .sidebar :is(.sb-item, .sb-link, .sb-new-page, .sb-label) svg:not(.sb-toggle svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  html body .sidebar .sb-toggle svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  html body .view-pill > svg:first-child {
+    width: 20px;
+    height: 20px;
+  }
+
+  html body .mobile-editor-bar button > svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  html body .menu-item > svg:first-child,
+  html body .menu-item .menu-icon > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  html body .option-more > svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  html body .row-prop-name svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  html body .database .view-pill > svg:first-child {
+    width: 18px;
+    height: 18px;
+  }
+}

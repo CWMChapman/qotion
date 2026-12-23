@@ -1,0 +1,57 @@
+/* Floats over the bottom of the window so it stays reachable in a long table. */
+.selection-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 32px);
+  overflow-x: auto;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.selection-count {
+  padding: 0 6px;
+  font-weight: 600;
+}
+
+.selection-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.selection-btn:hover {
+  background: var(--hover);
+}
+
+.selection-btn.danger {
+  color: var(--danger-hover-text);
+}
+
+.selection-prop {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.selection-prop-name {
+  color: var(--text-2);
+}
+
+.selection-prop .editable {
+  min-width: 40px;
+  max-width: 160px;
+}

@@ -1,0 +1,18 @@
+.inbox-btn__badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* While the Inbox is open it is the only highlighted row. */
+.sidebar:has(.inbox-btn.active) .active:not(.inbox-btn) {
+  background: transparent;
+}

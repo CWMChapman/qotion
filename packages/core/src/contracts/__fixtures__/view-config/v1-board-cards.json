@@ -1,0 +1,54 @@
+[
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000080",
+    "widths": {},
+    "sorts": [],
+    "quickFilters": [],
+    "name": "Board View",
+    "type": "board",
+    "visible": [
+      "01950000-0000-7000-8000-000000000060"
+    ],
+    "cardLayout": "default",
+    "cardPreview": {
+      "type": "page_content"
+    },
+    "cardSize": "medium",
+    "colorColumns": true
+  },
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000080",
+    "widths": {},
+    "sorts": [],
+    "quickFilters": [],
+    "name": "Covers",
+    "type": "board",
+    "visible": [
+      "01950000-0000-7000-8000-000000000060"
+    ],
+    "cardPreview": {
+      "type": "property",
+      "propertyId": "01950000-0000-7000-8000-000000000062"
+    },
+    "cardSize": "large",
+    "colorColumns": false
+  },
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000080",
+    "widths": {},
+    "sorts": [],
+    "quickFilters": [],
+    "name": "Plain",
+    "type": "board",
+    "visible": [
+      "01950000-0000-7000-8000-000000000060"
+    ],
+    "cardPreview": {
+      "type": "page_cover"
+    },
+    "cardSize": "small"
+  }
+]

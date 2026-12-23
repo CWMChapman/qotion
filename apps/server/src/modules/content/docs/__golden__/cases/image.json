@@ -1,0 +1,20 @@
+{
+  "update": "AQuinc2eDAAHAQ5kb2N1bWVudC1zdG9yZQMKYmxvY2tHcm91cAcAop3NngwAAw5ibG9ja0NvbnRhaW5lcgcAop3NngwBAwVpbWFnZSgAop3NngwCDXRleHRBbGlnbm1lbnQBdwRsZWZ0KACinc2eDAIPYmFja2dyb3VuZENvbG9yAXcHZGVmYXVsdCgAop3NngwCBG5hbWUBdwAoAKKdzZ4MAgN1cmwBdzIvYXBpL3YxL2ZpbGVzLzAxOTUwMDAwLTAwMDAtNzAwMC04MDAwLTAwMDAwMDAwMDAxMCgAop3NngwCB2NhcHRpb24BdxRBcmNoaXRlY3R1cmUgZGlhZ3JhbSgAop3NngwCC3Nob3dQcmV2aWV3AXgoAKKdzZ4MAgxwcmV2aWV3V2lkdGgBfYAKKACinc2eDAECaWQBdwVpbWctMQA=",
+  "blocks": [
+    {
+      "id": "img-1",
+      "type": "image",
+      "props": {
+        "textAlignment": "left",
+        "backgroundColor": "default",
+        "name": "",
+        "url": "/api/v1/files/01950000-0000-7000-8000-000000000010",
+        "caption": "Architecture diagram",
+        "showPreview": true,
+        "previewWidth": 640
+      },
+      "children": []
+    }
+  ],
+  "markdown": "<figure><img src=\"/api/v1/files/01950000-0000-7000-8000-000000000010\"><figcaption>Architecture diagram</figcaption></figure>\n"
+}

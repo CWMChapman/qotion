@@ -1,0 +1,91 @@
+{
+  "database": {
+    "id": "7a5c0de0000040008000000000000001",
+    "title": "Task List",
+    "description": "A small invented task board.\nDrag a card as its status changes."
+  },
+  "properties": [
+    {
+      "name": "Name",
+      "type": "title"
+    },
+    {
+      "name": "Status",
+      "type": "select",
+      "options": [
+        {
+          "name": "Icebox",
+          "color": "brown"
+        },
+        {
+          "name": "Sketches",
+          "color": "purple"
+        },
+        {
+          "name": "Later",
+          "color": "red"
+        },
+        {
+          "name": "Soon",
+          "color": "yellow"
+        },
+        {
+          "name": "Next up",
+          "color": "blue"
+        },
+        {
+          "name": "Finished",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "name": "Due Date",
+      "type": "date"
+    },
+    {
+      "name": "Date Created",
+      "type": "created_time"
+    },
+    {
+      "name": "Last edited",
+      "type": "last_edited_time"
+    },
+    {
+      "name": "Created by",
+      "type": "created_by"
+    },
+    {
+      "name": "Last edited by",
+      "type": "last_edited_by"
+    }
+  ],
+  "views": [
+    {
+      "id": "task-list-board-view",
+      "name": "Board View",
+      "type": "board",
+      "groupBy": {
+        "property": "Status",
+        "sort": "manual",
+        "hideEmpty": false
+      },
+      "cover": {
+        "type": "page_content"
+      },
+      "cardLayout": "default",
+      "visible": [
+        "Name"
+      ]
+    },
+    {
+      "id": "task-list-list-view",
+      "name": "",
+      "type": "list",
+      "visible": [
+        "Name",
+        "Date Created"
+      ]
+    }
+  ]
+}

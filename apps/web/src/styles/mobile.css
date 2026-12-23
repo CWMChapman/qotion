@@ -1,0 +1,161 @@
+/* Global touch and small-screen rules. Desktop is unaffected. */
+
+/*
+ * iOS zooms the page when a focused field is under 16px. This has to beat the class selectors of
+ * many components, so it is the one `!important` allowed in mobile code. The excluded titles and
+ * the search palette input are already larger than 16px: `1em` is the parent's size, so the rule
+ * would shrink them.
+ */
+@media (width <= 768px), (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], .search-modal__input input),
+  /* stylelint-disable-next-line no-descending-specificity -- the two rules set different properties */
+  textarea:not(.page-title, .db-title, .peek-title),
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+
+  /* Standalone fields only: an inline editor keeps the height of the row it replaces. */
+  :is(.sheet, .popover--sheet, .search-box, .trash-panel, .settings, .sign-in, .invite)
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], .row-title-input),
+  :is(.sheet, .settings, .sign-in, .invite) select {
+    min-height: 44px;
+  }
+}
+
+@media (width <= 768px) {
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  .app {
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: env(safe-area-inset-right, 0);
+  }
+
+  /*
+   * A comment sheet leaves the commented line in view, keyboard up or not. The line is scrolled to 20%
+   * of the visible height, or stays where it is down to 30% of it (sheetAnchor.ts). Sideways there is no
+   * room for both: the sheet keeps a floor that still holds its box.
+   */
+  .sheet--bottom:has(.thread-sheet, .inline-composer-sheet) {
+    max-height: min(calc(var(--vvh, 100dvh) - 8px), max(calc(var(--vvh, 100dvh) * 0.7 - 20px), 180px));
+  }
+
+  /* The box stays at the foot of the capped sheet while the comments scroll behind it. */
+  .thread-sheet .comments-thread > .comments-composer,
+  .inline-composer-sheet__box {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+  }
+}
+
+/* A phone held sideways: the comment sheet gives up its grabber and some header, so its box still fits. */
+@media (width <= 768px) and (height <= 500px) {
+  .sheet--bottom:has(.thread-sheet, .inline-composer-sheet) .sheet__grabber {
+    display: none;
+  }
+
+  .sheet--bottom:has(.thread-sheet, .inline-composer-sheet) .sheet__header {
+    height: 44px;
+  }
+}
+
+@media (hover: none) {
+  /*
+   * iOS shows a link preview on long-press, over the app's own actions sheet. A page link made in the
+   * editor, or a pasted address (home, inbox, search), holds the full URL, so those are matched by the shape of a
+   * workspace path.
+   */
+  a[href^="/"],
+  a[href*="/u/"][href*="/w/"] {
+    -webkit-touch-callout: none;
+  }
+
+  /*
+   * A sidebar row is as tall as its 36px action buttons, which renaming removes. The selector stays
+   * at two classes so that a taller drawer row rule still wins.
+   */
+  .app :has(> .sb-rename) {
+    min-height: 36px;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+/*
+ * Pressed state on touch screens (the tap flash is off, see base.css). The tint is a layer over the
+ * element's own background, so selected and filled controls keep their colour. A new tappable element
+ * that is not a button, link or ARIA control has to be added here.
+ */
+@media (hover: none), (pointer: coarse) {
+  html body
+    :is(
+      button,
+      a[href],
+      summary,
+      label:has(input[type="checkbox"], input[type="radio"]),
+      [role="button"],
+      [role="tab"],
+      /* A read-only box is not a target: the card or cell around it takes the tint. */
+      [role="checkbox"]:not([tabindex="-1"]),
+      [role="switch"],
+      [role="option"],
+      [role^="menuitem"],
+      .menu-item,
+      .sb-row,
+      .sb-page,
+      .sb-team,
+      .t-cell,
+      .t-hcell,
+      .t-new,
+      .b-new,
+      .b-card,
+      .v-card,
+      .cal-card,
+      .cal-agenda-row,
+      .dp-day,
+      .view-pill,
+      .chip,
+      .editable:not(.readonly),
+      .row-prop-btn,
+      .option-row,
+      .prop-editor__option,
+      .mention-menu__item,
+      .bn-suggestion-menu-item,
+      .bn-menu-item,
+      .inbox-panel__item,
+      .comments-item,
+      .comments-thread--selectable,
+      .trash-panel__row,
+      .settings__row,
+      .link-sheet__row,
+      .home-card
+    ):active:not(
+      :disabled,
+      [aria-disabled="true"],
+      /* The row or cell around these takes the tint, so it is not drawn twice. */
+      .sb-page .sb-link,
+      .t-cell .editable,
+      /* A control, link or chip inside a row or card tints alone. A sidebar link is its row. */
+      :has(
+        button:active,
+        [role="button"]:active,
+        [role="checkbox"]:not([tabindex="-1"]):active,
+        a[href]:not(.sb-link):active,
+        .chip:active
+      )
+    ) {
+    background-image: linear-gradient(var(--hover-strong), var(--hover-strong));
+  }
+
+  /* A native box paints no background. */
+  html body input:is([type="checkbox"], [type="radio"]):active:not(:disabled) {
+    opacity: 0.6;
+  }
+}

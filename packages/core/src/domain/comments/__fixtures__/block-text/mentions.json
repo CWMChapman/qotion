@@ -1,0 +1,133 @@
+{
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "Hi ",
+          "styles": {}
+        },
+        {
+          "type": "mention",
+          "props": {
+            "userId": "01950000-0000-7000-8000-000000000001"
+          }
+        },
+        {
+          "type": "text",
+          "text": " see ",
+          "styles": {}
+        },
+        {
+          "type": "pageMention",
+          "props": {
+            "pageId": "01950000-0000-7000-8000-000000000002"
+          }
+        },
+        {
+          "type": "text",
+          "text": " now",
+          "styles": {}
+        }
+      ]
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p1"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "Hi "
+                      }
+                    ]
+                  },
+                  {
+                    "nodeName": "mention",
+                    "attributes": {
+                      "userId": "01950000-0000-7000-8000-000000000001"
+                    },
+                    "children": []
+                  },
+                  {
+                    "delta": [
+                      {
+                        "insert": " see "
+                      }
+                    ]
+                  },
+                  {
+                    "nodeName": "pageMention",
+                    "attributes": {
+                      "pageId": "01950000-0000-7000-8000-000000000002"
+                    },
+                    "children": []
+                  },
+                  {
+                    "delta": [
+                      {
+                        "insert": " now"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "p1",
+      "text": "Hi ￼ see ￼ now",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 3,
+          "kind": "text",
+          "refIndex": 0
+        },
+        {
+          "start": 3,
+          "length": 1,
+          "kind": "atom",
+          "refIndex": 1
+        },
+        {
+          "start": 4,
+          "length": 5,
+          "kind": "text",
+          "refIndex": 2
+        },
+        {
+          "start": 9,
+          "length": 1,
+          "kind": "atom",
+          "refIndex": 3
+        },
+        {
+          "start": 10,
+          "length": 4,
+          "kind": "text",
+          "refIndex": 4
+        }
+      ]
+    }
+  ]
+}

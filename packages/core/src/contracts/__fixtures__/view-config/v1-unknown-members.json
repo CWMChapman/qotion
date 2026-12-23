@@ -1,0 +1,45 @@
+[
+  {
+    "v": 1,
+    "id": "9c1f3a52-7d84-4e6b-a0c9-2b3d4e5f6a71",
+    "name": "Timeline",
+    "type": "timeline",
+    "visible": ["afa1bf48-9c43-8146-b344-e84ad64d9658"],
+    "widths": {},
+    "sorts": [{ "propertyId": "6ac6042b-9d15-89b1-934c-612d0923dc5b", "direction": "newest_first" }],
+    "quickFilters": [],
+    "timelineBy": "6ac6042b-9d15-89b1-934c-612d0923dc5b"
+  },
+  {
+    "v": 1,
+    "id": "00000000-0000-4000-8000-000000000103",
+    "name": "Workflow",
+    "type": "board",
+    "visible": ["afa1bf48-9c43-8146-b344-e84ad64d9658", "754a3bed-846b-80af-8ad7-bf6b81d5d1bd"],
+    "widths": {},
+    "sorts": [],
+    "group": { "propertyId": "42b6a5c8-6a90-8336-b4bf-99e297a462d8", "hideEmpty": false, "sort": "by_count" },
+    "cardLayout": "gallery",
+    "quickFilters": [
+      { "id": "d4bdd4bb-26fd-49e2-845a-cffb45be9b60", "propertyId": "754a3bed-846b-80af-8ad7-bf6b81d5d1bd", "operator": "enum_is" },
+      { "id": "be23cdb3-6f82-43ea-9862-9e633eec2660", "propertyId": "6ac6042b-9d15-89b1-934c-612d0923dc5b", "operator": "date_is_within" }
+    ],
+    "filter": {
+      "type": "group",
+      "operator": "and",
+      "filters": [
+        { "type": "property", "propertyId": "e81a84c1-74e9-8dcf-b107-e6eb94bd9a91", "operator": "enum_is", "value": { "type": "option", "optionId": "59963760-5d32-810a-ab82-64be62eb5fd0" } },
+        { "type": "property", "propertyId": "afa1bf48-9c43-8146-b344-e84ad64d9658", "operator": "string_matches_regex", "value": { "type": "exact", "value": "^v0" } },
+        { "type": "property", "propertyId": "6ac6042b-9d15-89b1-934c-612d0923dc5b", "operator": "date_is", "value": { "type": "fiscal_quarter", "value": "Q4" } },
+        {
+          "type": "group",
+          "operator": "xor",
+          "filters": [
+            { "type": "property", "propertyId": "42b6a5c8-6a90-8336-b4bf-99e297a462d8", "operator": "status_is", "value": { "type": "option", "optionId": "04c20383-aa3d-8601-81f1-c2251af398d3" } }
+          ]
+        }
+      ]
+    },
+    "pinned": true
+  }
+]

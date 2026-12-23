@@ -1,0 +1,131 @@
+/* A tinted panel in the page theme (not the library's near-black one), with the header inside it. */
+.page-body .bn-block-content[data-content-type="codeBlock"] {
+  position: relative;
+  color: var(--text);
+  background: var(--hover);
+  border-radius: 8px;
+}
+
+.page-body .bn-block-content[data-content-type="codeBlock"] > pre {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 40px 16px 16px;
+  overflow-x: auto;
+  font-family: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+  color: var(--text);
+}
+
+.page-body .bn-block-content[data-content-type="codeBlock"] > .code-block__bar {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  left: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  opacity: 1;
+  user-select: none;
+}
+
+.page-body .code-block__bar > .code-block__language,
+.page-body .code-block__bar > .code-block__copy {
+  position: static;
+  flex: 0 0 auto;
+  width: auto;
+  height: 24px;
+  padding: 0 6px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+
+/* The library strips the arrow and the outline from any select in the block; give both back to ours. */
+.page-body .code-block__bar > .code-block__language {
+  appearance: auto;
+  field-sizing: content;
+}
+
+.page-body .code-block__bar > .code-block__language:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 1px;
+}
+
+.page-body .code-block__bar > .code-block__language option {
+  color: var(--text);
+  background: var(--bg);
+}
+
+.page-body .code-block__bar > .code-block__language:disabled {
+  appearance: none;
+  cursor: default;
+}
+
+/* The library fades its own select out, with more specific hover rules than the ones above. */
+.page-body [data-content-type="codeBlock"] > .code-block__bar > .code-block__language {
+  opacity: 1;
+  transition: none;
+}
+
+.page-body .code-block__bar > .code-block__language:hover:enabled,
+.page-body .code-block__bar > .code-block__copy:hover {
+  background: var(--hover);
+}
+
+/* Notion shows Copy on hover; a touch screen has none, so it stays visible there. */
+@media (hover: hover) {
+  .page-body .code-block__bar > .code-block__copy {
+    opacity: 0;
+  }
+
+  .page-body .code-block__bar > .code-block__copy:focus-visible,
+  .page-body [data-content-type="codeBlock"]:hover .code-block__copy {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .page-body .bn-block-content[data-content-type="codeBlock"] > pre {
+    padding-top: 52px;
+  }
+
+  .page-body .code-block__bar > .code-block__language,
+  .page-body .code-block__bar > .code-block__copy {
+    min-width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+}
+
+.page-body [data-content-type="codeBlock"] :is(.hljs-comment, .hljs-quote) {
+  color: var(--code-comment);
+}
+
+.page-body [data-content-type="codeBlock"] :is(.hljs-keyword, .hljs-selector-tag, .hljs-doctag, .hljs-deletion) {
+  color: var(--code-keyword);
+}
+
+.page-body [data-content-type="codeBlock"] :is(.hljs-string, .hljs-regexp, .hljs-meta .hljs-string) {
+  color: var(--code-string);
+}
+
+.page-body [data-content-type="codeBlock"] :is(.hljs-number, .hljs-literal, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-symbol, .hljs-meta) {
+  color: var(--code-number);
+}
+
+.page-body [data-content-type="codeBlock"] :is(.hljs-title, .hljs-section, .hljs-selector-class, .hljs-selector-id) {
+  color: var(--code-title);
+}
+
+/* stylelint-disable-next-line selector-class-pattern -- highlight.js class names */
+.page-body [data-content-type="codeBlock"] :is(.hljs-type, .hljs-built_in, .hljs-bullet) {
+  color: var(--code-type);
+}
+
+.page-body [data-content-type="codeBlock"] :is(.hljs-name, .hljs-tag, .hljs-addition) {
+  color: var(--code-tag);
+}

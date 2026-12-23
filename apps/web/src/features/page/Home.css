@@ -1,0 +1,305 @@
+/* Home: one left edge, the content box of .home. */
+.home {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px var(--pad-x) 96px;
+}
+
+.home-greeting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 40px;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 36px;
+  text-align: left;
+}
+
+.home-greeting svg {
+  flex: none;
+  color: var(--text-2);
+}
+
+.home-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-3);
+}
+
+.home-section-label--start {
+  margin-bottom: 8px;
+}
+
+.home-row {
+  position: relative;
+}
+
+/* The padding keeps focus rings and card shadows from being clipped. */
+.home-cards {
+  display: flex;
+  gap: 16px;
+
+  /* Only the row bleeds into the page's right padding; the left edge stays on the column. */
+  margin: -4px calc(-1 * var(--pad-x)) -4px -4px;
+  padding: 4px var(--pad-x) 4px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 4px;
+  scrollbar-width: none;
+}
+
+.home-cards--fade {
+  mask-image: linear-gradient(to left, transparent, var(--bg) 48px);
+}
+
+.home-card,
+.home-card-skeleton {
+  flex: none;
+  width: 144px;
+  height: 144px;
+  border-radius: 16px;
+}
+
+.home-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--bg);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  transition: background-color 80ms ease-out;
+}
+
+.home-card:hover {
+  box-shadow: var(--shadow-home-card);
+}
+
+[data-theme="dark"] .home-card {
+  background-color: var(--surface-muted);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .home-card:hover {
+  background-color: var(--card-hover-bg);
+}
+
+.home-card__name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home-card__band {
+  flex: none;
+  height: 44px;
+  background: var(--surface-muted);
+}
+
+[data-theme="dark"] .home-card__band {
+  background: var(--hover-strong);
+}
+
+.home-card__icon {
+  position: absolute;
+  top: 30px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 24px;
+  line-height: 28px;
+  color: var(--text-3);
+}
+
+.home-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 10px 16px 12px;
+}
+
+.home-card-title {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.home-card-title--empty,
+.home-card__meta {
+  color: var(--text-3);
+}
+
+.home-card__meta {
+  margin-top: auto;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.home-row__arrow {
+  position: absolute;
+  top: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+  color: var(--text-2);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.home-row:hover .home-row__arrow,
+.home-row:focus-within .home-row__arrow {
+  opacity: 1;
+}
+
+.home-row__arrow--left {
+  left: -14px;
+}
+
+.home-row__arrow--right {
+  right: calc(14px - var(--pad-x));
+}
+
+/* Label and cards are invisible for 300ms, so a fast check shows nothing. */
+.home-section--loading {
+  animation: home-skeleton-show 0s linear 300ms both;
+}
+
+.home-card-skeleton {
+  background: var(--surface-muted);
+}
+
+@keyframes home-skeleton-show {
+  from {
+    visibility: hidden;
+  }
+
+  to {
+    visibility: visible;
+  }
+}
+
+.home-start {
+  display: flex;
+  flex-direction: column;
+  max-width: 360px;
+}
+
+/* Pulled out by its padding, so the icon (not the hover box) sits on the page's left edge. */
+.home-start__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 36px;
+  margin-left: -8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 80ms ease-out;
+}
+
+.home-start__row:hover {
+  background: var(--hover);
+}
+
+.home-start__row svg {
+  flex: none;
+  color: var(--sb-icon);
+}
+
+.home-start__label {
+  flex: 1;
+}
+
+.home-start__keys {
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.home .home-card:focus-visible,
+.home .home-start__row:focus-visible,
+.home .home-row__arrow:focus-visible {
+  outline: 2px solid var(--input-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (width <= 768px) {
+  .home {
+    padding: 24px 16px;
+  }
+
+  .home-greeting {
+    margin-bottom: 32px;
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .home-card,
+  .home-card-skeleton {
+    width: 132px;
+    height: 132px;
+  }
+
+  .home-card__body {
+    margin-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .home-row__arrow {
+    display: none;
+  }
+
+  .home-start__row {
+    height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card,
+  .home-start__row {
+    transition: none;
+  }
+}
+
+.home-card__tag {
+  align-self: flex-start;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--hover);
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 16px;
+}

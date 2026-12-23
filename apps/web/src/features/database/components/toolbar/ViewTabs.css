@@ -1,0 +1,223 @@
+/* View tabs. Colours only through tokens. */
+.view-tabs-fit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.view-tabs-measure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  white-space: nowrap;
+  height: 0;
+  overflow: hidden;
+}
+
+.more-tab {
+  color: var(--text-3);
+  font-weight: 400;
+}
+
+.view-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  height: 28px;
+  max-width: 200px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--text-3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.view-tab > svg {
+  flex: none;
+}
+
+.view-tab > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.view-tab:hover {
+  background: var(--hover);
+}
+
+/* The filled pill marks the active view. */
+.view-tab.active {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.view-tabs-strip {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  user-select: none;
+}
+
+.view-tab-wrap {
+  border-radius: 6px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+/* The active view's chip holds both the tab and its "…", so the pill is drawn on the wrapper. */
+.view-tab-wrap.active {
+  background: var(--hover);
+}
+
+.view-tab-wrap.active > .view-tab {
+  padding-right: 4px;
+  background: transparent;
+}
+
+/* While dragging, the tabs that make room slide; the dragged one sticks to the pointer. */
+.view-tabs-strip.is-dragging > .view-tab-wrap {
+  transition: transform 180ms ease;
+}
+
+.view-tabs-strip.is-dragging > .view-tab-wrap.dragging {
+  z-index: 1;
+  background: linear-gradient(var(--hover), var(--hover)), var(--bg);
+  transition: none;
+  cursor: grabbing;
+}
+
+.view-tabs-strip.is-dragging .view-tab {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-tabs-strip.is-dragging > .view-tab-wrap {
+    transition: none;
+  }
+}
+
+.icon-btn.view-tab-more {
+  min-width: 20px;
+  height: 20px;
+  padding: 0;
+  margin-right: 4px;
+  border-radius: 4px;
+  color: var(--text-3);
+  opacity: 0.6;
+}
+
+.icon-btn.view-tab-more:focus-visible,
+.icon-btn.view-tab-more[aria-expanded="true"],
+.view-tab-wrap:hover .icon-btn.view-tab-more {
+  opacity: 1;
+}
+
+/* No hover on touch screens, and iOS long-press fires no contextmenu: the trigger must show in full. */
+@media (hover: none) {
+  .view-tab-wrap .icon-btn.view-tab-more {
+    opacity: 1;
+  }
+}
+
+/* A plain "+" in a 24px square, not the tiny button's filled disc. */
+.icon-btn.tiny.view-tab-add {
+  flex: none;
+  align-self: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-3);
+}
+
+.icon-btn.tiny.view-tab-add:hover {
+  background: var(--hover);
+}
+
+.view-tab-add svg {
+  width: 16px;
+  height: 16px;
+}
+
+.view-tab-rename {
+  width: 120px;
+  padding: 2px 6px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: inherit;
+  font-weight: 500;
+  user-select: text;
+}
+
+.view-more-search {
+  display: block;
+  width: calc(100% - 24px);
+  height: 28px;
+  margin: 2px 12px 6px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* "N more…": each view with its hover "…", then "Add view". */
+.view-more-row {
+  display: flex;
+  align-items: center;
+}
+
+.view-more-row .menu-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.view-more-actions {
+  flex: none;
+  margin-right: 4px;
+  opacity: 0;
+}
+
+.view-more-actions:focus-visible,
+.view-more-actions[aria-expanded="true"],
+.view-more-row:hover .view-more-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .view-more-actions {
+    opacity: 1;
+  }
+}
+
+.view-more .vs-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 8px);
+  min-height: 28px;
+  margin: 0 4px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--text-3);
+  text-align: left;
+}
+
+.view-more .vs-add:hover,
+.view-more .vs-add:focus-visible {
+  background: var(--hover);
+}
+
+.view-more .vs-add svg {
+  width: 16px;
+  height: 16px;
+}

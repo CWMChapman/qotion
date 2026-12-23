@@ -1,0 +1,38 @@
+/* Inline comment highlights. Yellow in every accent, so never derived from --accent*. */
+
+/* Feature-local tokens: the design keeps them here, outside styles/tokens.css. */
+
+/* stylelint-disable function-disallowed-list */
+:root {
+  --comment-range-bg: rgb(255 203 0 / 14%);
+  --comment-range-line: rgb(255 203 0 / 75%);
+  --comment-range-bg-strong: rgb(255 203 0 / 32%);
+}
+
+:root[data-theme="dark"] {
+  --comment-range-bg: rgb(255 203 0 / 18%);
+  --comment-range-line: rgb(255 203 0 / 60%);
+  --comment-range-bg-strong: rgb(255 203 0 / 38%);
+}
+/* stylelint-enable function-disallowed-list */
+
+.comment-range {
+  border-bottom: 2px solid var(--comment-range-line);
+  background: var(--comment-range-bg);
+  cursor: pointer;
+}
+
+.comment-block {
+  box-shadow: inset 3px 0 0 var(--comment-range-line);
+  background: var(--comment-range-bg);
+  cursor: pointer;
+}
+
+.comment-range--hover,
+.comment-range--active,
+.comment-range--draft,
+.comment-block--hover,
+.comment-block--active,
+.comment-block--draft {
+  background: var(--comment-range-bg-strong);
+}

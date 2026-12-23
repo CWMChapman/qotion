@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"]
+  },
+  "include": [
+    "e2e/**/*.ts",
+    "playwright.config.ts",
+    "eslint.config.ts",
+    "stylelint.config.ts",
+    "scripts/check-licenses.ts",
+    "scripts/check-css-lines.ts",
+    "scripts/check-release.ts",
+    "scripts/check-kotlin-gen.ts",
+    "scripts/package-notice.ts",
+    "scripts/setup-env.ts",
+    "scripts/third-party-notices.ts",
+    "scripts/gen-fixtures.ts",
+    "scripts/write-derived-fixtures.ts",
+    "scripts/tailscale-serve.ts",
+    "apps/server/build.ts",
+    "apps/desktop-extension/*.ts",
+    "apps/server/scripts/**/*.ts"
+  ]
+}

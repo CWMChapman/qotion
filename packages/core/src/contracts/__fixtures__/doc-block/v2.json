@@ -1,0 +1,20 @@
+[
+  {
+    "id": "b-page-mention",
+    "type": "paragraph",
+    "content": [
+      {
+        "type": "text",
+        "text": "See ",
+        "styles": {}
+      },
+      {
+        "type": "pageMention",
+        "props": {
+          "pageId": "01950000-0000-7000-8000-000000000002"
+        }
+      }
+    ],
+    "children": []
+  }
+]

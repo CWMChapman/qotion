@@ -1,0 +1,57 @@
+/* Property values on a phone: touch sizes for checkboxes, the date picker and the option picker. */
+@media (width <= 768px) {
+  .editable.type-checkbox:not(.v-card) {
+    min-height: 44px;
+  }
+
+  .editable.type-checkbox:not(.v-card) .checkbox {
+    width: 22px;
+    height: 22px;
+  }
+
+  .popover--sheet .date-input {
+    height: 44px;
+  }
+
+  .popover--sheet .dp-head {
+    height: 44px;
+  }
+
+  .popover--sheet .dp-head .icon-btn,
+  .popover--sheet .dp-today {
+    min-width: 44px;
+    height: 44px;
+  }
+
+  .popover--sheet .dp-grid {
+    width: 100%;
+    padding: 0 4px;
+  }
+
+  .popover--sheet .dp-day {
+    min-width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .popover--sheet.date-picker .menu-item {
+    min-height: 44px;
+  }
+
+  .popover--sheet .option-search {
+    min-height: 52px;
+  }
+
+  .popover--sheet .option-row .menu-item {
+    min-height: 48px;
+  }
+
+  /* A 44px target around the 10px cross, without making the pill taller. */
+  .popover--sheet .pill-x {
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: -12px -17px -12px -13px;
+  }
+}

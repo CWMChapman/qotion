@@ -1,0 +1,50 @@
+/* The workspace's icon and name, in the settings nav and above each workspace page. */
+.workspace-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.workspace-identity__icon {
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.workspace-identity__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-identity--page {
+  margin-bottom: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@media (width <= 768px) {
+  .settings__list .workspace-identity--nav {
+    gap: 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .workspace-identity--nav .workspace-identity__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .settings-sheet__content > .workspace-identity {
+    margin: 16px 0 0;
+  }
+
+  .settings-sheet__content > .workspace-identity + .settings-section__subtitle {
+    margin-top: 8px;
+  }
+}

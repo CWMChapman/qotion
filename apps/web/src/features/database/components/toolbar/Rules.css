@@ -1,0 +1,90 @@
+/* Saved-filter rule tree popover. Colours only through tokens. */
+.rules-pop {
+  padding: 6px 14px 8px;
+}
+
+.rule-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 3px 0;
+}
+
+.rule-conj {
+  flex: none;
+  width: 48px;
+  color: var(--text-3);
+  text-align: right;
+  line-height: 26px;
+}
+
+.rule {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  line-height: 20px;
+}
+
+.rule-group.depth-1 {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+}
+
+.rules {
+  display: flex;
+}
+
+.rule-edit {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rule-edit > .picker {
+  min-width: 0;
+}
+
+.rule-edit > input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.rule-actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.rule-add {
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.rule-add:hover:enabled {
+  background: var(--hover);
+}
+
+.filter-search {
+  display: block;
+  width: calc(100% - 16px);
+  min-height: 28px;
+  margin: 4px 8px 6px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+}

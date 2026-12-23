@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Above the boot script, which recolours it before first paint (--bg per mode). -->
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Boot script: static text for one stable CSP hash; per-field fallback.
+         The literal 2 is THEME_ACCENT_REV (packages/core/src/contracts/stored/theme.ts). -->
+    <script>(function(){var r=document.documentElement;try{var p=JSON.parse(localStorage.getItem("tn:v1:theme")||"null")||{};
+var m=p.mode==="light"||p.mode==="dark"?p.mode:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+var a=p.accent==="blue"&&p.accentRev!==2?"neutral":p.accent;
+r.setAttribute("data-theme",m);if(m==="dark")document.querySelector('meta[name="theme-color"]').setAttribute("content","#191919");
+r.setAttribute("data-accent",/^(neutral|blue|teal|green|purple|orange|rose)$/.test(a)?a:"neutral");
+r.setAttribute("data-accent-level",/^l[123]$/.test(p.level)?p.level:"l1");}catch(e){r.setAttribute("data-theme","light");
+r.setAttribute("data-accent","neutral");r.setAttribute("data-accent-level","l1");}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Qotion" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Qotion</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/app/main.tsx"></script>
+  </body>
+</html>

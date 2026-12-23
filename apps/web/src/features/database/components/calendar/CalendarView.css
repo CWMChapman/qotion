@@ -1,0 +1,332 @@
+/* Calendar view. */
+.calendar {
+  padding: 0 var(--pad-x);
+}
+
+.cal-bar {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  gap: 8px;
+  background: var(--bg);
+}
+
+.cal-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.cal-by {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.cal-nodate-hint {
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.cal-nodate-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.cal-grid-wrap {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+}
+
+.cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  height: 26px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+}
+
+/* The month bar and the weekday row stay put while the weeks scroll. A phone's bar wraps and scrolls away. */
+@media (width > 768px) {
+  .cal-bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .cal-weekdays {
+    top: 48px;
+  }
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-day {
+  min-width: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.cal-day:nth-child(7n) {
+  border-right: 0;
+}
+
+.cal-day.weekend {
+  background: var(--weekend-bg);
+}
+
+.cal-num {
+  margin-left: auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.cal-day.out {
+  background: var(--sidebar-bg);
+}
+
+.cal-day.out .cal-num {
+  color: var(--text-4);
+}
+
+.cal-day.drop-target {
+  background: var(--drop-target-bg);
+}
+
+.cal-day-head {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 6px 0 4px;
+}
+
+.cal-num.today {
+  background: var(--red);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+.cal-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  color: var(--text-3);
+  opacity: 0;
+}
+
+.cal-add:hover {
+  background: var(--hover);
+}
+
+.cal-day:hover .cal-add {
+  opacity: 1;
+}
+
+.cal-card {
+  margin: 0 6px 4px;
+  padding: 4px 8px 6px;
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  user-select: none;
+  scroll-margin: 80px 0 8px; /* clear of the sticky month bar and weekday row */
+}
+
+.cal-card.is-peeked {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--accent), var(--shadow-card);
+}
+
+.cal-card:focus-visible {
+  outline: 2px solid var(--drop-target-ring);
+  outline-offset: 1px;
+}
+
+/* The time follows the title, on its own line when the title leaves no room. */
+.cal-card-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cal-card-main:has(.row-title-input) :is(.cal-card-title, .cal-card-name) {
+  flex: 1;
+}
+
+.cal-card-time {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.cal-card:hover {
+  background: var(--card-hover-bg);
+}
+
+.cal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.cal-card-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  color: var(--text-3);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.cal-card-menu:focus-visible {
+  opacity: 1;
+}
+
+.cal-card-menu:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.cal-card:hover .cal-card-menu {
+  opacity: 1;
+}
+
+.cal-card-title {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cal-card-title .row-icon {
+  margin-top: 3px;
+}
+
+.cal-card-name {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cal-card-title .row-title-input {
+  width: 100%;
+  font-weight: inherit;
+}
+
+.cal-card-prop {
+  display: flex;
+  margin-top: 3px;
+  min-width: 0;
+}
+
+.cal-card-prop .pill {
+  height: 18px;
+  font-size: 12px;
+}
+
+.cal-day.out .cal-card {
+  opacity: 0.8;
+}
+
+@media (hover: none) {
+  /* No hover on touch: a card tap opens the row, so its invisible menu must not catch the tap. */
+  .cal-card-menu {
+    display: none;
+  }
+}
+
+@media (width <= 768px) {
+  /* The month has its own line (styles/touch.css), then previous, Today and next; then date property and "No date". */
+  .cal-bar {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 4px 8px;
+  }
+
+  .cal-bar::after {
+    content: "";
+    order: 2;
+    flex-basis: 100%;
+  }
+
+  .cal-nav {
+    display: contents;
+  }
+
+  .cal-bar .cal-nav > * {
+    order: 1;
+    min-width: 44px;
+    height: 44px;
+    justify-content: center;
+  }
+
+  .cal-by {
+    order: 3;
+  }
+
+  .cal-by > button {
+    min-height: 44px;
+  }
+
+  .cal-by-label {
+    display: none;
+  }
+
+  /* stylelint-disable-next-line no-descending-specificity -- "No date" moves to row two */
+  .cal-bar .cal-nav > :first-child {
+    order: 4;
+    margin-left: auto;
+  }
+
+  .cal-grid-wrap {
+    border: 0;
+  }
+}

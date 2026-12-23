@@ -1,0 +1,99 @@
+.create-team-popover {
+  padding: 12px;
+}
+
+.create-team-popover__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.create-team-popover__heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.create-team-popover__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.create-team-popover__label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.create-team-popover__input,
+.create-team-popover__select {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.create-team-popover__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.create-team-popover__btn {
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.create-team-popover__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.create-team-popover__btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* A bottom sheet on a phone: 16px fields, full-width stacked buttons with Create on top. */
+@media (width <= 768px) {
+  .popover--sheet.create-team-popover {
+    padding: 4px 16px 16px;
+  }
+
+  .popover--sheet .create-team-popover__heading {
+    font-size: 16px;
+  }
+
+  .popover--sheet .create-team-popover__label {
+    font-size: 13px;
+  }
+
+  .popover--sheet .create-team-popover__input,
+  .popover--sheet .create-team-popover__select {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .popover--sheet .create-team-popover__actions {
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .popover--sheet .create-team-popover__btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+  }
+}

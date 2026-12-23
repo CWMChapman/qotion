@@ -1,0 +1,109 @@
+/* Menu list inside a popover. `.menu-group-opts*` (1202-1216)
+   moves with the values components. Colours only through tokens. */
+.menu-heading {
+  display: flex;
+  align-items: center;
+  padding: 6px 14px 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: calc(100% - 8px);
+  min-height: 28px;
+  margin: 0 4px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.menu-item:hover,
+.menu-item:focus-visible,
+.menu-item.active {
+  background: var(--hover);
+}
+
+.menu-item:focus-visible {
+  outline: none;
+}
+
+.menu-item.danger:hover {
+  color: var(--danger-hover-text);
+}
+
+.menu-check {
+  margin-left: auto;
+  color: var(--text-2);
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--border);
+}
+
+.menu-empty {
+  padding: 6px 14px;
+  color: var(--text-3);
+}
+
+.menu-hint {
+  padding: 8px 2px 0;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.menu-scroll {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.menu-group-label {
+  min-width: 78px;
+}
+
+/* Touch rows inside a sheet. */
+.popover--sheet .menu-item {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border-radius: 0;
+  font-size: 16px;
+}
+
+.popover--sheet .menu-heading {
+  padding-inline: 16px;
+  font-size: 13px;
+}
+
+.popover--sheet kbd {
+  display: none;
+}
+
+.popover--sheet .menu-scroll {
+  max-height: none;
+}
+
+/* Touch has no keyboard highlight in the option picker (the pick carries its check). */
+@media (hover: none) {
+  .popover--sheet.option-menu .menu-item.active:not(:active) {
+    background: transparent;
+  }
+}
+
+.menu-value {
+  margin-left: auto;
+  color: var(--text-3);
+}
+
+.menu-error {
+  padding: 4px 14px;
+  font-size: 12px;
+  color: var(--danger);
+}

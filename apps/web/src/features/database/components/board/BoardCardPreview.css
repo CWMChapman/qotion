@@ -1,0 +1,65 @@
+/* Page-content preview at the top of a board card. */
+.b-preview {
+  height: 148px;
+  overflow: hidden;
+  padding: 14px 12px;
+  border-radius: 10px 10px 0 0;
+  background: var(--board-card-preview);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 18px;
+  mask-image: linear-gradient(to bottom, var(--bg) calc(100% - 28px), transparent);
+}
+
+.b-preview--image {
+  padding: 0;
+  mask-image: none;
+}
+
+.b-preview--image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The page cover: its height follows the size the board shows (over the page-content heights in BoardColors.css). */
+.b-preview.b-preview--cover {
+  height: 150px;
+  padding: 0;
+  mask-image: none;
+}
+
+.size-small .b-preview.b-preview--cover {
+  height: 100px;
+}
+
+.size-large .b-preview.b-preview--cover {
+  height: 200px;
+}
+
+.b-line {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.b-line--heading {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.b-line-box {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
+  border: 1px solid var(--checkbox-border);
+  border-radius: 2px;
+}
+
+.b-line-box.is-checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}

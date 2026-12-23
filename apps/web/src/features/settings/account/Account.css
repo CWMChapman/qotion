@@ -1,0 +1,83 @@
+/* Settings -> My account. Colours only through tokens; rows and controls come from the settings shell. */
+.my-account__profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.my-account__profile > .settings-row {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-account__avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.my-account__avatar--initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--hover);
+  color: var(--text-2);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.my-account__email,
+.my-account__hint {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.my-account__error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--red);
+}
+
+/* Save follows the input, matching the DOM and tab order. */
+@media (width > 768px) {
+  .my-account__profile > .settings-row {
+    flex-wrap: wrap;
+  }
+
+  .my-account__profile .settings-row__control {
+    margin-left: auto;
+  }
+}
+
+@media (width <= 480px) {
+  .my-account .settings-input {
+    font-size: 16px;
+  }
+}
+
+/* Avatar beside the name and its description; the input below at full width. */
+@media (width <= 768px) {
+  .my-account__profile {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 0;
+  }
+
+  .my-account__profile > .my-account__avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+
+  .my-account__profile > .settings-row {
+    display: contents;
+  }
+
+  .my-account__profile .settings-row__control {
+    grid-column: 1 / -1;
+  }
+}

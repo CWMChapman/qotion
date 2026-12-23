@@ -1,0 +1,3933 @@
+{
+  "database": {
+    "id": "5a1c0de0000040008000000000000001",
+    "dataSource": "collection://5a1c0de0-0000-4000-8000-000000000002",
+    "title": "Event Planner",
+    "description": "Invented sample data. One row is one event at a made-up community centre.",
+    "url": "https://app.notion.com/p/5a1c0de0000040008000000000000001",
+    "teamspace": "Acme Workspace"
+  },
+  "properties": [
+    {
+      "name": "Event",
+      "type": "title"
+    },
+    {
+      "name": "Venue",
+      "type": "select",
+      "options": [
+        {
+          "name": "Maple Hall",
+          "color": "purple"
+        },
+        {
+          "name": "River Room",
+          "color": "gray"
+        },
+        {
+          "name": "Dockside",
+          "color": "orange"
+        },
+        {
+          "name": "All venues",
+          "color": "blue"
+        },
+        {
+          "name": "Pop-up",
+          "color": "default"
+        }
+      ]
+    },
+    {
+      "name": "Flyer Link",
+      "type": "url"
+    },
+    {
+      "name": "Summary",
+      "type": "text"
+    },
+    {
+      "name": "Category",
+      "type": "select",
+      "options": [
+        {
+          "name": "Workshop",
+          "color": "red"
+        },
+        {
+          "name": "Talk",
+          "color": "blue"
+        },
+        {
+          "name": "Social",
+          "color": "pink"
+        },
+        {
+          "name": "Market",
+          "color": "orange"
+        },
+        {
+          "name": "Meetup",
+          "color": "default"
+        },
+        {
+          "name": "Game night",
+          "color": "purple"
+        }
+      ]
+    },
+    {
+      "name": "Waitlist",
+      "type": "number"
+    },
+    {
+      "name": "Turnout %",
+      "type": "formula",
+      "formula": "if(prop(\"Invites\") > 0, round(prop(\"Attendees\") / prop(\"Invites\") * 10000) / 100, empty)"
+    },
+    {
+      "name": "Attendees",
+      "type": "number"
+    },
+    {
+      "name": "Style",
+      "type": "select",
+      "options": [
+        {
+          "name": "Full day",
+          "color": "red"
+        },
+        {
+          "name": "Half day",
+          "color": "pink"
+        },
+        {
+          "name": "Evening",
+          "color": "yellow"
+        },
+        {
+          "name": "Drop-in",
+          "color": "yellow"
+        },
+        {
+          "name": "Hands-on",
+          "color": "blue"
+        },
+        {
+          "name": "Lightning",
+          "color": "blue"
+        },
+        {
+          "name": "Series",
+          "color": "default"
+        },
+        {
+          "name": "Open mic",
+          "color": "green"
+        },
+        {
+          "name": "Stall",
+          "color": "orange"
+        },
+        {
+          "name": "Swap table",
+          "color": "orange"
+        },
+        {
+          "name": "Online",
+          "color": "purple"
+        },
+        {
+          "name": "Hybrid",
+          "color": "purple"
+        },
+        {
+          "name": "Chore",
+          "color": "gray"
+        }
+      ]
+    },
+    {
+      "name": "Retro Notes",
+      "type": "text"
+    },
+    {
+      "name": "Needs Volunteer",
+      "type": "select",
+      "options": [
+        {
+          "name": "None",
+          "color": "gray"
+        },
+        {
+          "name": "Greeter",
+          "color": "red"
+        },
+        {
+          "name": "Cook",
+          "color": "pink"
+        },
+        {
+          "name": "Greeter + Cook",
+          "color": "orange"
+        }
+      ]
+    },
+    {
+      "name": "Host",
+      "type": "select",
+      "options": [
+        {
+          "name": "Programs",
+          "color": "blue"
+        },
+        {
+          "name": "Facilities",
+          "color": "purple"
+        },
+        {
+          "name": "Kitchen",
+          "color": "red"
+        },
+        {
+          "name": "Welcome desk",
+          "color": "pink"
+        }
+      ]
+    },
+    {
+      "name": "Theme",
+      "type": "select",
+      "options": [
+        {
+          "name": "Make",
+          "color": "blue"
+        },
+        {
+          "name": "Learn",
+          "color": "green"
+        },
+        {
+          "name": "Share",
+          "color": "purple"
+        },
+        {
+          "name": "Neighbours",
+          "color": "pink"
+        },
+        {
+          "name": "Outdoors",
+          "color": "orange"
+        }
+      ]
+    },
+    {
+      "name": "Event URL",
+      "type": "url"
+    },
+    {
+      "name": "Event Date",
+      "type": "date"
+    },
+    {
+      "name": "Status",
+      "type": "status",
+      "defaultOption": "Proposed",
+      "groups": [
+        {
+          "id": "to_do",
+          "name": "To-do",
+          "options": [
+            {
+              "name": "Proposed",
+              "color": "purple"
+            },
+            {
+              "name": "On Hold",
+              "color": "brown"
+            },
+            {
+              "name": "Shortlisted",
+              "color": "gray"
+            }
+          ]
+        },
+        {
+          "id": "in_progress",
+          "name": "In progress",
+          "options": [
+            {
+              "name": "Drafting",
+              "color": "yellow"
+            },
+            {
+              "name": "Checking",
+              "color": "orange"
+            },
+            {
+              "name": "Confirmed",
+              "color": "blue"
+            },
+            {
+              "name": "Booked",
+              "color": "pink"
+            }
+          ]
+        },
+        {
+          "id": "complete",
+          "name": "Complete",
+          "options": [
+            {
+              "name": "Done",
+              "color": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Budget OK",
+      "type": "checkbox"
+    },
+    {
+      "name": "Signup Link",
+      "type": "url"
+    },
+    {
+      "name": "Invites",
+      "type": "number"
+    },
+    {
+      "name": "Season",
+      "type": "select",
+      "options": [
+        {
+          "name": "Kickoff",
+          "color": "default"
+        },
+        {
+          "name": "Spring",
+          "color": "green"
+        },
+        {
+          "name": "Summer",
+          "color": "yellow"
+        },
+        {
+          "name": "Autumn",
+          "color": "orange"
+        },
+        {
+          "name": "Winter",
+          "color": "blue"
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "00000000-0000-4000-8000-000000000101",
+      "name": "Default view",
+      "type": "table",
+      "visible": [
+        "Attendees",
+        "Budget OK",
+        "Category",
+        "Event",
+        "Event Date",
+        "Event URL",
+        "Flyer Link",
+        "Host",
+        "Invites",
+        "Needs Volunteer",
+        "Retro Notes",
+        "Season",
+        "Signup Link",
+        "Status",
+        "Style",
+        "Summary",
+        "Theme",
+        "Turnout %",
+        "Venue",
+        "Waitlist"
+      ],
+      "widths": {
+        "Attendees": 180,
+        "Budget OK": 180,
+        "Category": 180,
+        "Event": 400,
+        "Event Date": 180,
+        "Event URL": 180,
+        "Flyer Link": 180,
+        "Host": 180,
+        "Invites": 180,
+        "Needs Volunteer": 180,
+        "Retro Notes": 180,
+        "Season": 180,
+        "Signup Link": 180,
+        "Status": 180,
+        "Style": 180,
+        "Summary": 360,
+        "Theme": 180,
+        "Turnout %": 180,
+        "Venue": 180,
+        "Waitlist": 180
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000102",
+      "name": "Calendar",
+      "type": "calendar",
+      "calendarBy": "Event Date",
+      "visible": [
+        "Event",
+        "Venue",
+        "Category",
+        "Status"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000103",
+      "name": "Pipeline",
+      "type": "board",
+      "cardLayout": "compact",
+      "visible": [
+        "Event",
+        "Venue",
+        "Category",
+        "Event Date",
+        "Budget OK"
+      ],
+      "groupBy": {
+        "property": "Status",
+        "hideEmpty": false,
+        "sort": "ascending"
+      },
+      "sorts": [
+        {
+          "property": "Event Date",
+          "direction": "ascending"
+        }
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000104",
+      "name": "Next 7 Days",
+      "type": "table",
+      "filter": {
+        "type": "group",
+        "operator": "and",
+        "filters": [
+          {
+            "type": "property",
+            "property": "Event Date",
+            "propertyType": "date",
+            "operator": "date_is_on_or_after",
+            "value": {
+              "type": "relative",
+              "value": "today"
+            }
+          },
+          {
+            "type": "property",
+            "property": "Event Date",
+            "propertyType": "date",
+            "operator": "date_is_on_or_before",
+            "value": {
+              "type": "relative",
+              "value": "one_week_from_now"
+            }
+          }
+        ]
+      },
+      "sorts": [
+        {
+          "property": "Event Date",
+          "direction": "ascending"
+        }
+      ],
+      "visible": [
+        "Event",
+        "Event Date",
+        "Venue",
+        "Category",
+        "Style",
+        "Status",
+        "Host",
+        "Budget OK",
+        "Summary"
+      ],
+      "widths": {
+        "Event": 420,
+        "Event Date": 180,
+        "Venue": 180,
+        "Category": 180,
+        "Style": 180,
+        "Status": 180,
+        "Host": 180,
+        "Budget OK": 180,
+        "Summary": 360
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000105",
+      "name": "By Category",
+      "type": "table",
+      "groupBy": {
+        "property": "Category",
+        "hideEmpty": true,
+        "sort": "manual"
+      },
+      "quickFilters": [
+        {
+          "id": "00000000-0000-4000-9000-000000000001",
+          "property": "Venue",
+          "operator": "enum_is"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000002",
+          "property": "Season",
+          "operator": "enum_is"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000003",
+          "property": "Status",
+          "operator": "status_is_group"
+        }
+      ],
+      "sorts": [
+        {
+          "property": "Event Date",
+          "direction": "ascending"
+        }
+      ],
+      "visible": [
+        "Event",
+        "Event Date",
+        "Venue",
+        "Style",
+        "Status",
+        "Host"
+      ],
+      "widths": {
+        "Event": 380,
+        "Event Date": 180,
+        "Venue": 180,
+        "Style": 180,
+        "Status": 180,
+        "Host": 180
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000106",
+      "name": "Volunteer Queue",
+      "type": "table",
+      "filter": {
+        "type": "group",
+        "operator": "and",
+        "filters": [
+          {
+            "type": "group",
+            "operator": "or",
+            "filters": [
+              {
+                "type": "property",
+                "property": "Needs Volunteer",
+                "propertyType": "select",
+                "operator": "enum_is",
+                "value": {
+                  "type": "exact",
+                  "value": "Greeter"
+                }
+              },
+              {
+                "type": "property",
+                "property": "Needs Volunteer",
+                "propertyType": "select",
+                "operator": "enum_is",
+                "value": {
+                  "type": "exact",
+                  "value": "Cook"
+                }
+              },
+              {
+                "type": "property",
+                "property": "Needs Volunteer",
+                "propertyType": "select",
+                "operator": "enum_is",
+                "value": {
+                  "type": "exact",
+                  "value": "Greeter + Cook"
+                }
+              }
+            ]
+          },
+          {
+            "type": "property",
+            "property": "Status",
+            "propertyType": "status",
+            "operator": "status_is_not",
+            "value": {
+              "type": "is_option",
+              "value": "Done"
+            }
+          }
+        ]
+      },
+      "sorts": [
+        {
+          "property": "Event Date",
+          "direction": "ascending"
+        }
+      ],
+      "visible": [
+        "Event",
+        "Needs Volunteer",
+        "Event Date",
+        "Venue",
+        "Category",
+        "Status",
+        "Flyer Link",
+        "Summary"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000107",
+      "name": "Wrap-up",
+      "type": "table",
+      "filter": {
+        "type": "group",
+        "operator": "and",
+        "filters": [
+          {
+            "type": "property",
+            "property": "Status",
+            "propertyType": "status",
+            "operator": "status_is",
+            "value": {
+              "type": "is_option",
+              "value": "Done"
+            }
+          }
+        ]
+      },
+      "quickFilters": [
+        {
+          "id": "00000000-0000-4000-9000-000000000004",
+          "property": "Venue",
+          "operator": "enum_is"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000005",
+          "property": "Category",
+          "operator": "enum_is"
+        }
+      ],
+      "sorts": [
+        {
+          "property": "Event Date",
+          "direction": "descending"
+        }
+      ],
+      "visible": [
+        "Event",
+        "Event Date",
+        "Venue",
+        "Category",
+        "Invites",
+        "Attendees",
+        "Turnout %",
+        "Waitlist",
+        "Event URL",
+        "Retro Notes"
+      ]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000108",
+      "name": "Suggestion Box",
+      "type": "table",
+      "filter": {
+        "type": "group",
+        "operator": "or",
+        "filters": [
+          {
+            "type": "property",
+            "property": "Status",
+            "propertyType": "status",
+            "operator": "status_is",
+            "value": {
+              "type": "is_option",
+              "value": "Proposed"
+            }
+          },
+          {
+            "type": "property",
+            "property": "Status",
+            "propertyType": "status",
+            "operator": "status_is",
+            "value": {
+              "type": "is_option",
+              "value": "On Hold"
+            }
+          }
+        ]
+      },
+      "quickFilters": [
+        {
+          "id": "00000000-0000-4000-9000-000000000006",
+          "property": "Category",
+          "operator": "enum_is"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000007",
+          "property": "Venue",
+          "operator": "enum_is"
+        },
+        {
+          "id": "00000000-0000-4000-9000-000000000008",
+          "property": "Theme",
+          "operator": "enum_is"
+        }
+      ],
+      "sorts": [
+        {
+          "property": "Event",
+          "direction": "ascending"
+        }
+      ],
+      "visible": [
+        "Event",
+        "Status",
+        "Venue",
+        "Category",
+        "Theme",
+        "Summary"
+      ],
+      "widths": {
+        "Event": 300,
+        "Status": 180,
+        "Venue": 180,
+        "Category": 180,
+        "Theme": 180,
+        "Summary": 360
+      }
+    }
+  ],
+  "rows": [
+    {
+      "id": "00000000-0000-4000-8000-000000000201",
+      "url": "https://app.notion.com/p/00000000000040008000000000000201",
+      "createdTime": "2026-11-02T09:00:00Z",
+      "props": {
+        "Event": "Herb garden tour in the library corner #1",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Leftover materials go back in the blue crate.",
+        "Category": "Workshop",
+        "Waitlist": 7,
+        "Attendees": 58,
+        "Style": "Lightning",
+        "Retro Notes": "Chairs are stacked in the side cupboard.",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Learn",
+        "Event URL": "https://example.com/events/1",
+        "Event Date": {
+          "start": "2026-10-30",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": 319,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000202",
+      "url": "https://app.notion.com/p/00000000000040008000000000000202",
+      "createdTime": "2026-11-02T09:07:00Z",
+      "props": {
+        "Event": "Spring seed swap in the courtyard",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. Tables go along the long wall.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Stall",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-10",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000203",
+      "url": "https://app.notion.com/p/00000000000040008000000000000203",
+      "createdTime": "2026-11-02T09:14:00Z",
+      "props": {
+        "Event": "Lantern walk planning meeting",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in.",
+        "Category": "Social",
+        "Waitlist": 5,
+        "Attendees": 29,
+        "Style": "Open mic",
+        "Retro Notes": "Bring an apron if you have one.",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Neighbours",
+        "Event URL": "https://example.com/events/3",
+        "Event Date": null,
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 91,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "4f871760-7b08-4fe0-adfe-2fa15cc72008",
+      "url": "https://app.notion.com/p/4f8717607b084fe0adfe2fa15cc72008",
+      "createdTime": "2026-11-02T09:21:00Z",
+      "props": {
+        "Event": "Choir practice after work #4",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. The kettle needs filling before people arrive.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": null,
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-19 18:00:00Z",
+          "end": null,
+          "isDatetime": true
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "92a51bb3-649c-424d-a53a-a7f3f74fca69",
+      "url": "https://app.notion.com/p/92a51bb3649c424da53aa7f3f74fca69",
+      "createdTime": "2026-11-02T09:28:00Z",
+      "props": {
+        "Event": "Dance lesson on the green #5",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. Leftover materials go back in the blue crate.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "Greeter",
+        "Host": "Welcome desk",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-19 18:00:00Z",
+          "end": null,
+          "isDatetime": true
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "395a9ba1-2f2a-43f9-ab58-6df4e6b56707",
+      "url": "https://app.notion.com/p/395a9ba12f2a43f9ab586df4e6b56707",
+      "createdTime": "2026-11-02T09:35:00Z",
+      "props": {
+        "Event": "Bike repair clinic after work #6",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "The kettle needs filling before people arrive.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-16 10:30:00Z",
+          "end": null,
+          "isDatetime": true
+        },
+        "Status": "Checking",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "c4763508-8bc1-43bf-a3ac-3568d984bba0",
+      "url": "https://app.notion.com/p/c47635088bc143bfa3ac3568d984bba0",
+      "createdTime": "2026-11-02T09:42:00Z",
+      "props": {
+        "Event": "Bike repair clinic by the canal #7",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Online",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-16 10:30:00Z",
+          "end": null,
+          "isDatetime": true
+        },
+        "Status": "Confirmed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "a196cc9e-2361-4bc0-a111-3628cb382f0b",
+      "url": "https://app.notion.com/p/a196cc9e23614bc0a1113628cb382f0b",
+      "createdTime": "2026-11-02T09:49:00Z",
+      "props": {
+        "Event": "Bird box build by the canal #8",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people. Bring an apron if you have one. Bring an apron if you have one.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-09",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Booked",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "43cb7e7a-d2dd-418b-a49a-1a7497ca65db",
+      "url": "https://app.notion.com/p/43cb7e7ad2dd418ba49a1a7497ca65db",
+      "createdTime": "2026-11-02T09:56:00Z",
+      "props": {
+        "Event": "Choir practice on the green #9",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Chore",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-09",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "1e271dea-8af2-48bb-aeca-9ac70636b7c8",
+      "url": "https://app.notion.com/p/1e271dea8af248bbaeca9ac70636b7c8",
+      "createdTime": "2026-11-02T10:03:00Z",
+      "props": {
+        "Event": "Photo walk after work #10",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Newcomers are welcome and no booking is needed.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": null,
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-14",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "64a95a39-cd9a-41f0-ae84-bd3e8c95f4f2",
+      "url": "https://app.notion.com/p/64a95a39cd9a41f0ae84bd3e8c95f4f2",
+      "createdTime": "2026-11-02T10:10:00Z",
+      "props": {
+        "Event": "Kite building under the awning #11",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-11",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Confirmed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "1d3fa5b8-528e-4524-ae71-510531c38135",
+      "url": "https://app.notion.com/p/1d3fa5b8528e4524ae71510531c38135",
+      "createdTime": "2026-11-02T10:17:00Z",
+      "props": {
+        "Event": "Choir practice by the canal #12",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. The kettle needs filling before people arrive. The kettle needs filling before people arrive.",
+        "Category": "Social",
+        "Waitlist": 11,
+        "Attendees": 20,
+        "Style": "Half day",
+        "Retro Notes": "The ramp entrance is the easiest way in. The kettle needs filling before people arrive.",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Outdoors",
+        "Event URL": "https://example.com/events/12",
+        "Event Date": {
+          "start": "2026-12-16",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 143,
+        "Season": null
+      }
+    },
+    {
+      "id": "fce8005c-5a60-46a3-a3ce-6f1ac92071fe",
+      "url": "https://app.notion.com/p/fce8005c5a6046a3a3ce6f1ac92071fe",
+      "createdTime": "2026-11-02T10:24:00Z",
+      "props": {
+        "Event": "Mending circle with tea #13",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Bring an apron if you have one.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Chore",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-10",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Booked",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "2b636327-11da-4b88-a264-076eac51600f",
+      "url": "https://app.notion.com/p/2b63632711da4b88a264076eac51600f",
+      "createdTime": "2026-11-02T10:31:00Z",
+      "props": {
+        "Event": "Chess ladder for families #14",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard.",
+        "Category": "Market",
+        "Waitlist": 3,
+        "Attendees": 17,
+        "Style": "Full day",
+        "Retro Notes": "Doors open fifteen minutes early. We have room for about twenty people.",
+        "Needs Volunteer": "Greeter",
+        "Host": "Programs",
+        "Theme": "Make",
+        "Event URL": "https://example.com/events/14",
+        "Event Date": {
+          "start": "2026-12-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 52,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "140faf0c-8d04-477d-a3d5-2efa329e77a2",
+      "url": "https://app.notion.com/p/140faf0c8d04477da3d52efa329e77a2",
+      "createdTime": "2026-11-02T10:38:00Z",
+      "props": {
+        "Event": "Bread baking for families #15",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early. We have room for about twenty people.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Half day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-14",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "411b94ab-f8bc-4bc2-aca0-87af8548b2d0",
+      "url": "https://app.notion.com/p/411b94abf8bc4bc2aca087af8548b2d0",
+      "createdTime": "2026-11-02T10:45:00Z",
+      "props": {
+        "Event": "Story hour with tea #16",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Newcomers are welcome and no booking is needed. Chairs are stacked in the side cupboard.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-14",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Booked",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "cf8fc2da-3642-46c8-a182-f1207f4816f9",
+      "url": "https://app.notion.com/p/cf8fc2da364246c8a182f1207f4816f9",
+      "createdTime": "2026-11-02T10:52:00Z",
+      "props": {
+        "Event": "Star gazing on the green #17",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people. Leftover materials go back in the blue crate.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-10",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Confirmed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "508a24fd-a081-4847-a880-a59a49657c15",
+      "url": "https://app.notion.com/p/508a24fda0814847a880a59a49657c15",
+      "createdTime": "2026-11-02T10:59:00Z",
+      "props": {
+        "Event": "Pottery taster on the green #18",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. Newcomers are welcome and no booking is needed.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-12",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "f47ee76c-4297-4a91-ade6-70e898835fb8",
+      "url": "https://app.notion.com/p/f47ee76c42974a91ade670e898835fb8",
+      "createdTime": "2026-11-02T11:06:00Z",
+      "props": {
+        "Event": "Herb garden tour with tea #19",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard. Leftover materials go back in the blue crate. Newcomers are welcome and no booking is needed.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-16",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Booked",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "3290148d-9ccf-4f09-a5b2-a094ffde7962",
+      "url": "https://app.notion.com/p/3290148d9ccf4f09a5b2a094ffde7962",
+      "createdTime": "2026-11-02T11:13:00Z",
+      "props": {
+        "Event": "Mending circle at the east door #20",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in.",
+        "Category": "Market",
+        "Waitlist": 10,
+        "Attendees": 40,
+        "Style": "Series",
+        "Retro Notes": "We have room for about twenty people. The ramp entrance is the easiest way in.",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Neighbours",
+        "Event URL": "https://example.com/events/20",
+        "Event Date": {
+          "start": "2026-12-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": 264,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "b0d956b3-61b0-4e56-ae7c-2d27dc4f818b",
+      "url": "https://app.notion.com/p/b0d956b361b04e56ae7c2d27dc4f818b",
+      "createdTime": "2026-11-02T11:20:00Z",
+      "props": {
+        "Event": "Map making under the awning #21",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Ask at the desk for the spare key. Newcomers are welcome and no booking is needed.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "a89444a0-e4a9-4bee-aae5-a74ed3d85efa",
+      "url": "https://app.notion.com/p/a89444a0e4a94beeaae5a74ed3d85efa",
+      "createdTime": "2026-11-02T11:27:00Z",
+      "props": {
+        "Event": "Seed swap at the east door #22",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Chairs are stacked in the side cupboard.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "cdc423e9-b957-4f75-a483-c2f82c036b35",
+      "url": "https://app.notion.com/p/cdc423e9b9574f75a483c2f82c036b35",
+      "createdTime": "2026-11-02T11:34:00Z",
+      "props": {
+        "Event": "Compost basics at the east door #23",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "Greeter",
+        "Host": "Kitchen",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "b9c8eb8b-ba6f-44a8-a144-0f3554d1a4c5",
+      "url": "https://app.notion.com/p/b9c8eb8bba6f44a8a1440f3554d1a4c5",
+      "createdTime": "2026-11-02T11:41:00Z",
+      "props": {
+        "Event": "Photo walk for beginners #24",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. We have room for about twenty people.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Chore",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "10b96085-3cd7-45d4-ad4e-c6eb4441054d",
+      "url": "https://app.notion.com/p/10b960853cd745d4ad4ec6eb4441054d",
+      "createdTime": "2026-11-02T11:48:00Z",
+      "props": {
+        "Event": "Seed swap on the green #25",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Newcomers are welcome and no booking is needed. Leftover materials go back in the blue crate.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Booked",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "9a50d5da-c75d-47a4-a4d1-8c27ee7dc613",
+      "url": "https://app.notion.com/p/9a50d5dac75d47a4a4d18c27ee7dc613",
+      "createdTime": "2026-11-02T11:55:00Z",
+      "props": {
+        "Event": "Pottery taster after work #26",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Swap table",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "babd1f68-4cc2-433e-a589-ab149c09a834",
+      "url": "https://app.notion.com/p/babd1f684cc2433ea589ab149c09a834",
+      "createdTime": "2026-11-02T12:02:00Z",
+      "props": {
+        "Event": "Seed swap after work #27",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The kettle needs filling before people arrive.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Online",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-27",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "On Hold",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "064b3b5b-2737-4baf-aa80-f9c3836de0ac",
+      "url": "https://app.notion.com/p/064b3b5b27374bafaa80f9c3836de0ac",
+      "createdTime": "2026-11-02T12:09:00Z",
+      "props": {
+        "Event": "Bird box build in the library corner #28",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "The kettle needs filling before people arrive. Doors open fifteen minutes early. Tables go along the long wall.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Booked",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "a2f7974b-afaf-4e98-af09-4a0a4b26b316",
+      "url": "https://app.notion.com/p/a2f7974bafaf4e98af094a0a4b26b316",
+      "createdTime": "2026-11-02T12:16:00Z",
+      "props": {
+        "Event": "Photo walk in the library corner #29",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Doors open fifteen minutes early.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Chore",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-25",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Booked",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "1cf4eafe-4c49-41c7-a1b1-bdef5eb75734",
+      "url": "https://app.notion.com/p/1cf4eafe4c4941c7a1b1bdef5eb75734",
+      "createdTime": "2026-11-02T12:23:00Z",
+      "props": {
+        "Event": "Bread baking under the awning #30",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard. The kettle needs filling before people arrive.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": null,
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "363a5031-60b0-44f7-acfd-97310c1ba75f",
+      "url": "https://app.notion.com/p/363a503160b044f7acfd97310c1ba75f",
+      "createdTime": "2026-11-02T12:30:00Z",
+      "props": {
+        "Event": "Mending circle under the awning #31",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Lightning",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-12",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "14d101ef-6e47-458d-acf7-d1dc989920c1",
+      "url": "https://app.notion.com/p/14d101ef6e47458dacf7d1dc989920c1",
+      "createdTime": "2026-11-02T12:37:00Z",
+      "props": {
+        "Event": "Chess ladder in the library corner #32",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Workshop",
+        "Waitlist": 3,
+        "Attendees": 64,
+        "Style": "Hybrid",
+        "Retro Notes": "Ask at the desk for the spare key.",
+        "Needs Volunteer": "Greeter",
+        "Host": "Programs",
+        "Theme": "Make",
+        "Event URL": "https://example.com/events/32",
+        "Event Date": {
+          "start": "2027-01-10",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 297,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "a68f4057-e677-40dd-ab2e-a8614ea4a068",
+      "url": "https://app.notion.com/p/a68f4057e67740ddab2ea8614ea4a068",
+      "createdTime": "2026-11-02T12:44:00Z",
+      "props": {
+        "Event": "Pottery taster at the east door #33",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people. Newcomers are welcome and no booking is needed. Tables go along the long wall.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-02",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "6255d94b-d159-4e40-a245-02b375b10755",
+      "url": "https://app.notion.com/p/6255d94bd1594e40a24502b375b10755",
+      "createdTime": "2026-11-02T12:51:00Z",
+      "props": {
+        "Event": "Herb garden tour on the green #34",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall.",
+        "Category": "Market",
+        "Waitlist": 6,
+        "Attendees": 24,
+        "Style": "Hybrid",
+        "Retro Notes": "Newcomers are welcome and no booking is needed.",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": null,
+        "Event URL": "https://example.com/events/34",
+        "Event Date": null,
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 178,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "3bf0232d-beea-4ee0-a7bc-1d6ca6c9cccd",
+      "url": "https://app.notion.com/p/3bf0232dbeea4ee0a7bc1d6ca6c9cccd",
+      "createdTime": "2026-11-02T12:58:00Z",
+      "props": {
+        "Event": "Board game evening after work #35",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "The kettle needs filling before people arrive.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Lightning",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Proposed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "af4cde95-0da7-464e-a71c-7dca14d3e7fe",
+      "url": "https://app.notion.com/p/af4cde950da7464ea71c7dca14d3e7fe",
+      "createdTime": "2026-11-02T13:05:00Z",
+      "props": {
+        "Event": "Choir practice by the canal #36",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early. Bring an apron if you have one. Bring an apron if you have one.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Full day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-12",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "5f0b6b9f-e318-481f-a45c-8c08a083256a",
+      "url": "https://app.notion.com/p/5f0b6b9fe318481fa45c8c08a083256a",
+      "createdTime": "2026-11-02T13:12:00Z",
+      "props": {
+        "Event": "Bread baking for beginners #37",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Leftover materials go back in the blue crate. We have room for about twenty people. Leftover materials go back in the blue crate.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-28",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "25e8c7bd-dd90-4bb0-a837-afb3c7b8e414",
+      "url": "https://app.notion.com/p/25e8c7bddd904bb0a837afb3c7b8e414",
+      "createdTime": "2026-11-02T13:19:00Z",
+      "props": {
+        "Event": "Story hour on the green #38",
+        "Venue": "All venues",
+        "Flyer Link": "https://example.com/flyers/38",
+        "Summary": "Ask at the desk for the spare key.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "On Hold",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "d3304b77-d5a5-4a04-a054-7830d1f1617e",
+      "url": "https://app.notion.com/p/d3304b77d5a54a04a0547830d1f1617e",
+      "createdTime": "2026-11-02T13:26:00Z",
+      "props": {
+        "Event": "Bike repair clinic for families #39",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Bring an apron if you have one.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Full day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Confirmed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "a0c753b6-d315-425e-a9c8-12557fa97192",
+      "url": "https://app.notion.com/p/a0c753b6d315425ea9c812557fa97192",
+      "createdTime": "2026-11-02T13:33:00Z",
+      "props": {
+        "Event": "Bird box build with tea #40",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early. We have room for about twenty people.",
+        "Category": "Market",
+        "Waitlist": 10,
+        "Attendees": 11,
+        "Style": "Open mic",
+        "Retro Notes": "Leftover materials go back in the blue crate.",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Learn",
+        "Event URL": "https://example.com/events/40",
+        "Event Date": {
+          "start": "2026-10-30",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 262,
+        "Season": null
+      }
+    },
+    {
+      "id": "adce7257-db40-468e-a9da-6b7a3db22975",
+      "url": "https://app.notion.com/p/adce7257db40468ea9da6b7a3db22975",
+      "createdTime": "2026-11-02T13:40:00Z",
+      "props": {
+        "Event": "Board game evening after work #41",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The kettle needs filling before people arrive. Bring an apron if you have one. Chairs are stacked in the side cupboard.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "Cook",
+        "Host": "Programs",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "7a21c0cc-92d6-4a9e-ae9e-5a9f6ccbf35f",
+      "url": "https://app.notion.com/p/7a21c0cc92d64a9eae9e5a9f6ccbf35f",
+      "createdTime": "2026-11-02T13:47:00Z",
+      "props": {
+        "Event": "Dance lesson at the east door #42",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. Newcomers are welcome and no booking is needed. We have room for about twenty people.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": null,
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-06",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "228846d6-feb7-4b9c-ad21-580c1ad5c93a",
+      "url": "https://app.notion.com/p/228846d6feb74b9cad21580c1ad5c93a",
+      "createdTime": "2026-11-02T13:54:00Z",
+      "props": {
+        "Event": "Compost basics after work #43",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Half day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-26",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Confirmed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "2fba8447-a644-4c80-a86e-167ae5f1a649",
+      "url": "https://app.notion.com/p/2fba8447a6444c80a86e167ae5f1a649",
+      "createdTime": "2026-11-02T14:01:00Z",
+      "props": {
+        "Event": "Photo walk for families #44",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. Bring an apron if you have one. Chairs are stacked in the side cupboard.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Stall",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "5b02d287-398e-475b-a9b3-8949d4531eb9",
+      "url": "https://app.notion.com/p/5b02d287398e475ba9b38949d4531eb9",
+      "createdTime": "2026-11-02T14:08:00Z",
+      "props": {
+        "Event": "Pottery taster by the canal #45",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall.",
+        "Category": null,
+        "Waitlist": 0,
+        "Attendees": 78,
+        "Style": "Online",
+        "Retro Notes": "Newcomers are welcome and no booking is needed. Ask at the desk for the spare key.",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": null,
+        "Event URL": "https://example.com/events/45",
+        "Event Date": {
+          "start": "2027-02-07",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 287,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "de4fbc79-595d-4bc7-a7e5-718c00f1a204",
+      "url": "https://app.notion.com/p/de4fbc79595d4bc7a7e5718c00f1a204",
+      "createdTime": "2026-11-02T14:15:00Z",
+      "props": {
+        "Event": "Dance lesson in the library corner #46",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. Chairs are stacked in the side cupboard. Newcomers are welcome and no booking is needed.",
+        "Category": "Talk",
+        "Waitlist": 1,
+        "Attendees": 7,
+        "Style": "Stall",
+        "Retro Notes": "Newcomers are welcome and no booking is needed. Ask at the desk for the spare key.",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Make",
+        "Event URL": "https://example.com/events/46",
+        "Event Date": {
+          "start": "2026-10-20",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 92,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "22002f3f-cb73-4635-a8f5-347db896e9af",
+      "url": "https://app.notion.com/p/22002f3fcb734635a8f5347db896e9af",
+      "createdTime": "2026-11-02T14:22:00Z",
+      "props": {
+        "Event": "Dance lesson on the green #47",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "Newcomers are welcome and no booking is needed. Tables go along the long wall.",
+        "Category": "Social",
+        "Waitlist": 2,
+        "Attendees": 38,
+        "Style": "Half day",
+        "Retro Notes": "Bring an apron if you have one. Chairs are stacked in the side cupboard.",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": "https://example.com/events/47",
+        "Event Date": {
+          "start": "2027-01-18",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 147,
+        "Season": null
+      }
+    },
+    {
+      "id": "996394a9-7cee-4516-ab82-c585aaf92aac",
+      "url": "https://app.notion.com/p/996394a97cee4516ab82c585aaf92aac",
+      "createdTime": "2026-11-02T14:29:00Z",
+      "props": {
+        "Event": "Soup supper for beginners #48",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Half day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-16",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "d5d4b49b-4f06-435a-aad6-890a92b336e7",
+      "url": "https://app.notion.com/p/d5d4b49b4f06435aaad6890a92b336e7",
+      "createdTime": "2026-11-02T14:36:00Z",
+      "props": {
+        "Event": "Mending circle for families #49",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "Leftover materials go back in the blue crate.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Half day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-12",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "c462e7ec-5556-40e8-a9fe-7785c4701d24",
+      "url": "https://app.notion.com/p/c462e7ec555640e8a9fe7785c4701d24",
+      "createdTime": "2026-11-02T14:43:00Z",
+      "props": {
+        "Event": "Soup supper in the library corner #50",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "Cook",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "4cd50bd7-f9e9-437d-aa5f-d0ccebf2492e",
+      "url": "https://app.notion.com/p/4cd50bd7f9e9437daa5fd0ccebf2492e",
+      "createdTime": "2026-11-02T14:50:00Z",
+      "props": {
+        "Event": "Bread baking by the canal #51",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Leftover materials go back in the blue crate. Ask at the desk for the spare key. The ramp entrance is the easiest way in.",
+        "Category": "Game night",
+        "Waitlist": 4,
+        "Attendees": 26,
+        "Style": "Full day",
+        "Retro Notes": "Bring an apron if you have one. We have room for about twenty people.",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Make",
+        "Event URL": "https://example.com/events/51",
+        "Event Date": {
+          "start": "2026-11-05",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 163,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "50d76889-1e34-4ee1-a7c3-7adf2a43da51",
+      "url": "https://app.notion.com/p/50d768891e344ee1a7c37adf2a43da51",
+      "createdTime": "2026-11-02T14:57:00Z",
+      "props": {
+        "Event": "Bread baking for beginners #52",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": null,
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Confirmed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "70326bc3-1350-4ea9-ae12-8c2269ab7a2c",
+      "url": "https://app.notion.com/p/70326bc313504ea9ae128c2269ab7a2c",
+      "createdTime": "2026-11-02T15:04:00Z",
+      "props": {
+        "Event": "Bread baking for beginners #53",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. The kettle needs filling before people arrive. Newcomers are welcome and no booking is needed.",
+        "Category": "Workshop",
+        "Waitlist": 10,
+        "Attendees": 126,
+        "Style": "Open mic",
+        "Retro Notes": "We have room for about twenty people.",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": "https://example.com/events/53",
+        "Event Date": {
+          "start": "2027-01-24",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 394,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "0226a425-889d-4e6e-aef3-066b1f84ef7d",
+      "url": "https://app.notion.com/p/0226a425889d4e6eaef3066b1f84ef7d",
+      "createdTime": "2026-11-02T15:11:00Z",
+      "props": {
+        "Event": "Star gazing with tea #54",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. The kettle needs filling before people arrive. We have room for about twenty people.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-05",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "355e3692-ab2a-4a46-ab1d-f00ea1c6909d",
+      "url": "https://app.notion.com/p/355e3692ab2a4a46ab1df00ea1c6909d",
+      "createdTime": "2026-11-02T15:18:00Z",
+      "props": {
+        "Event": "Seed swap on the green #55",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. Newcomers are welcome and no booking is needed. Ask at the desk for the spare key.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Online",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-09",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "cbe38b3a-a4c6-4106-a407-1fc6d344e350",
+      "url": "https://app.notion.com/p/cbe38b3aa4c64106a4071fc6d344e350",
+      "createdTime": "2026-11-02T15:25:00Z",
+      "props": {
+        "Event": "Map making on the green #56",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. The kettle needs filling before people arrive.",
+        "Category": "Market",
+        "Waitlist": 4,
+        "Attendees": 54,
+        "Style": "Drop-in",
+        "Retro Notes": "The kettle needs filling before people arrive.",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Neighbours",
+        "Event URL": "https://example.com/events/56",
+        "Event Date": {
+          "start": "2026-10-28",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 314,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "d4042336-ca01-478e-ac07-ed1b37c7b360",
+      "url": "https://app.notion.com/p/d4042336ca01478eac07ed1b37c7b360",
+      "createdTime": "2026-11-02T15:32:00Z",
+      "props": {
+        "Event": "Bird box build in the courtyard #57",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-03",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "da4f13f2-deb2-4b41-ac0d-672e264c9640",
+      "url": "https://app.notion.com/p/da4f13f2deb24b41ac0d672e264c9640",
+      "createdTime": "2026-11-02T15:39:00Z",
+      "props": {
+        "Event": "Bird box build in the library corner #58",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. Bring an apron if you have one. Leftover materials go back in the blue crate.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Drop-in",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-10-15",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "c5b3282c-9915-4632-a0e6-521165549d72",
+      "url": "https://app.notion.com/p/c5b3282c99154632a0e6521165549d72",
+      "createdTime": "2026-11-02T15:46:00Z",
+      "props": {
+        "Event": "Map making in the courtyard #59",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Drop-in",
+        "Retro Notes": "",
+        "Needs Volunteer": "Greeter",
+        "Host": "Kitchen",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-16",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "90c41c0c-2980-4428-a940-57a3cae5748f",
+      "url": "https://app.notion.com/p/90c41c0c29804428a94057a3cae5748f",
+      "createdTime": "2026-11-02T15:53:00Z",
+      "props": {
+        "Event": "Dance lesson at the east door #60",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "95fcd664-aa6d-47f1-ab00-62b292bfa676",
+      "url": "https://app.notion.com/p/95fcd664aa6d47f1ab0062b292bfa676",
+      "createdTime": "2026-11-02T16:00:00Z",
+      "props": {
+        "Event": "Compost basics for families #61",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early. Tables go along the long wall.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Swap table",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Confirmed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "5fc0bc60-4cf3-423e-af15-33e83804a4f7",
+      "url": "https://app.notion.com/p/5fc0bc604cf3423eaf1533e83804a4f7",
+      "createdTime": "2026-11-02T16:07:00Z",
+      "props": {
+        "Event": "Story hour on the green #62",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. We have room for about twenty people. Tables go along the long wall.",
+        "Category": "Social",
+        "Waitlist": 5,
+        "Attendees": 6,
+        "Style": "Hands-on",
+        "Retro Notes": "The ramp entrance is the easiest way in.",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Share",
+        "Event URL": "https://example.com/events/62",
+        "Event Date": null,
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 26,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "cf731d25-8a2b-4986-a890-39010078350e",
+      "url": "https://app.notion.com/p/cf731d258a2b4986a89039010078350e",
+      "createdTime": "2026-11-02T16:14:00Z",
+      "props": {
+        "Event": "Kite building after work #63",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. Newcomers are welcome and no booking is needed. We have room for about twenty people.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": null,
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "c91baa07-1ca4-4f54-a736-ba7d0c8ea831",
+      "url": "https://app.notion.com/p/c91baa071ca44f54a736ba7d0c8ea831",
+      "createdTime": "2026-11-02T16:21:00Z",
+      "props": {
+        "Event": "Bike repair clinic in the library corner #64",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Newcomers are welcome and no booking is needed.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-12",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "43bb9a1f-c06e-4ec8-a5bd-fb847400137b",
+      "url": "https://app.notion.com/p/43bb9a1fc06e4ec8a5bdfb847400137b",
+      "createdTime": "2026-11-02T16:28:00Z",
+      "props": {
+        "Event": "Pottery taster in the library corner #65",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Bring an apron if you have one. The ramp entrance is the easiest way in. Leftover materials go back in the blue crate.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "On Hold",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "29172be5-6f7f-4ba1-a7e3-8716bb2f11ce",
+      "url": "https://app.notion.com/p/29172be56f7f4ba1a7e38716bb2f11ce",
+      "createdTime": "2026-11-02T16:35:00Z",
+      "props": {
+        "Event": "Story hour in the courtyard #66",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people. Newcomers are welcome and no booking is needed.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-12",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "fe6ab037-b865-497d-a087-a28b616ed9a2",
+      "url": "https://app.notion.com/p/fe6ab037b865497da087a28b616ed9a2",
+      "createdTime": "2026-11-02T16:42:00Z",
+      "props": {
+        "Event": "Photo walk for beginners #67",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Leftover materials go back in the blue crate. We have room for about twenty people.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "d30a1115-fcab-463a-a6de-45aa03e48ba1",
+      "url": "https://app.notion.com/p/d30a1115fcab463aa6de45aa03e48ba1",
+      "createdTime": "2026-11-02T16:49:00Z",
+      "props": {
+        "Event": "Bike repair clinic in the library corner #68",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Leftover materials go back in the blue crate. Tables go along the long wall. We have room for about twenty people.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "Greeter",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-22",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "6c304390-d423-4a2a-a078-261a8f9205fd",
+      "url": "https://app.notion.com/p/6c304390d4234a2aa078261a8f9205fd",
+      "createdTime": "2026-11-02T16:56:00Z",
+      "props": {
+        "Event": "Compost basics in the library corner #69",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. The kettle needs filling before people arrive. Leftover materials go back in the blue crate.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-22",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "7b6fb69c-cbbd-4168-a693-3660922f275c",
+      "url": "https://app.notion.com/p/7b6fb69ccbbd4168a6933660922f275c",
+      "createdTime": "2026-11-02T17:03:00Z",
+      "props": {
+        "Event": "Photo walk in the library corner #70",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Doors open fifteen minutes early. The ramp entrance is the easiest way in.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-31",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "7cbe7af1-616d-4c95-a590-74deba5d8aba",
+      "url": "https://app.notion.com/p/7cbe7af1616d4c95a59074deba5d8aba",
+      "createdTime": "2026-11-02T17:10:00Z",
+      "props": {
+        "Event": "Star gazing with tea #71",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. Ask at the desk for the spare key.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Half day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-26",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "0f5f7d74-1e04-49e6-aa92-9e09d0ae2bf2",
+      "url": "https://app.notion.com/p/0f5f7d741e0449e6aa929e09d0ae2bf2",
+      "createdTime": "2026-11-02T17:17:00Z",
+      "props": {
+        "Event": "Bread baking under the awning #72",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard. Tables go along the long wall. Newcomers are welcome and no booking is needed.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Lightning",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "e48374df-0793-4626-a456-b93f480047d3",
+      "url": "https://app.notion.com/p/e48374df07934626a456b93f480047d3",
+      "createdTime": "2026-11-02T17:24:00Z",
+      "props": {
+        "Event": "Herb garden tour in the library corner #73",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Booked",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "4e5590c4-b7c5-4544-a060-29dd250dd851",
+      "url": "https://app.notion.com/p/4e5590c4b7c54544a06029dd250dd851",
+      "createdTime": "2026-11-02T17:31:00Z",
+      "props": {
+        "Event": "Pottery taster for beginners #74",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. Doors open fifteen minutes early. Bring an apron if you have one.",
+        "Category": null,
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Lightning",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-10-22",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "f8a6d144-bb70-423a-a475-9d3142f2839d",
+      "url": "https://app.notion.com/p/f8a6d144bb70423aa4759d3142f2839d",
+      "createdTime": "2026-11-02T17:38:00Z",
+      "props": {
+        "Event": "Mending circle after work #75",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Market",
+        "Waitlist": 6,
+        "Attendees": 3,
+        "Style": null,
+        "Retro Notes": "The ramp entrance is the easiest way in. The kettle needs filling before people arrive.",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": "https://example.com/events/75",
+        "Event Date": {
+          "start": "2026-10-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 144,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "dfee0510-52ff-432a-a7ec-fe1c5911d337",
+      "url": "https://app.notion.com/p/dfee051052ff432aa7ecfe1c5911d337",
+      "createdTime": "2026-11-02T17:45:00Z",
+      "props": {
+        "Event": "Seed swap for families #76",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-17",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "bb111899-bf19-402d-a23d-933cbb5ad878",
+      "url": "https://app.notion.com/p/bb111899bf19402da23d933cbb5ad878",
+      "createdTime": "2026-11-02T17:52:00Z",
+      "props": {
+        "Event": "Choir practice for beginners #77",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Market",
+        "Waitlist": 10,
+        "Attendees": 56,
+        "Style": "Chore",
+        "Retro Notes": "Chairs are stacked in the side cupboard.",
+        "Needs Volunteer": "Greeter",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": "https://example.com/events/77",
+        "Event Date": {
+          "start": "2027-01-17",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Done",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": 342,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "510b52ac-0c7b-459a-a231-ee6a153aed47",
+      "url": "https://app.notion.com/p/510b52ac0c7b459aa231ee6a153aed47",
+      "createdTime": "2026-11-02T17:59:00Z",
+      "props": {
+        "Event": "Bread baking in the courtyard #78",
+        "Venue": "All venues",
+        "Flyer Link": "https://example.com/flyers/78",
+        "Summary": "Leftover materials go back in the blue crate. Doors open fifteen minutes early. We have room for about twenty people.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Chore",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "b37c00e7-93aa-4390-adfb-a787bf591918",
+      "url": "https://app.notion.com/p/b37c00e793aa4390adfba787bf591918",
+      "createdTime": "2026-11-02T18:06:00Z",
+      "props": {
+        "Event": "Bird box build under the awning #79",
+        "Venue": null,
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. The ramp entrance is the easiest way in. Doors open fifteen minutes early.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-25",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "9d0347b8-198d-4ac7-a5ac-f16c92d594c4",
+      "url": "https://app.notion.com/p/9d0347b8198d4ac7a5acf16c92d594c4",
+      "createdTime": "2026-11-02T18:13:00Z",
+      "props": {
+        "Event": "Bike repair clinic after work #80",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "The kettle needs filling before people arrive. Newcomers are welcome and no booking is needed.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Full day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-13",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "652b4a79-a24b-4c58-a056-691f771dff1c",
+      "url": "https://app.notion.com/p/652b4a79a24b4c58a056691f771dff1c",
+      "createdTime": "2026-11-02T18:20:00Z",
+      "props": {
+        "Event": "Kite building at the east door #81",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Bring an apron if you have one.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Stall",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-10",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "9a29ed9d-c6d3-44e1-a2da-397912b3738d",
+      "url": "https://app.notion.com/p/9a29ed9dc6d344e1a2da397912b3738d",
+      "createdTime": "2026-11-02T18:27:00Z",
+      "props": {
+        "Event": "Bread baking on the green #82",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Stall",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "f254998f-510e-41b4-ae65-bc8db120e652",
+      "url": "https://app.notion.com/p/f254998f510e41b4ae65bc8db120e652",
+      "createdTime": "2026-11-02T18:34:00Z",
+      "props": {
+        "Event": "Compost basics in the library corner #83",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Open mic",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-22",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Booked",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "24cc1785-1d8e-4f98-a7c8-9e09ee3231f7",
+      "url": "https://app.notion.com/p/24cc17851d8e4f98a7c89e09ee3231f7",
+      "createdTime": "2026-11-02T18:41:00Z",
+      "props": {
+        "Event": "Story hour after work #84",
+        "Venue": "All venues",
+        "Flyer Link": "https://example.com/flyers/84",
+        "Summary": "Ask at the desk for the spare key.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Half day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-14",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Booked",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "fd7b6f36-28a6-4cda-ac4e-41eacaf4427d",
+      "url": "https://app.notion.com/p/fd7b6f3628a64cdaac4e41eacaf4427d",
+      "createdTime": "2026-11-02T18:48:00Z",
+      "props": {
+        "Event": "Bird box build in the library corner #85",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Drop-in",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-26",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "5e2c7a4e-0472-4cbd-aa48-56cee55ac1c8",
+      "url": "https://app.notion.com/p/5e2c7a4e04724cbdaa4856cee55ac1c8",
+      "createdTime": "2026-11-02T18:55:00Z",
+      "props": {
+        "Event": "Bird box build under the awning #86",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Doors open fifteen minutes early. Bring an apron if you have one. Bring an apron if you have one.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "Cook",
+        "Host": "Facilities",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "f8015726-80fa-4069-a490-58d3c1d4bd50",
+      "url": "https://app.notion.com/p/f801572680fa4069a49058d3c1d4bd50",
+      "createdTime": "2026-11-02T19:02:00Z",
+      "props": {
+        "Event": "Bike repair clinic by the canal #87",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people. Newcomers are welcome and no booking is needed.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Online",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-10-10",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "1a40b1cb-8ae6-4bb9-a8da-8b4b7fe8803d",
+      "url": "https://app.notion.com/p/1a40b1cb8ae64bb9a8da8b4b7fe8803d",
+      "createdTime": "2026-11-02T19:09:00Z",
+      "props": {
+        "Event": "Star gazing for families #88",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Newcomers are welcome and no booking is needed.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-01",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "33e7999d-d0f0-409c-a858-ff4bf60634b3",
+      "url": "https://app.notion.com/p/33e7999dd0f0409ca858ff4bf60634b3",
+      "createdTime": "2026-11-02T19:16:00Z",
+      "props": {
+        "Event": "Photo walk for beginners #89",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard. Ask at the desk for the spare key.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": null,
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": null,
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "7d01707e-50e6-4b58-a930-2951632db7a5",
+      "url": "https://app.notion.com/p/7d01707e50e64b58a9302951632db7a5",
+      "createdTime": "2026-11-02T19:23:00Z",
+      "props": {
+        "Event": "Choir practice in the courtyard #90",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Proposed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "1b423d1b-de4a-4330-a912-e41565b3549e",
+      "url": "https://app.notion.com/p/1b423d1bde4a4330a912e41565b3549e",
+      "createdTime": "2026-11-02T19:30:00Z",
+      "props": {
+        "Event": "Pottery taster by the canal #91",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people. Newcomers are welcome and no booking is needed. Chairs are stacked in the side cupboard.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Lightning",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "3e898e29-1a2f-49ff-a63d-eb26a3398dac",
+      "url": "https://app.notion.com/p/3e898e291a2f49ffa63deb26a3398dac",
+      "createdTime": "2026-11-02T19:37:00Z",
+      "props": {
+        "Event": "Bird box build at the east door #92",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Full day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-07",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "eb77b060-ec4c-4d6d-ade6-5bea9333f9c8",
+      "url": "https://app.notion.com/p/eb77b060ec4c4d6dade65bea9333f9c8",
+      "createdTime": "2026-11-02T19:44:00Z",
+      "props": {
+        "Event": "Bike repair clinic on the green #93",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "Ask at the desk for the spare key. Doors open fifteen minutes early.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "702dabf7-7a00-4d5d-a27a-c34e57d8e375",
+      "url": "https://app.notion.com/p/702dabf77a004d5da27ac34e57d8e375",
+      "createdTime": "2026-11-02T19:51:00Z",
+      "props": {
+        "Event": "Choir practice in the library corner #94",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Newcomers are welcome and no booking is needed. Ask at the desk for the spare key.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Swap table",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-10-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "9371fa3d-cfc0-4811-af34-77fc863f0feb",
+      "url": "https://app.notion.com/p/9371fa3dcfc04811af3477fc863f0feb",
+      "createdTime": "2026-11-02T19:58:00Z",
+      "props": {
+        "Event": "Bike repair clinic on the green #95",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hybrid",
+        "Retro Notes": "",
+        "Needs Volunteer": "Greeter",
+        "Host": "Welcome desk",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "863cef3b-f238-428d-a94e-a7eca1fe0b0f",
+      "url": "https://app.notion.com/p/863cef3bf238428da94ea7eca1fe0b0f",
+      "createdTime": "2026-11-02T20:05:00Z",
+      "props": {
+        "Event": "Map making on the green #96",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. Chairs are stacked in the side cupboard. Doors open fifteen minutes early.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Evening",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "e4d18e32-3be7-4d61-a185-acd6ece2ace2",
+      "url": "https://app.notion.com/p/e4d18e323be74d61a185acd6ece2ace2",
+      "createdTime": "2026-11-02T20:12:00Z",
+      "props": {
+        "Event": "Bread baking on the green #97",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. The kettle needs filling before people arrive. Tables go along the long wall.",
+        "Category": "Market",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Online",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "cc210533-a0e6-47f7-aede-0d96001722d0",
+      "url": "https://app.notion.com/p/cc210533a0e647f7aede0d96001722d0",
+      "createdTime": "2026-11-02T20:19:00Z",
+      "props": {
+        "Event": "Star gazing after work #98",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall. The kettle needs filling before people arrive.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Drop-in",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-20",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "901f1ca1-298b-4cf5-aae1-3a0df2960ba7",
+      "url": "https://app.notion.com/p/901f1ca1298b4cf5aae13a0df2960ba7",
+      "createdTime": "2026-11-02T20:26:00Z",
+      "props": {
+        "Event": "Chess ladder after work #99",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Full day",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Outdoors",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-29",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "On Hold",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "146be94b-e384-4215-aa29-70a2fe2dce27",
+      "url": "https://app.notion.com/p/146be94be3844215aa2970a2fe2dce27",
+      "createdTime": "2026-11-02T20:33:00Z",
+      "props": {
+        "Event": "Bike repair clinic by the canal #100",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Leftover materials go back in the blue crate.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Swap table",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Summer"
+      }
+    },
+    {
+      "id": "f9abbb5e-b7f5-45c5-ad39-1aec30568343",
+      "url": "https://app.notion.com/p/f9abbb5eb7f545c5ad391aec30568343",
+      "createdTime": "2026-11-02T20:40:00Z",
+      "props": {
+        "Event": "Chess ladder in the courtyard #101",
+        "Venue": "All venues",
+        "Flyer Link": null,
+        "Summary": "Newcomers are welcome and no booking is needed. Leftover materials go back in the blue crate.",
+        "Category": "Talk",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-15",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "11f6017c-8355-423b-a470-0ef4505820e3",
+      "url": "https://app.notion.com/p/11f6017c8355423ba4700ef4505820e3",
+      "createdTime": "2026-11-02T20:47:00Z",
+      "props": {
+        "Event": "Kite building after work #102",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Bring an apron if you have one. Bring an apron if you have one. Bring an apron if you have one.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Lightning",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "cd70b5a5-aac7-4f8a-a676-9205847f0466",
+      "url": "https://app.notion.com/p/cd70b5a5aac74f8aa6769205847f0466",
+      "createdTime": "2026-11-02T20:54:00Z",
+      "props": {
+        "Event": "Map making at the east door #103",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard. Chairs are stacked in the side cupboard.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Series",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Share",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-15",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Shortlisted",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "3c4e0036-b753-4af1-adfd-4a13afc64216",
+      "url": "https://app.notion.com/p/3c4e0036b7534af1adfd4a13afc64216",
+      "createdTime": "2026-11-02T21:01:00Z",
+      "props": {
+        "Event": "Story hour for beginners #104",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "Tables go along the long wall.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "Greeter",
+        "Host": "Programs",
+        "Theme": "Make",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-02-09",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Confirmed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Autumn"
+      }
+    },
+    {
+      "id": "efed5098-1ca4-4945-a9dc-0c2c74fa121a",
+      "url": "https://app.notion.com/p/efed50981ca44945a9dc0c2c74fa121a",
+      "createdTime": "2026-11-02T21:08:00Z",
+      "props": {
+        "Event": "Dance lesson at the east door #105",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "Chairs are stacked in the side cupboard. Chairs are stacked in the side cupboard.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Drop-in",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-24",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Checking",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "8615d4b1-157d-405d-a814-e26ffe1f3dc3",
+      "url": "https://app.notion.com/p/8615d4b1157d405da814e26ffe1f3dc3",
+      "createdTime": "2026-11-02T21:15:00Z",
+      "props": {
+        "Event": "Choir practice at the east door #106",
+        "Venue": "Maple Hall",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Hands-on",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-14",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Confirmed",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": null
+      }
+    },
+    {
+      "id": "93b550e7-e356-4099-accd-44dce7aeb435",
+      "url": "https://app.notion.com/p/93b550e7e3564099accd44dce7aeb435",
+      "createdTime": "2026-11-02T21:22:00Z",
+      "props": {
+        "Event": "Photo walk in the courtyard #107",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "We have room for about twenty people.",
+        "Category": "Workshop",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Drop-in",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Kitchen",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-12-21",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Proposed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Spring"
+      }
+    },
+    {
+      "id": "c5fb8969-1ee2-449c-a330-c63f52ad1b15",
+      "url": "https://app.notion.com/p/c5fb89691ee2449ca330c63f52ad1b15",
+      "createdTime": "2026-11-02T21:29:00Z",
+      "props": {
+        "Event": "Dance lesson on the green #108",
+        "Venue": "River Room",
+        "Flyer Link": null,
+        "Summary": "The kettle needs filling before people arrive.",
+        "Category": "Social",
+        "Waitlist": 4,
+        "Attendees": 7,
+        "Style": "Open mic",
+        "Retro Notes": "Leftover materials go back in the blue crate.",
+        "Needs Volunteer": "None",
+        "Host": "Facilities",
+        "Theme": "Make",
+        "Event URL": "https://example.com/events/108",
+        "Event Date": null,
+        "Status": "Done",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": 209,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "42a10ff5-40d0-4b93-a1f0-125d9b4bc7eb",
+      "url": "https://app.notion.com/p/42a10ff540d04b93a1f0125d9b4bc7eb",
+      "createdTime": "2026-11-02T21:36:00Z",
+      "props": {
+        "Event": "Bread baking under the awning #109",
+        "Venue": "Dockside",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. Chairs are stacked in the side cupboard.",
+        "Category": "Social",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Stall",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Programs",
+        "Theme": "Learn",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2027-01-30",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Confirmed",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Winter"
+      }
+    },
+    {
+      "id": "1b9e8c83-433b-4e22-a734-61ea2de37892",
+      "url": "https://app.notion.com/p/1b9e8c83433b4e22a73461ea2de37892",
+      "createdTime": "2026-11-02T21:43:00Z",
+      "props": {
+        "Event": "Compost basics at the east door #110",
+        "Venue": "Pop-up",
+        "Flyer Link": null,
+        "Summary": "The ramp entrance is the easiest way in. We have room for about twenty people.",
+        "Category": "Game night",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Swap table",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": "Neighbours",
+        "Event URL": null,
+        "Event Date": {
+          "start": "2026-11-06",
+          "end": null,
+          "isDatetime": false
+        },
+        "Status": "Drafting",
+        "Budget OK": false,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    },
+    {
+      "id": "f27970a6-f19e-4014-af07-8fd398cd0929",
+      "url": "https://app.notion.com/p/f27970a6f19e4014af078fd398cd0929",
+      "createdTime": "2026-11-02T21:50:00Z",
+      "props": {
+        "Event": "Board game evening under the awning #111",
+        "Venue": "Maple Hall",
+        "Flyer Link": "https://example.com/flyers/111",
+        "Summary": "Chairs are stacked in the side cupboard.",
+        "Category": "Meetup",
+        "Waitlist": null,
+        "Attendees": null,
+        "Style": "Online",
+        "Retro Notes": "",
+        "Needs Volunteer": "None",
+        "Host": "Welcome desk",
+        "Theme": null,
+        "Event URL": null,
+        "Event Date": null,
+        "Status": "Drafting",
+        "Budget OK": true,
+        "Signup Link": null,
+        "Invites": null,
+        "Season": "Kickoff"
+      }
+    }
+  ]
+}

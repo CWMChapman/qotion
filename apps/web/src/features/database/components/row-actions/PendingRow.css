@@ -1,0 +1,37 @@
+.b-pending {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  padding: 9px 10px 10px;
+  line-height: 1.45;
+}
+
+.list-pending {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* The empty row after Enter: nothing is saved until it has a title. */
+.is-draft {
+  opacity: 0.55;
+}
+
+.b-pending.is-draft {
+  box-shadow: none;
+  outline: 1px dashed var(--border-strong);
+  outline-offset: -1px;
+}
+
+@media (width <= 768px) {
+  .list-pending {
+    height: 44px;
+    padding: 0 12px;
+  }
+}

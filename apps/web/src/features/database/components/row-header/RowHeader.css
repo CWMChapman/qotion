@@ -1,0 +1,143 @@
+/* Property list above a row page. Colours only through tokens. */
+.row-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.row-prop {
+  display: flex;
+  align-items: flex-start;
+  min-height: 34px;
+}
+
+.row-prop-name {
+  flex: none;
+  display: flex;
+  align-items: center;
+  width: 160px;
+  height: 34px;
+  margin: 0;
+  border-radius: 6px;
+  color: var(--text-2);
+  font-size: 14px;
+  white-space: nowrap;
+  position: relative;
+}
+
+/* The drag handle sits in the margin left of the name; on a touch screen it is always there. */
+.row-prop-name .reorder-handle {
+  position: absolute;
+  left: -22px;
+  height: 34px;
+  margin: 0;
+}
+
+.row-prop:focus-within .reorder-handle {
+  opacity: 1;
+}
+
+/* A phone has no margin to spare: the handle takes its own place in the row. */
+@media (width <= 768px) {
+  .row-prop-name .reorder-handle {
+    position: static;
+    width: 32px;
+  }
+}
+
+.row-prop-name svg {
+  flex: none;
+  color: var(--text-3);
+}
+
+.row-prop-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-prop-btn,
+.row-prop-static {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  padding: 0 6px 0 2px;
+  border-radius: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.row-prop-btn:hover {
+  background: var(--hover);
+}
+
+.row-props .prop-editor__add-btn {
+  padding-left: 2px;
+}
+
+.row-prop-value {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+/* `html body` outranks the shared touch rules, which fix the label's height. */
+@media (width <= 768px) {
+  .row-header {
+    gap: 6px;
+  }
+
+  html body .row-header .row-prop-name {
+    width: 128px;
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+  }
+
+  .row-header .row-prop-btn,
+  .row-header .row-prop-static {
+    height: auto;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .row-header .row-prop-label {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .row-header .row-prop-value .editable {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 4px;
+  }
+
+  .row-header .row-prop-value .text-value,
+  .row-header .row-prop-value .date-text,
+  .row-header .row-prop-value .url-text,
+  .row-header .row-prop-value .number-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .row-props__more,
+  .row-props .prop-editor__add-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    color: var(--text-2);
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .row-props__more {
+    padding-left: 2px;
+  }
+}

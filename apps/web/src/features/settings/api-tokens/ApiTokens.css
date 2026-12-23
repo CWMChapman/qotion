@@ -1,0 +1,166 @@
+/* Settings → API tokens tab and create dialog. Colours only through tokens. */
+.api-tokens-tab__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--text-3);
+}
+
+.api-tokens-tab__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.api-tokens-tab__name {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.api-tokens-tab__meta {
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.api-tokens-tab__error {
+  margin: 0 0 8px;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.api-tokens-tab__empty {
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.api-tokens-tab__empty p {
+  margin: 0;
+}
+
+.api-tokens-tab__skeleton .skeleton__line:nth-child(n + 4) {
+  display: none;
+}
+
+.api-tokens-tab__empty .api-tokens-tab__empty-hint {
+  margin-top: 4px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+.token-dialog__error {
+  margin: 8px 0;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.token-dialog {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--modal-backdrop);
+  z-index: 100;
+}
+
+.token-dialog__panel {
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+
+.token-dialog__title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.token-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.token-dialog__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.token-dialog__hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+.token-dialog__secret {
+  display: block;
+  padding: 8px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  font-size: 12px;
+  word-break: break-all;
+  user-select: all;
+}
+
+.token-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.token-dialog__btn {
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.token-dialog__btn--primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.token-dialog__btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.token-dialog__field input,
+.token-dialog__field select {
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+@media (width <= 768px) {
+  .token-dialog__btn,
+  .token-dialog__field input,
+  .token-dialog__field select {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "v": 2,
+    "kind": "range",
+    "blockId": "f1a2b3c4-d5e6-47f8-9a0b-1c2d3e4f5a6b",
+    "pins": [
+      "x"
+    ]
+  },
+  {
+    "v": 1,
+    "kind": "sticky",
+    "blockId": "f1a2b3c4-d5e6-47f8-9a0b-1c2d3e4f5a6b"
+  }
+]

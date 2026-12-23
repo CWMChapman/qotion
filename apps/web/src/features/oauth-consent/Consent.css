@@ -1,0 +1,141 @@
+/* OAuth consent page. Colours only through tokens. */
+.oauth-consent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px 16px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.oauth-consent__card {
+  width: 100%;
+  max-width: 440px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow-card);
+}
+
+.oauth-consent__title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.oauth-consent__redirect {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.oauth-consent__account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.oauth-consent__switch {
+  color: var(--accent);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.oauth-consent__switch:hover {
+  text-decoration: underline;
+}
+
+.oauth-consent__section-label {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.oauth-consent__list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.oauth-consent__item {
+  border-bottom: 1px solid var(--border);
+}
+
+.oauth-consent__item:last-child {
+  border-bottom: none;
+}
+
+.oauth-consent__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.oauth-consent__option:hover {
+  background: var(--hover);
+}
+
+.oauth-consent__empty,
+.oauth-consent__status {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.oauth-consent__error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--pill-red-bg);
+  color: var(--pill-red-fg);
+  font-size: 13px;
+}
+
+.oauth-consent__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.oauth-consent__btn {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.oauth-consent__btn--cancel {
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.oauth-consent__btn--allow {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.oauth-consent__btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

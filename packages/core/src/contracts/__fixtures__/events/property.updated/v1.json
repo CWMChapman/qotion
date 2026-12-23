@@ -1,0 +1,73 @@
+[
+  {
+    "type": "event",
+    "seq": 42,
+    "prev": 41,
+    "at": "2026-12-09T11:00:00.000Z",
+    "workspaceId": "01950000-0000-7000-8000-000000000010",
+    "teamId": "01950000-0000-7000-8000-000000000020",
+    "actor": {
+      "kind": "user",
+      "id": "01950000-0000-7000-8000-000000000001"
+    },
+    "event": "property.updated",
+    "collectionId": "01950000-0000-7000-8000-000000000050",
+    "propertyId": "01950000-0000-7000-8000-000000000061",
+    "version": 2,
+    "collectionVersion": 3,
+    "property": {
+      "collectionId": "01950000-0000-7000-8000-000000000050",
+      "def": {
+        "v": 1,
+        "id": "01950000-0000-7000-8000-000000000061",
+        "name": "Status",
+        "type": "status",
+        "config": {
+          "options": [
+            {
+              "id": "01950000-0000-7000-8000-000000000070",
+              "name": "Not started",
+              "color": "gray"
+            },
+            {
+              "id": "01950000-0000-7000-8000-000000000071",
+              "name": "In progress",
+              "color": "blue"
+            },
+            {
+              "id": "01950000-0000-7000-8000-000000000072",
+              "name": "Done",
+              "color": "green"
+            }
+          ],
+          "groups": [
+            {
+              "id": "to_do",
+              "name": "To-do",
+              "optionIds": [
+                "01950000-0000-7000-8000-000000000070"
+              ]
+            },
+            {
+              "id": "in_progress",
+              "name": "In progress",
+              "optionIds": [
+                "01950000-0000-7000-8000-000000000071"
+              ]
+            },
+            {
+              "id": "complete",
+              "name": "Complete",
+              "optionIds": [
+                "01950000-0000-7000-8000-000000000072"
+              ]
+            }
+          ]
+        }
+      },
+      "position": "a1",
+      "version": 2
+    },
+    "valuesConverted": true
+  }
+]

@@ -1,0 +1,106 @@
+.delete-team__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--modal-backdrop);
+}
+
+.delete-team__card {
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow-pop);
+}
+
+.delete-team__title {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.delete-team__text {
+  margin: 0 0 12px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.delete-team__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.delete-team__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.delete-team__select {
+  height: 30px;
+  margin-left: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.delete-team__warning {
+  margin: 0 0 0 22px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.delete-team__error {
+  margin: 0 0 8px;
+  color: var(--red);
+  font-size: 13px;
+}
+
+.delete-team__loading {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.delete-team__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.delete-team__btn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.delete-team__btn:disabled {
+  opacity: 0.4;
+}
+
+.delete-team__confirm {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--bg);
+}

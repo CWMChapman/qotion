@@ -1,0 +1,188 @@
+/* Top bar & breadcrumbs. */
+.topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 45px;
+  padding: 0 12px;
+  background: var(--bg);
+}
+
+.topbar__actions {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.crumb-wrap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+a.crumb:hover {
+  background: var(--hover);
+}
+
+.crumb__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A flex box: an svg left inline would stand on the text baseline, above the label's centre. */
+.crumb__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.crumb svg {
+  color: var(--text-3);
+  flex: none;
+}
+
+.crumb-sep {
+  color: var(--text-4);
+  margin: 0 2px;
+}
+
+.edited {
+  margin-right: 8px;
+}
+
+@media (width > 768px) {
+  /* The crumbs own the free space, so the current page's share is of a real width. */
+  .topbar > .spacer {
+    display: none;
+  }
+
+  /* A deep path shrinks the ancestors first. */
+  .topbar .crumb-wrap:last-child {
+    flex-shrink: 0;
+    max-width: 40%;
+  }
+
+  /* No 240px cap on the current crumb: its share of the bar is the limit. */
+  .topbar .crumb-wrap:last-child .crumb {
+    max-width: none;
+  }
+
+  /* With the bar's 2px gap, 8px between the expand button and the crumb. */
+  .topbar .sb-open-btn {
+    margin-right: 6px;
+  }
+
+  /* The crumbs take the free space, so the actions sit at the right end (not cramped against the crumbs). */
+  .topbar > .crumbs {
+    flex: 1 1 auto;
+  }
+}
+
+/* Phone: 44px targets, the top safe area, and only the current page. */
+@media (width <= 768px) {
+  .topbar {
+    gap: 4px;
+    height: calc(52px + env(safe-area-inset-top, 0px));
+    padding: env(safe-area-inset-top, 0) 4px 0;
+    transition: box-shadow 150ms;
+
+    /* One header on every screen: back or menu on the left, a centred title, actions on the right. */
+    position: relative;
+  }
+
+  .topbar--scrolled {
+    box-shadow: inset 0 -1px 0 var(--border);
+  }
+
+  .topbar .icon-btn,
+  .topbar .page-header__comments {
+    justify-content: center;
+    min-width: 44px;
+    height: 44px;
+  }
+
+  .topbar .sb-open-btn {
+    position: relative;
+  }
+
+  .sb-open-btn__dot {
+    position: absolute;
+    top: 10px;
+    right: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+
+  .topbar .crumbs {
+    position: absolute;
+    inset: env(safe-area-inset-top, 0) 100px 0;
+    justify-content: center;
+  }
+
+  .topbar__actions {
+    margin-left: auto;
+  }
+
+  /* The Favorite selector depends on the aria-label of FavoriteStar in
+     features/page/components/PageHeaderActions.tsx; renaming it there shows the star again. */
+  .topbar .spacer,
+  .topbar .crumb-wrap:not(:last-child),
+  .topbar .crumb-sep,
+  .topbar .page-header__edited,
+  .topbar .page-header__comments-label,
+  .topbar .icon-btn[aria-label="Favorite"],
+  .topbar .presence-bar {
+    display: none;
+  }
+
+  .topbar .crumb-wrap:last-child .crumb {
+    max-width: none;
+    height: 44px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+.topbar__start {
+  display: contents;
+}
+
+/* The bar runs edge to edge; with the sidebar open "back to peek" sits left of the crumbs. */
+@media (width > 768px) {
+  .app.sb-open .topbar {
+    position: relative;
+  }
+
+  .app.sb-open .topbar .back-to-peek {
+    position: absolute;
+    left: 10px;
+  }
+
+  .app.sb-open .topbar:has(.back-to-peek) {
+    padding-left: 44px;
+  }
+}

@@ -1,0 +1,12 @@
+[
+  [],
+  [{ "text": "Kite building on the green #1" }],
+  [
+    { "text": "Listed on " },
+    { "text": "the flyer", "href": "https://example.com/post/42", "bold": true },
+    { "text": " — see " },
+    { "text": "notes", "italic": true, "strike": true },
+    { "text": "npm i", "code": true },
+    { "text": "mail us", "href": "mailto:team@example.com" }
+  ]
+]

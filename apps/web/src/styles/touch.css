@@ -1,0 +1,194 @@
+/*
+ * Phone touch sizes: every control has a 44px hit area, with Notion-sized icons and text.
+ * `html body` outranks the component rules whatever the import order. Desktop is unaffected.
+ */
+
+@media (width <= 768px) {
+  /* Titles */
+  html body textarea:is(.page-title, .db-title, .peek-title) {
+    min-height: 44px;
+  }
+
+  /* Sidebar section label */
+  html body .sidebar .sb-team__label {
+    align-self: stretch;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Page header */
+  html body .page-header__control {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 8px;
+    font-size: 15px;
+  }
+
+  /* Row properties */
+  html body .row-prop {
+    min-height: 44px;
+  }
+
+  html body .row-prop-name {
+    height: 44px;
+    font-size: 16px;
+  }
+
+  html body .row-prop-btn,
+  html body .row-prop-static,
+  html body .row-prop-value .editable,
+  html body .row-props .prop-editor__add-btn {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  html body .checkbox.interactive {
+    position: relative;
+  }
+
+  html body .checkbox.interactive::after {
+    content: "";
+    position: absolute;
+    inset: -14px;
+  }
+
+  /* Table, board, calendar */
+  html body .t-cell,
+  html body .t-cell .editable,
+  html body .t-new,
+  html body .b-new,
+  html body .cal-card {
+    min-height: 44px;
+  }
+
+  html body .t-cell,
+  html body .t-new,
+  html body .b-new {
+    font-size: 16px;
+  }
+
+  /* The header row has a fixed height; its 44px cells would cover the first row. */
+  html body .t-head,
+  html body .t-new {
+    height: 44px;
+  }
+
+  html body .view-pill {
+    font-size: 15px;
+  }
+
+  /* The whole view name has to fit beside the toolbar. */
+  html body .database .view-pill {
+    max-width: calc(100% + 8px);
+  }
+
+  html body .database .new-main {
+    min-width: 44px;
+    padding: 0 6px;
+    font-size: 15px;
+  }
+
+  html body .view-tools .icon-btn {
+    flex-shrink: 0;
+  }
+
+  /* Calendar header: the month on its own line, controls spaced so their hit areas do not overlap. */
+  html body .cal-bar {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 4px;
+    padding: 4px 0;
+  }
+
+  html body .cal-title {
+    flex-basis: 100%;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  html body .cal-bar .btn-ghost {
+    font-size: 15px;
+  }
+
+  html body .cal-nav {
+    gap: 8px;
+  }
+
+  /* Peek: seven buttons have to fit across a phone. */
+  html body .peek .peek-bar {
+    gap: 2px;
+    margin: 0 -16px;
+    padding: 8px 8px 4px;
+  }
+
+  html body .peek-bar .icon-btn {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Pickers and property editors */
+  html body .option-row .option-more {
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  html body .popover--sheet .dp-head .dp-today {
+    flex-shrink: 0;
+    min-width: 48px;
+  }
+
+  html body .popover--sheet textarea {
+    min-height: 44px;
+  }
+
+  /* Comments and inbox */
+  html body .page-comments-drawer__close {
+    width: 44px;
+    height: 44px;
+  }
+
+  html body .comments-panel__tab,
+  html body .inbox-panel__filter,
+  html body .inbox-panel__mark-all {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  html body .comments-item__action,
+  html body .comments-thread__resolve {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  html body .comments-composer__input {
+    min-height: 44px;
+  }
+
+  /* Settings */
+  html body .appearance__option,
+  html body .appearance__level {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  html body .appearance__swatches {
+    flex-wrap: wrap;
+  }
+
+  html body .appearance__swatch {
+    width: 44px;
+    height: 44px;
+  }
+
+  html body :is(.members-tab__invite-btn, .teams__create-btn, .team-row__btn, .team-row__main) {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,30 @@
+.update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--accent-bg);
+  border-bottom: 1px solid var(--accent-border);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.update-banner__text {
+  font-weight: 500;
+}
+
+.update-banner__button {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-banner__button:hover {
+  background: var(--primary-hover-bg);
+}

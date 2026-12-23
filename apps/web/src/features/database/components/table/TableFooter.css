@@ -1,0 +1,47 @@
+/* One cell per column, aligned with the table above. */
+.t-count.t-foot {
+  display: flex;
+  padding: 4px 0 0;
+}
+
+.t-foot-cell {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.t-foot-cell:first-child {
+  justify-content: flex-start;
+}
+
+.t-calc {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.t-calc:hover {
+  background: var(--hover);
+}
+
+.t-calc.is-empty {
+  opacity: 0;
+}
+
+.t-calc.is-empty:focus-visible,
+.t-foot:hover .t-calc.is-empty {
+  opacity: 1;
+}
+
+@media (width <= 768px) {
+  .t-calc {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,77 @@
+/* Option picker: search row and status-group chips. Menu rows come from common/ui/Menu.css. */
+.option-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: -6px 0 4px;
+  padding: 6px 10px;
+  min-height: 34px;
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.option-search input {
+  flex: 1;
+  min-width: 60px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.menu-group-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.menu-group-opts .pill {
+  font-size: 11px;
+  height: 16px;
+  padding: 0 5px;
+}
+
+.menu-group-opts .status-dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 3px;
+}
+
+/* The option row and its "..." button; the editor's option rows share the button. */
+.option-row {
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.option-row .menu-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.option-more {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 4px;
+  color: var(--text-3);
+  opacity: 0;
+}
+
+.option-more:hover {
+  background: var(--hover);
+}
+
+.option-more:focus-visible,
+.option-more[aria-expanded="true"],
+.option-row:hover .option-more,
+.prop-editor__option:hover .option-more {
+  opacity: 1;
+}
+
+/* No hover on touch screens, so the button has to show by itself. */
+@media (hover: none) {
+  .option-more {
+    opacity: 1;
+  }
+}

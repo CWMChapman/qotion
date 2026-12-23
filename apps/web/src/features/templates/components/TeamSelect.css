@@ -1,0 +1,28 @@
+.team-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.team-select select {
+  max-width: 160px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+
+@media (width <= 768px) {
+  .team-select select {
+    flex: 1;
+    max-width: none;
+    height: 44px;
+    font-size: 16px;
+  }
+}

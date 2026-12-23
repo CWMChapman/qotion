@@ -1,0 +1,21 @@
+[
+  {
+    "type": "read-only",
+    "reason": "editor-outdated"
+  },
+  {
+    "type": "read-only",
+    "reason": "trashed"
+  },
+  {
+    "type": "read-only",
+    "reason": "permission"
+  },
+  {
+    "type": "read-only",
+    "reason": "too-large"
+  },
+  {
+    "type": "writable"
+  }
+]

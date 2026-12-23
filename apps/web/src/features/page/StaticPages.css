@@ -1,0 +1,113 @@
+/* Static pages (not found, page icon). Home's rules are in Home.css. */
+.card-emoji {
+  font-size: 22px;
+}
+
+.static-page .page-inner {
+  padding-top: 64px;
+  max-width: none;
+  margin: 0;
+}
+
+.static-page .page-inner.wide {
+  padding-left: var(--pad-x);
+  padding-right: var(--pad-x);
+}
+
+.static-page p {
+  font-size: 16px;
+  margin: 6px 0;
+  max-width: 708px;
+}
+
+/* The icon above a page title: Notion's large emoji. Phones keep PageHeader.css's size. */
+@media (width > 768px) {
+  .page .page-header__icon {
+    width: 80px;
+    height: 80px;
+    margin-left: -8px;
+    font-size: 76px;
+  }
+}
+
+.static-title {
+  font-size: 40px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.page-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline-soft);
+  text-underline-offset: 3px;
+}
+
+.page-link svg {
+  color: var(--text-2);
+}
+
+.static-page .database {
+  margin-top: 20px;
+}
+
+@media (width <= 768px) {
+  .static-page .page-inner {
+    padding-top: 28px;
+  }
+}
+
+/* Not-found screens on touch and small screens: a centred column with one primary button (SI-02, SI-03). */
+@media (pointer: coarse), (width <= 768px) {
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 100dvh;
+    padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    text-align: center;
+  }
+
+  /* Inside the shell the top bar and the scroller already handle the safe areas. */
+  .app .not-found {
+    min-height: 100%;
+    padding: 24px;
+  }
+
+  .not-found h1,
+  .not-found p {
+    margin: 0;
+  }
+
+  .static-page.not-found .page-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .not-found .not-found__action {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    margin: 0;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+}

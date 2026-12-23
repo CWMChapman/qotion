@@ -1,0 +1,66 @@
+.trashed-banner {
+  background: var(--danger);
+  color: var(--on-solid);
+  font-size: 13px;
+}
+
+/* Same column as the title (PageView.css `.page-inner`). */
+.trashed-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 8px var(--pad-x);
+}
+
+.page--full-width .trashed-banner__inner {
+  max-width: none;
+}
+
+.trashed-banner__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.trashed-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trashed-banner__button {
+  padding: 3px 10px;
+  border: 1px solid currentcolor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.trashed-banner__button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--on-solid) 18%, transparent);
+}
+
+@media (width <= 768px) {
+  .trashed-banner__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  .trashed-banner__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trashed-banner__button {
+    min-height: 44px;
+  }
+}

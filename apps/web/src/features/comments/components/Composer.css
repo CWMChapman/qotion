@@ -1,0 +1,144 @@
+.comments-composer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font);
+}
+
+.comments-composer__input {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+  max-height: 40vh;
+  overflow-y: auto;
+  resize: none;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  font: inherit;
+}
+
+.comments-composer__field {
+  position: relative;
+}
+
+.comments-composer__limit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.comments-composer__limit [role="alert"] {
+  color: var(--red);
+}
+
+.comments-composer__mentions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  margin: 4px 0 0;
+  padding: 4px 0;
+  list-style: none;
+  min-width: 180px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-pop);
+}
+
+.comments-composer__option {
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.comments-composer__option[aria-selected="true"] {
+  background: var(--hover);
+}
+
+.comments-composer__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.comments-composer__submit,
+.comments-composer__cancel {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font: inherit;
+  cursor: pointer;
+}
+
+.comments-composer__submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The reply line stays one row until it is focused or holds text. */
+.comments-composer--compact:not(:focus-within, .comments-composer--filled) .comments-composer__actions {
+  display: none;
+}
+
+.comments-composer__submit:enabled {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (width <= 768px) {
+  .comments-composer .comments-composer__submit,
+  .comments-composer .comments-composer__cancel {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* The keyboard is below the box, so the list opens above it. */
+  .comments-composer .comments-composer__mentions {
+    top: auto;
+    right: 0;
+    bottom: 100%;
+    max-height: calc(var(--vvh, 100dvh) * 0.4);
+    margin: 0 0 4px;
+    overflow-y: auto;
+  }
+
+  .comments-composer .comments-composer__option {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+  }
+
+  /* One row: box, then send. A block comment's Cancel and the limit note go under it. */
+  .comments-composer--docked {
+    flex-flow: row wrap;
+    align-items: flex-end;
+  }
+
+  .comments-composer--docked .comments-composer__field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .comments-composer--docked .comments-composer__limit {
+    flex-basis: 100%;
+    order: 1;
+  }
+
+  .comments-composer--docked .comments-composer__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}

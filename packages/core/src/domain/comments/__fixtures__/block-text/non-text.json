@@ -1,0 +1,148 @@
+{
+  "blocks": [
+    {
+      "id": "p1",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "above",
+          "styles": {}
+        }
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "divider"
+    },
+    {
+      "id": "e1",
+      "type": "paragraph",
+      "content": []
+    },
+    {
+      "id": "p2",
+      "type": "paragraph",
+      "content": [
+        {
+          "type": "text",
+          "text": "below",
+          "styles": {}
+        }
+      ]
+    }
+  ],
+  "tree": {
+    "children": [
+      {
+        "nodeName": "blockGroup",
+        "children": [
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p1"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "above"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "d1"
+            },
+            "children": [
+              {
+                "nodeName": "divider",
+                "children": []
+              }
+            ]
+          },
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "e1"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": []
+              }
+            ]
+          },
+          {
+            "nodeName": "blockContainer",
+            "attributes": {
+              "id": "p2"
+            },
+            "children": [
+              {
+                "nodeName": "paragraph",
+                "children": [
+                  {
+                    "delta": [
+                      {
+                        "insert": "below"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "blockId": "p1",
+      "text": "above",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 5,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    },
+    {
+      "blockId": "d1",
+      "text": "",
+      "nonText": true,
+      "runs": []
+    },
+    {
+      "blockId": "e1",
+      "text": "",
+      "nonText": false,
+      "runs": []
+    },
+    {
+      "blockId": "p2",
+      "text": "below",
+      "nonText": false,
+      "runs": [
+        {
+          "start": 0,
+          "length": 5,
+          "kind": "text",
+          "refIndex": 0
+        }
+      ]
+    }
+  ]
+}

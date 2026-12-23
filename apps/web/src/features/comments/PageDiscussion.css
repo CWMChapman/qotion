@@ -1,0 +1,118 @@
+.page-discussion {
+  display: flex;
+  flex-direction: column;
+  margin: 8px 0;
+  font-family: var(--font);
+  font-size: 14px;
+}
+
+.page-discussion__label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.page-discussion .comments-thread {
+  border-bottom: 0;
+  padding: 4px 0;
+}
+
+.page-discussion__new > .comments-composer {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Text lines up under the author's name; replies sit one level in. */
+.page-discussion .comments-body,
+.page-discussion .comments-thread > .comments-composer,
+.page-discussion .comments-thread__more {
+  margin-left: 26px;
+}
+
+.page-discussion .comments-item ~ .comments-item {
+  padding-left: 26px;
+}
+
+.page-discussion .comments-thread__more {
+  align-self: flex-start;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.page-discussion__new {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.page-discussion__new > .comments-item__avatar {
+  flex: none;
+  margin-top: 4px;
+}
+
+.page-discussion__new .comments-composer__input {
+  border-color: transparent;
+}
+
+.page-discussion__new .comments-composer__input:focus {
+  border-color: var(--border);
+}
+
+.page-discussion__open {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text-2);
+  text-align: left;
+}
+
+.page-discussion__new > .comments-item__avatar:has(+ .page-discussion__open) {
+  margin-top: 12px;
+}
+
+.page-discussion__sheet {
+  padding: 8px 16px;
+}
+
+.page-discussion__error {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 12px;
+  color: var(--red);
+}
+
+.page-discussion__divider {
+  height: 1px;
+  margin: 8px 0;
+  background: var(--border);
+}
+
+/* The thread's tools show on hover, where there is a pointer to hover with. */
+@media (hover: hover) {
+  .page-discussion .comments-item__tools {
+    opacity: 0;
+  }
+
+  .page-discussion .comments-item:hover .comments-item__tools,
+  .page-discussion .comments-item:focus-within .comments-item__tools {
+    opacity: 1;
+  }
+}
+
+@media (width <= 768px) {
+  .page-discussion .comments-thread__more,
+  .page-discussion__error button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

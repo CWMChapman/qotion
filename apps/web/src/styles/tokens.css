@@ -1,0 +1,174 @@
+/* Design tokens, light theme (default). Colours live only in tokens*.css (stylelint). */
+@import url("./tokens-dark.css");
+@import url("./tokens-board.css");
+@import url("./tokens-code.css");
+
+:root {
+  color-scheme: light;
+
+  --font: ui-sans-serif, -apple-system, blinkmacsystemfont, "Segoe UI Variable Display", "Segoe UI", helvetica, "Apple Color Emoji", arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  --pad-x: 96px;
+  --sidebar-w: 240px;
+
+  /* text */
+  --text: rgb(44 44 43);
+  --text-2: rgb(55 53 47 / 65%);
+  --text-3: rgb(55 53 47 / 45%);
+  --text-4: rgb(55 53 47 / 30%);
+  --text-placeholder: rgb(55 53 47 / 18%);
+  --sidebar-text: rgb(95 94 91);
+  --sb-icon: rgb(145 145 142);
+  --red: rgb(235 87 87);
+  --danger-hover-text: rgb(212 76 71);
+  --danger: rgb(196 62 58); /* solid danger fill: white text on it is 5.1:1 (--red is only 3.48:1) */
+  --editor-text: rgb(44 44 43);
+  --link-underline: rgb(55 53 47 / 40%);
+  --link-underline-soft: rgb(55 53 47 / 25%);
+  --editor-side-menu: rgb(55 53 47 / 35%);
+
+  /* surfaces and lines */
+  --bg: #fff;
+  --sidebar-bg: #f7f7f5;
+  --sidebar-edge: rgb(0 0 0 / 2.5%);
+  --sb-active-bg: rgb(55 53 47 / 8%);
+  --sb-divider: rgb(55 53 47 / 6%);
+  --surface-muted: rgb(247 247 245);
+  --card-hover-bg: rgb(249 249 248);
+  --weekend-bg: rgb(251 251 250);
+  --open-btn-hover-bg: rgb(239 239 238);
+  --table-row-hover: rgb(55 53 47 / 2.5%);
+  --hover: rgb(55 53 47 / 6%);
+  --hover-strong: rgb(55 53 47 / 10%);
+  --border: rgb(233 233 231);
+  --border-strong: rgb(55 53 47 / 16%);
+  --checkbox-border: rgb(55 53 47 / 40%);
+  --modal-backdrop: rgb(15 15 15 / 30%);
+  --caret-divider: rgb(255 255 255 / 25%);
+  --caret-divider-dark: rgb(0 0 0 / 20%); /* divider on a near-white accent fill */
+  --on-solid: rgb(255 255 255); /* text on solid fills such as presence avatars; white in both themes */
+  --toast-action-bg: rgb(255 255 255 / 14%); /* action button on the dark toast */
+  --toast-action-hover-bg: rgb(255 255 255 / 22%); /* action button hover on the dark toast */
+  --primary-hover-bg: rgb(31 31 31);
+  --resizer-active: rgb(89 89 89 / 60%);
+  --editing-ring: rgb(89 89 89 / 40%);
+  --drop-target-ring: rgb(89 89 89 / 45%);
+  --drop-target-bg: rgb(89 89 89 / 6%);
+  --input-focus-ring: rgb(89 89 89 / 35%);
+  --team-icon-purple-bg: rgb(232 222 238);
+  --team-icon-purple-fg: rgb(105 64 165);
+  --team-icon-yellow-bg: rgb(253 236 200);
+  --team-icon-yellow-fg: rgb(203 145 47);
+
+  /* elevation */
+  --shadow-pop: rgb(15 15 15 / 5%) 0 0 0 1px, rgb(15 15 15 / 10%) 0 3px 6px, rgb(15 15 15 / 20%) 0 9px 24px;
+  --shadow-card: rgb(15 15 15 / 10%) 0 0 0 1px, rgb(15 15 15 / 10%) 0 2px 4px;
+  --shadow-peek: rgb(15 15 15 / 4%) 0 0 0 1px, rgb(15 15 15 / 3%) 0 3px 6px, rgb(15 15 15 / 6%) 0 9px 24px;
+  --shadow-home-card: rgb(15 15 15 / 10%) 0 0 0 1px, rgb(15 15 15 / 14%) 0 4px 10px;
+
+  /* accent: default neutral (mono); [data-accent] below re-derives on each element */
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l-light: 20%;
+  --accent-l-dark: 85%;
+  --accent-l: var(--accent-l-light);
+  --accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-bg: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 7%);
+  --accent-border: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 35%);
+  --on-accent: var(--on-solid); /* content on an accent fill */
+
+  /* pills: colors.ts PILL, light values exact */
+  --pill-default-bg: rgb(84 72 49 / 8%);
+  --pill-default-fg: rgb(50 48 44);
+  --pill-default-dot: rgb(145 145 142);
+  --pill-default-column: rgb(249 248 247 / 100%);
+  --pill-gray-bg: rgb(227 226 224);
+  --pill-gray-fg: rgb(50 48 44);
+  --pill-gray-dot: rgb(145 145 142);
+  --pill-gray-column: rgb(248 248 247);
+  --pill-brown-bg: rgb(238 224 218);
+  --pill-brown-fg: rgb(68 42 30);
+  --pill-brown-dot: rgb(159 107 83);
+  --pill-brown-column: rgb(250 246 245);
+  --pill-orange-bg: rgb(250 222 201);
+  --pill-orange-fg: rgb(73 41 14);
+  --pill-orange-dot: rgb(217 115 13);
+  --pill-orange-column: rgb(252 246 240);
+  --pill-yellow-bg: rgb(253 236 200);
+  --pill-yellow-fg: rgb(64 44 27);
+  --pill-yellow-dot: rgb(203 145 47);
+  --pill-yellow-column: rgb(250 247 237);
+  --pill-green-bg: rgb(219 237 219);
+  --pill-green-fg: rgb(28 56 41);
+  --pill-green-dot: rgb(68 131 97);
+  --pill-green-column: rgb(244 248 243);
+  --pill-blue-bg: rgb(211 229 239);
+  --pill-blue-fg: rgb(24 51 71);
+  --pill-blue-dot: rgb(51 126 169);
+  --pill-blue-column: rgb(241 248 251);
+  --pill-purple-bg: rgb(232 222 238);
+  --pill-purple-fg: rgb(65 36 84);
+  --pill-purple-dot: rgb(144 101 176);
+  --pill-purple-column: rgb(249 246 252);
+  --pill-pink-bg: rgb(245 224 233);
+  --pill-pink-fg: rgb(76 35 55);
+  --pill-pink-dot: rgb(193 76 138);
+  --pill-pink-column: rgb(251 245 248);
+  --pill-red-bg: rgb(255 226 221);
+  --pill-red-fg: rgb(93 23 21);
+  --pill-red-dot: rgb(212 76 71);
+  --pill-red-column: rgb(253 245 243);
+}
+
+/* Accent palette: one scoped block per colour. Derived tokens are re-declared on each [data-accent] element. */
+[data-accent="blue"] { --accent-h: 211; --accent-s: 77%; --accent-l-light: 51%; --accent-l-dark: 60%; --accent-hover: rgb(0 117 211); }
+[data-accent="neutral"] { --accent-h: 0; --accent-s: 0%; --accent-l-light: 20%; --accent-l-dark: 85%; --accent-hover: initial; }
+[data-accent="teal"] { --accent-h: 175; --accent-s: 60%; --accent-l-light: 38%; --accent-l-dark: 55%; --accent-hover: initial; }
+[data-accent="green"] { --accent-h: 142; --accent-s: 55%; --accent-l-light: 40%; --accent-l-dark: 55%; --accent-hover: initial; }
+[data-accent="purple"] { --accent-h: 270; --accent-s: 55%; --accent-l-light: 50%; --accent-l-dark: 65%; --accent-hover: initial; }
+[data-accent="orange"] { --accent-h: 25; --accent-s: 80%; --accent-l-light: 48%; --accent-l-dark: 58%; --accent-hover: initial; }
+[data-accent="rose"] { --accent-h: 350; --accent-s: 65%; --accent-l-light: 50%; --accent-l-dark: 60%; --accent-hover: initial; }
+
+[data-accent] {
+  --accent-l: var(--accent-l-light);
+  --accent: hsl(var(--accent-h) var(--accent-s) var(--accent-l));
+  --accent-bg: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 7%);
+  --accent-border: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 35%);
+  --primary-hover-bg: var(--accent-hover, hsl(var(--accent-h) var(--accent-s) calc(var(--accent-l) - 8%)));
+  --resizer-active: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 60%);
+  --editing-ring: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 40%);
+  --drop-target-ring: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 45%);
+  --drop-target-bg: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 6%);
+  --input-focus-ring: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 35%);
+  --selection-bg: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 22%);
+}
+
+/* A grey selection reads as a find match, so the neutral accent selects in Notion's blue, in both themes. */
+[data-accent][data-accent="neutral"] { --selection-bg: rgb(35 131 226 / 28%); }
+[data-theme="dark"][data-accent], [data-theme="dark"] [data-accent] { --accent-l: var(--accent-l-dark); }
+:root[data-theme="dark"][data-accent="neutral"] { --on-accent: var(--bg); }
+
+/* Accent level: l2 tints lines and hover, l3 also tints surfaces. */
+[data-accent-level="l2"], [data-accent-level="l3"] {
+  --border: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 91%);
+  --border-strong: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 80%);
+  --hover: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 30% / 6%);
+  --hover-strong: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 30% / 10%);
+}
+
+[data-accent-level="l3"] {
+  --bg: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 99%);
+  --sidebar-bg: hsl(var(--accent-h) calc(var(--accent-s) * 0.35) 97%);
+}
+
+/* Responsive page padding. */
+@media (width <= 1100px) {
+  :root {
+    --pad-x: 48px;
+  }
+}
+
+@media (width <= 768px) {
+  :root {
+    --pad-x: 16px;
+  }
+}

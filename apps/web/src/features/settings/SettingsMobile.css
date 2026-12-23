@@ -1,0 +1,208 @@
+/* Settings on mobile: a full-height sheet with a section list, then one section. */
+@media (width <= 768px) {
+  .settings-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) 0 env(safe-area-inset-left, 0);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .settings-sheet--enter {
+    animation: settings-slide 200ms ease-out;
+  }
+
+  .settings-sheet__header {
+    display: grid;
+    flex: none;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    height: 52px;
+    padding: 0 4px;
+    border-bottom: 1px solid transparent;
+  }
+
+  .settings-sheet__header--scrolled {
+    border-bottom-color: var(--border);
+  }
+
+  .settings-sheet__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    color: var(--text-2);
+  }
+
+  .settings-sheet__title {
+    margin: 0;
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .settings-sheet__body {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0));
+  }
+
+  .settings-sheet__content {
+    min-width: 0;
+    padding: 0 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .settings-sheet__content > .settings-section__subtitle {
+    margin: 16px 0 24px;
+  }
+
+  .settings-sheet__content > .settings-section__subtitle:has(+ .settings-section__action) {
+    margin-bottom: 12px;
+  }
+
+  /* Every section's primary action: a secondary button, full width, under the subtitle. */
+  .settings-sheet__content .settings-btn.settings-section__action {
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 16px;
+    border-color: var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .settings-sheet__content .settings-btn.settings-section__action:hover:not(:disabled) {
+    background: var(--hover);
+  }
+
+  .settings__group + .settings__group {
+    margin-top: 0;
+  }
+
+  .settings__list .settings__group {
+    gap: 0;
+  }
+
+  .settings__list .settings__group-label {
+    padding: 24px 16px 8px;
+  }
+
+  .settings__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 16px;
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  .settings__row + .settings__row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 48px;
+    border-top: 1px solid var(--border);
+  }
+
+  .settings__row-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    color: var(--sb-icon);
+  }
+
+  .settings__row .my-account__avatar {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+  }
+
+  .settings__row-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .settings__row > svg {
+    flex: none;
+    color: var(--text-3);
+  }
+
+  .settings__row:active,
+  .settings__back:active {
+    background: var(--hover);
+  }
+
+  .settings-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .settings-row__text {
+    flex: none;
+    max-width: none;
+  }
+
+  .settings-row__control {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* A switch stays on the label's line. */
+  .settings-row:has(> .settings-row__control > .settings-switch) {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .settings-row:has(> .settings-row__control > .settings-switch) > .settings-row__text {
+    flex: 1;
+  }
+
+  .settings-select,
+  .settings-input,
+  .settings-btn {
+    height: auto;
+    min-height: 44px;
+  }
+
+  /* Only a row's own control stretches; header, list and banner buttons keep their width. */
+  .settings-row__control :is(.settings-select, .settings-input, .settings-btn) {
+    width: 100%;
+  }
+
+  .settings-sheet .settings__offline button {
+    min-height: 44px;
+  }
+}
+
+@keyframes settings-slide {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-sheet--enter {
+    animation: none;
+  }
+}

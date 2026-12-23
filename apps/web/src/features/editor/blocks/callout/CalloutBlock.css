@@ -1,0 +1,182 @@
+/* The callout's box is the whole block, so nested blocks sit inside it. Colours follow BlockNote's highlight
+   tokens, which change with the theme. */
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout) {
+  margin: 4px 0;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+
+/* The dark theme's highlight backgrounds are too bright behind body text over a whole box. */
+.bn-container[data-color-scheme="dark"] {
+  --callout-tint: 30%;
+}
+
+/* BlockNote paints the text line for a chosen colour; here the box carries it. */
+.page-body .bn-block-content[data-content-type="callout"] {
+  color: inherit;
+  background: transparent;
+}
+
+.callout {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.callout__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.callout__icon:disabled {
+  cursor: default;
+}
+
+.callout__icon:not(:disabled):hover {
+  background: var(--hover-strong);
+}
+
+/* A removed icon can be put back: shown only while the callout is pointed at or has focus. */
+.callout__icon--add {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  opacity: 0;
+}
+
+.callout__icon--add:focus-visible {
+  opacity: 0.6;
+}
+
+.callout:hover .callout__icon--add {
+  opacity: 0.6;
+}
+
+.callout__text {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (width <= 768px) {
+  .page-body {
+    --callout-indent: 36px;
+  }
+
+  .callout__icon {
+    width: 44px;
+    height: 44px;
+    margin: -10px;
+    margin-right: -6px;
+    font-size: 20px;
+  }
+
+  .callout__icon--add {
+    display: none;
+  }
+}
+
+/* Nested blocks start where the callout's text does, with no indent guide. */
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout) > .bn-block-group {
+  margin-left: 0;
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout > .callout__icon:not(.callout__icon--add)) > .bn-block-group {
+  margin-left: var(--callout-indent, 32px);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout) > .bn-block-group > .bn-block-outer::before {
+  border-left: 0;
+}
+
+/* "Default" is a white block with a light outline. */
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="default"]) {
+  border-color: var(--border);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="gray"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-gray-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="brown"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-brown-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="red"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-red-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="orange"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-orange-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="yellow"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-yellow-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="green"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-green-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="blue"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-blue-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="purple"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-purple-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-bg="pink"]) {
+  background: color-mix(in srgb, var(--bn-colors-highlights-pink-background) var(--callout-tint, 100%), transparent);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="gray"]) {
+  color: var(--bn-colors-highlights-gray-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="brown"]) {
+  color: var(--bn-colors-highlights-brown-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="red"]) {
+  color: var(--bn-colors-highlights-red-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="orange"]) {
+  color: var(--bn-colors-highlights-orange-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="yellow"]) {
+  color: var(--bn-colors-highlights-yellow-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="green"]) {
+  color: var(--bn-colors-highlights-green-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="blue"]) {
+  color: var(--bn-colors-highlights-blue-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="purple"]) {
+  color: var(--bn-colors-highlights-purple-text);
+}
+
+.page-body .bn-block:has(> .react-renderer > .bn-block-content > .callout[data-fg="pink"]) {
+  color: var(--bn-colors-highlights-pink-text);
+}

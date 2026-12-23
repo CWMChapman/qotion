@@ -1,0 +1,4 @@
+[
+  { "v": 1, "mode": "dark", "accent": "magenta", "level": "l2" },
+  { "v": 1, "mode": "light", "accent": "green", "level": "l1", "fontScale": 1.1 }
+]

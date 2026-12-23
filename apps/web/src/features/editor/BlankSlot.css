@@ -1,0 +1,13 @@
+/* Over the clickable space below the first line. */
+.editor-blank-slot {
+  position: absolute;
+  z-index: 1;
+  top: 40px;
+  left: 46px;
+}
+
+@media (width <= 768px) {
+  .editor-blank-slot {
+    left: 8px;
+  }
+}

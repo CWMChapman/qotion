@@ -1,0 +1,89 @@
+.t-title .editable {
+  flex: 1;
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Overlays the cell's right edge so showing it never re-truncates the title. */
+.t-title .open-btn {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  margin-left: 0;
+}
+
+/* The icon-to-title gap is 4px, so the title starts 32px into its cell. */
+.t-title .row-icon {
+  margin-right: 4px;
+}
+
+/* Left of the table, in the page's gutter: the title cell keeps its full width for the name. */
+.row-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  display: flex;
+  align-items: center;
+  padding-right: 4px;
+}
+
+.row-add-btn,
+.row-handle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 18px;
+  height: 20px;
+  border-radius: 4px;
+  color: var(--text-3);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.row-add-btn:focus-visible,
+.row-handle-btn:focus-visible {
+  opacity: 1;
+}
+
+.row-add-btn:hover,
+.row-handle-btn:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.row-select {
+  flex: none;
+  margin: 0 0 0 2px;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.row-select:is(:checked, :focus-visible),
+.t-row.t-body:hover .row-select {
+  opacity: 1;
+}
+
+.t-row.t-body.is-selected {
+  background: var(--hover);
+}
+
+.t-row.t-body:is(:hover, :focus-within) .row-add-btn,
+.t-row.t-body:is(:hover, :focus-within) .row-handle-btn {
+  opacity: 1;
+}
+
+.t-row.t-body.is-dragging {
+  opacity: 0.4;
+}
+
+/* The insertion line of a dragged row. */
+.t-row.t-body.drop-before {
+  box-shadow: 0 -2px 0 var(--accent);
+}
+
+.t-row.t-body.drop-after {
+  box-shadow: 0 2px 0 var(--accent);
+}

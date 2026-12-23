@@ -1,0 +1,229 @@
+.invite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.invite__card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.invite__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.invite__meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.invite__error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--pill-red-bg);
+  color: var(--pill-red-fg);
+  font-size: 13px;
+}
+
+.invite__picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invite__label {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.invite__select {
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.invite__select:focus {
+  outline: 2px solid var(--input-focus-ring);
+  outline-offset: -1px;
+}
+
+.invite__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.invite__join {
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.invite__join:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.invite__decline {
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text-2);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.invite__decline:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.invite__decline:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.invite__link {
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.invite__link:hover {
+  text-decoration: underline;
+}
+
+.invite__home {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.invite__email {
+  display: none;
+}
+
+@media (pointer: coarse), (width <= 768px) {
+  .invite {
+    min-height: 100dvh;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 24px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+  }
+
+  .invite .invite__select,
+  .invite__join,
+  .invite__decline {
+    height: auto;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .invite__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .invite__home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 100%;
+    max-width: 320px;
+    min-height: 48px;
+    font-size: 16px;
+  }
+}
+
+/* Phones: no card, centred title, Join near the bottom (SI-04). */
+@media (width <= 480px) {
+  .invite {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  .invite__card {
+    flex: 1;
+    max-width: none;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
+  }
+
+  .invite__card > :first-child {
+    margin-top: auto;
+  }
+
+  .invite__card > :last-child:not(.invite__actions) {
+    margin-bottom: auto;
+  }
+
+  .invite__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: var(--hover);
+    font-size: 40px;
+  }
+
+  .invite__picker {
+    text-align: left;
+  }
+
+  .invite__email {
+    display: block;
+    margin: -10px 0 0;
+    overflow: hidden;
+    color: var(--text-2);
+    font-size: 14px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .invite__actions {
+    margin-top: auto;
+  }
+}

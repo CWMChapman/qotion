@@ -1,0 +1,25 @@
+/* Settings → General, Danger zone. Section/row layout comes from Settings; only the red buttons are here. */
+.danger-zone__btn {
+  border-color: var(--red);
+  background: var(--red);
+  color: var(--bg);
+}
+
+.danger-zone__btn:hover:not(:disabled) {
+  background: var(--red);
+  filter: brightness(0.95);
+}
+
+.danger-zone__error {
+  margin: 8px 0 0;
+  color: var(--red);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (width <= 768px) {
+  .danger-zone__btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}

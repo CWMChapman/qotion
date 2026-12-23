@@ -1,0 +1,45 @@
+{
+  "name": "team-notes",
+  "private": true,
+  "license": "MIT",
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev:app": "pnpm --filter @tn/server dev",
+    "start": "node apps/server/dist/server.js",
+    "tailscale:serve": "node scripts/tailscale-serve.ts",
+    "api:docs": "node apps/server/scripts/gen-api-docs.ts",
+    "api:docs:check": "node apps/server/scripts/gen-api-docs.ts --check",
+    "check:kotlin-gen": "node scripts/check-kotlin-gen.ts",
+    "rebuild-derived": "node apps/server/src/cli/rebuild-derived.ts",
+    "setup:env": "node scripts/setup-env.ts",
+    "vapid:gen": "node apps/server/src/cli/vapid.ts --",
+    "import:notion": "node apps/server/src/cli/import-notion.main.ts",
+    "fixtures": "node scripts/gen-fixtures.ts",
+    "typecheck:tools": "tsc -p tsconfig.tools.json",
+    "lint": "eslint . && stylelint --allow-empty-input \"apps/**/*.css\" && node scripts/check-css-lines.ts && node scripts/check-css-imported.ts",
+    "lint:deps": "depcruise apps packages --config .dependency-cruiser.cjs",
+    "check:licenses": "node scripts/check-licenses.ts",
+    "check:migrations": "pnpm --filter @tn/server exec drizzle-kit check",
+    "smoke": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "jiti": "2.7.0",
+    "stylelint": "18.1.0",
+    "stylelint-config-standard": "41.1.0",
+    "typescript": "7.0.2",
+    "typescript-eslint": "8.74.0"
+  }
+}

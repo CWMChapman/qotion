@@ -1,0 +1,37 @@
+.relation-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.relation-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+}
+
+.relation-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.relation-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.relation-hidden {
+  opacity: 0.6;
+}
+
+.relation-editor__linked .relation-item {
+  flex: 1;
+}

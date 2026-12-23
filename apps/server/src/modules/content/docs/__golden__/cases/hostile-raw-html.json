@@ -1,0 +1,23 @@
+{
+  "update": "AQmd1O7ADAAHAQ5kb2N1bWVudC1zdG9yZQMKYmxvY2tHcm91cAcAndTuwAwAAw5ibG9ja0NvbnRhaW5lcgcAndTuwAwBAwlwYXJhZ3JhcGgHAJ3U7sAMAgYEAJ3U7sAMAzU8c2NyaXB0PmFsZXJ0KDEpPC9zY3JpcHQ+PGltZyBzcmM9eCBvbmVycm9yPWFsZXJ0KDEpPigAndTuwAwCD2JhY2tncm91bmRDb2xvcgF3B2RlZmF1bHQoAJ3U7sAMAgl0ZXh0Q29sb3IBdwdkZWZhdWx0KACd1O7ADAINdGV4dEFsaWdubWVudAF3BGxlZnQoAJ3U7sAMAQJpZAF3CGgtaHRtbC0xAA==",
+  "blocks": [
+    {
+      "id": "h-html-1",
+      "type": "paragraph",
+      "props": {
+        "backgroundColor": "default",
+        "textColor": "default",
+        "textAlignment": "left"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "<script>alert(1)</script><img src=x onerror=alert(1)>",
+          "styles": {}
+        }
+      ],
+      "children": []
+    }
+  ],
+  "markdown": "\\<script>alert(1)\\</script>\\<img src=x onerror=alert(1)>\n"
+}

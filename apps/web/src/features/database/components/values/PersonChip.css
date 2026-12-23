@@ -1,0 +1,82 @@
+/* A created/edited-by value: initial avatar and name. Colours only through tokens. */
+.person-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.person-chip__avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--hover-strong);
+  color: var(--text-2);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.person-chip__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The chips of a person property, and the picker's chosen ones. */
+.person-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.person-list--card {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+
+.person-list--card .person-chip:not(:first-child) {
+  flex: none;
+}
+
+.person-list--card .person-chip:not(:first-child) .person-chip__name {
+  display: none;
+}
+
+.person-list__more {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.person-editor__chosen {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.person-editor__remove {
+  display: inline-flex;
+  flex: none;
+  padding: 2px;
+  border-radius: 4px;
+  color: var(--text-3);
+}
+
+.person-editor__remove:hover {
+  background: var(--hover);
+}
+
+@media (hover: none) {
+  .person-editor__remove {
+    padding: 8px;
+  }
+}

@@ -1,0 +1,157 @@
+.move-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 72px 24px 24px;
+  background: var(--modal-backdrop);
+}
+
+.move-dialog {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+  overflow: hidden;
+}
+
+.move-dialog__title {
+  margin: 0;
+  padding: 14px 16px 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.move-dialog__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 12px 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-3);
+}
+
+.move-dialog__search input {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.move-dialog__list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 4px 6px 10px;
+}
+
+.move-dialog__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.move-dialog__item[aria-selected="true"] {
+  background: var(--hover);
+}
+
+.move-dialog__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  font-size: 14px;
+}
+
+.move-dialog__name {
+  flex-shrink: 0;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.move-dialog__hint {
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.move-dialog__empty {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+/* Phone: the full-screen sheet. */
+.move-dialog--sheet {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--vvh, 100dvh) - env(safe-area-inset-top, 0px) - 52px);
+}
+
+.move-dialog__cancel {
+  width: auto;
+  padding: 0 8px;
+  font-size: 16px;
+}
+
+.move-dialog--sheet .move-dialog__search {
+  flex: none;
+  min-height: 44px;
+  margin-inline: 16px;
+  padding-block: 0;
+}
+
+.move-dialog--sheet .move-dialog__search input {
+  height: 44px;
+  font-size: 16px;
+}
+
+.move-dialog--sheet .move-dialog__list {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+
+/* Two lines: the title, then the path. */
+.move-dialog--sheet .move-dialog__item {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  align-content: center;
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.move-dialog--sheet .move-dialog__item > :first-child {
+  grid-row: span 2;
+}
+
+.move-dialog--sheet .move-dialog__name {
+  max-width: none;
+}
+
+.move-dialog--sheet .move-dialog__hint {
+  grid-column: 2;
+  margin-left: 0;
+  font-size: 13px;
+}

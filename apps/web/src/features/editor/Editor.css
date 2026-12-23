@@ -1,0 +1,185 @@
+/* BlockNote editor. The `.page-body .bn-*` rules live here; every colour comes from a token so light/dark and accents follow the theme. */
+
+/* BlockNote applies `data-color-scheme` to its root `.bn-container`; these rules out-rank the
+   library's own `[data-color-scheme]` defaults and follow our tokens instead. */
+.bn-container[data-color-scheme="light"],
+.bn-container[data-color-scheme="dark"] {
+  --bn-font-family: var(--font);
+  --bn-colors-editor-text: var(--editor-text);
+  --bn-colors-editor-background: transparent;
+  --bn-colors-menu-text: var(--text);
+  --bn-colors-menu-background: var(--bg);
+  --bn-colors-tooltip-text: var(--bg);
+  --bn-colors-tooltip-background: var(--text);
+  --bn-colors-hovered-text: var(--text);
+  --bn-colors-hovered-background: var(--hover);
+  --bn-colors-selected-text: var(--text);
+  --bn-colors-selected-background: var(--hover-strong);
+  --bn-colors-disabled-text: var(--text-3);
+  --bn-colors-disabled-background: transparent;
+  --bn-colors-shadow: var(--modal-backdrop);
+  --bn-colors-border: var(--border);
+  --bn-colors-side-menu: var(--editor-side-menu);
+  --bn-border-radius-small: 4px;
+}
+
+.page-body .bn-editor {
+  padding-inline: 54px;
+  font-size: 16px;
+  line-height: 1.5;
+
+  /* clickable blank area below the content: a click there starts a new paragraph */
+  padding-bottom: 30vh;
+}
+
+.page-body .bn-block-content {
+  padding: 3px 0;
+}
+
+.page-body .bn-inline-content:not(h1, h2, h3) {
+  font-size: 16px;
+}
+
+/* Notion heading sizes. Size and spacing sit on the block-content (BlockNote reads `--level` as the font size), so
+   the placeholder, caret and text share them. Level 1 is the base rule: BlockNote omits `data-level` for it. */
+.page-body .bn-block-content[data-content-type="heading"] {
+  --level: 30px;
+
+  line-height: 1.3;
+  padding-top: 32px;
+  padding-bottom: 4px;
+}
+
+.page-body .bn-block-content[data-content-type="heading"][data-level="2"] {
+  --level: 24px;
+
+  padding-top: 22px;
+}
+
+.page-body .bn-block-content[data-content-type="heading"][data-level="3"] {
+  --level: 20px;
+
+  padding-top: 16px;
+}
+
+/* A toggle heading is already spaced by its frame. */
+.page-body .bn-toggle-slot > .bn-block-content[data-content-type="heading"][data-content-type] {
+  padding-top: 0;
+  padding-bottom: 3px;
+}
+
+/* The first block sits right under the title. */
+.page-body .bn-editor > .bn-block-group > .bn-block-outer:first-child > .bn-block > .bn-block-content[data-content-type="heading"][data-content-type] {
+  padding-top: 3px;
+}
+
+.page-body .bn-inline-content code {
+  font-family: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+  font-size: 85%;
+  color: var(--danger-hover-text);
+  background: var(--hover);
+  border-radius: 4px;
+  padding: 0.2em 0.4em;
+}
+
+.page-body [data-content-type="quote"] blockquote {
+  color: var(--editor-text);
+  border-left: 3px solid var(--editor-text);
+}
+
+/* checked to-do: muted as well as struck through */
+.page-body .bn-block-content[data-content-type="checkListItem"][data-checked="true"] .bn-inline-content {
+  color: var(--text-3);
+}
+
+.page-body .bn-editor [data-content-type="table"] :is(th, td) {
+  border-color: var(--border);
+  padding: 8px;
+}
+
+/* The table starts on the text column; the library pads it in by half a row handle. Phones keep that room: the
+   handle's touch area needs it. */
+@media (width > 768px) {
+  /* stylelint-disable-next-line selector-class-pattern -- BlockNote's own class */
+  .page-body .bn-editor [data-content-type="table"] .tableWrapper {
+    padding-left: 0;
+  }
+}
+
+.page-body [data-content-type="divider"] hr {
+  margin: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* toggle: a light 10px caret in a 24px button; BlockNote turns it a quarter when open */
+.page-body .bn-toggle-button {
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--text-2);
+  transition: transform 0.15s ease;
+}
+
+.page-body .bn-toggle-button:hover {
+  background: var(--hover);
+}
+
+/* the glyph fills 7/12 of its viewBox: 17px draws it 10px tall */
+.page-body .bn-toggle-button > svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* the page's blank space below the content takes a click (surfaceKeys.ts) */
+.page .page-body,
+.scroller:has(> .page .page-body) {
+  cursor: text;
+}
+
+.scroller:has(> .page .page-body) [role="region"] {
+  cursor: auto;
+}
+
+.page .page-body .database {
+  cursor: auto;
+}
+
+/* Slash menu: outlined icon tiles and quiet shortcuts; only the selected row gets the strong fill. */
+.bn-mantine .bn-suggestion-menu .bn-suggestion-menu-item [data-position="left"] {
+  color: var(--text-2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.bn-mantine .bn-suggestion-menu [data-position="right"] > div {
+  color: var(--text-3);
+  background: transparent;
+}
+
+.bn-mantine .bn-suggestion-menu .bn-suggestion-menu-item:hover {
+  background: var(--hover);
+}
+
+.bn-mantine .bn-suggestion-menu .bn-suggestion-menu-item[aria-selected="true"] {
+  background: var(--hover-strong);
+}
+
+/* upright placeholder (BlockNote's default is italic) */
+.page-body .bn-editor .bn-block-content:has(br[class="ProseMirror-trailingBreak"]:only-child)::after {
+  font-style: normal;
+}
+
+/* The body prompt belongs to the caret: none while the title (or nothing) has focus. */
+/* stylelint-disable-next-line selector-class-pattern -- ProseMirror's own class */
+.page-body .bn-editor:not(.ProseMirror-focused) .bn-block-content[data-content-type="paragraph"]:has(br[class="ProseMirror-trailingBreak"]:only-child)::after {
+  content: none;
+}
+
+@media (width <= 768px) {
+  .page-body .bn-editor {
+    padding-inline: 20px;
+  }
+}

@@ -1,0 +1,31 @@
+/* The Cmd/Ctrl+/ block menu (BlockCommandMenu.tsx). */
+.block-commands__search {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  margin: 0 8px 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.block-commands__item {
+  gap: 8px;
+}
+
+.block-commands__name {
+  flex: 1;
+  text-align: left;
+}
+
+.sheet .block-commands__item {
+  min-height: 44px;
+}
+
+.sheet .block-commands__search {
+  min-height: 44px;
+  font-size: 16px;
+}

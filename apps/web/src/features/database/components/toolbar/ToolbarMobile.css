@@ -1,0 +1,162 @@
+/* Mobile database toolbar and view switcher. Colours only through tokens.
+   The `.database` ancestor lets these win over Toolbar.css and DatabaseView.css in any import order. */
+@media (width <= 768px) {
+  .database .view-bar {
+    flex-wrap: nowrap;
+    min-height: 52px;
+  }
+
+  /* The strip clips by default, which would cut the pill's negative margin. */
+  .database .view-tabs {
+    overflow: visible;
+  }
+
+  .database .view-tabs-fit {
+    align-items: center;
+  }
+
+  /* The pill's content, not its padding, starts on the page's left edge. */
+  .database .view-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: min(55vw, calc(100% + 8px));
+    height: 44px;
+    margin-left: -8px;
+    padding: 0 8px;
+    border-radius: 22px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .database .view-pill:active {
+    background: var(--hover);
+  }
+
+  .database .view-pill > svg {
+    flex: none;
+  }
+
+  .database .view-pill-name {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .database .view-tools .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .database .search-box {
+    height: 44px;
+  }
+
+  .database .new-btn {
+    height: 44px;
+    margin-left: 4px;
+  }
+
+  .database .new-main {
+    height: 44px;
+    padding: 0 10px;
+  }
+
+  /* One row that scrolls sideways. The block padding keeps the chips' hit areas from being clipped. */
+  .database .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+
+  .database .filter-bar > * {
+    flex: none;
+  }
+
+  .database .filter-bar .chip,
+  .database .filter-bar .chip-add {
+    position: relative;
+    height: 36px;
+  }
+
+  .database .filter-bar .chip::after,
+  .database .filter-bar .chip-add::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .vs-list .vs-row {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+  }
+
+  .vs-list .vs-select,
+  .vs-list .vs-add {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 16px;
+    color: var(--text);
+    font-size: 16px;
+    text-align: left;
+  }
+
+  .vs-list .vs-add {
+    width: 100%;
+    color: var(--text-3);
+  }
+
+  .vs-list .vs-select > svg {
+    flex: none;
+  }
+
+  .vs-list .vs-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .vs-list .vs-more {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: 4px;
+    color: var(--text-3);
+  }
+
+  .vs-list .vs-select:active,
+  .vs-list .vs-add:active,
+  .vs-list .vs-more:active {
+    background: var(--hover);
+  }
+
+  .vs-list .vs-row[data-reorder-row] .vs-select {
+    padding-left: 4px;
+  }
+
+  .vs-list .vs-rename {
+    flex: 1;
+    min-width: 0;
+    margin: 0 12px;
+    padding: 0 8px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--text);
+  }
+}

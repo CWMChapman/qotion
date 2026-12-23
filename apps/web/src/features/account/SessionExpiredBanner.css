@@ -1,0 +1,41 @@
+.session-expired-stack {
+  position: fixed;
+  bottom: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+
+.session-expired {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--pill-yellow-bg);
+  color: var(--pill-yellow-fg);
+  font-size: 13px;
+}
+
+.session-expired__actions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+@media (width <= 768px) {
+  .session-expired-stack {
+    bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .session-expired button {
+    min-height: 44px;
+  }
+}

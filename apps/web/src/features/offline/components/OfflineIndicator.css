@@ -1,0 +1,139 @@
+.offline-indicator {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.offline-indicator__pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-2);
+}
+
+.offline-indicator__pill--offline,
+.offline-indicator__pill--unreachable {
+  background: var(--pill-yellow-bg);
+  color: var(--pill-yellow-fg);
+  border-color: var(--border-strong);
+}
+
+.offline-indicator__pill--syncing {
+  background: var(--accent-bg);
+  color: var(--text);
+  border-color: var(--accent-border);
+}
+
+.offline-indicator__pill--interactive {
+  cursor: pointer;
+}
+
+.offline-indicator__pill--interactive:hover {
+  background: var(--hover);
+}
+
+.offline-indicator__popover {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.offline-indicator__notice {
+  margin: 0 0 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--pill-yellow-bg);
+  color: var(--pill-yellow-fg);
+  font-size: 12px;
+}
+
+.offline-indicator__notice:last-child {
+  margin-bottom: 0;
+}
+
+.offline-indicator__section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.offline-indicator__title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.offline-indicator__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.offline-indicator__item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--surface-muted);
+  font-size: 12px;
+}
+
+.offline-indicator__item-what {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.offline-indicator__item-why {
+  color: var(--text-2);
+}
+
+.offline-indicator__item-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.offline-indicator__action {
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.offline-indicator__action:hover {
+  background: var(--hover);
+}
+
+@media (width <= 768px) {
+  .offline-indicator {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .offline-indicator__pill--interactive {
+    min-height: 44px;
+  }
+
+  .offline-indicator__action {
+    min-height: 44px;
+  }
+}

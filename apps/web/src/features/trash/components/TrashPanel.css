@@ -1,0 +1,227 @@
+/* Trash panel: list, search, restore, delete forever. Colours only through tokens. */
+.trash-panel {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 72px var(--pad-x) 48px;
+}
+
+.trash-panel__heading {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.trash-panel__hint {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.trash-panel__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 10px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-3);
+}
+
+.trash-panel__search:focus-within {
+  border-color: var(--border-strong);
+}
+
+.trash-panel__search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.trash-panel__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trash-panel__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.trash-panel__row:hover {
+  background: var(--card-hover-bg);
+}
+
+.trash-panel__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.trash-panel__name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+}
+
+/* The title link covers the whole row; the action buttons sit above it. */
+.trash-panel__title::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.trash-panel__title {
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trash-panel__meta {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.trash-panel__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.trash-panel__danger-text {
+  color: var(--red);
+}
+
+.trash-panel__danger-text:hover:not(:disabled) {
+  color: var(--danger-hover-text);
+  background: var(--hover);
+}
+
+.trash-panel__status {
+  padding: 24px 0;
+  font-size: 14px;
+  color: var(--text-3);
+}
+
+.trash-panel__error {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--red);
+}
+
+.trash-panel__spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-strong);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: trash-spin 0.8s linear infinite;
+}
+
+@keyframes trash-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Phone: compact heading, a sticky search field and whole-row targets with icon actions. */
+@media (width <= 768px) {
+  .trash-panel {
+    padding: 16px var(--pad-x) 32px;
+  }
+
+  /* The top bar already says "Trash"; the heading stays for screen readers. */
+  .trash-panel__heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .trash-panel__hint {
+    margin-bottom: 8px;
+  }
+
+  /* The top bar sits outside the scroller, so 0 is just under it. Above the row actions. */
+  .trash-panel__search {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 44px;
+    margin-bottom: 8px;
+  }
+
+  .trash-panel__search input {
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .trash-panel__row {
+    gap: 8px;
+    min-height: 56px;
+    padding: 6px 0;
+  }
+
+  .trash-panel__info {
+    flex: 1;
+    align-self: stretch;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .trash-panel__name {
+    min-width: 0;
+  }
+
+  .trash-panel__name svg {
+    flex: none;
+  }
+
+  .trash-panel__title {
+    display: -webkit-box;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .trash-panel__meta {
+    overflow-wrap: anywhere;
+  }
+
+  .trash-panel__actions {
+    gap: 8px;
+  }
+
+  .trash-panel__actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "source": "fixture",
+  "database": {
+    "id": "7a5c0de0000040008000000000000001",
+    "title": "Task List",
+    "description": "A small invented task board."
+  },
+  "properties": [
+    {
+      "name": "Name",
+      "type": "title",
+      "notionType": "title"
+    },
+    {
+      "name": "Date Created",
+      "type": "created_time",
+      "notionType": "created_time"
+    },
+    {
+      "name": "Last edited",
+      "type": "last_edited_time",
+      "notionType": "last_edited_time"
+    },
+    {
+      "name": "Created by",
+      "type": "created_by",
+      "notionType": "created_by"
+    },
+    {
+      "name": "Last edited by",
+      "type": "last_edited_by",
+      "notionType": "last_edited_by"
+    }
+  ],
+  "views": [
+    {
+      "id": "v1",
+      "name": "Board View",
+      "type": "board",
+      "visible": [
+        "Name"
+      ],
+      "cardLayout": "default",
+      "cover": {
+        "type": "page_content"
+      },
+      "coverSize": "medium",
+      "colorColumns": true
+    },
+    {
+      "id": "v2",
+      "name": "",
+      "type": "list",
+      "visible": [
+        "Name",
+        "Date Created"
+      ]
+    },
+    {
+      "id": "v3",
+      "name": "Gallery",
+      "type": "gallery"
+    }
+  ],
+  "rows": [
+    {
+      "id": "r1",
+      "createdTime": "2026-12-10T08:56:00.000+05:30",
+      "lastEditedTime": "2026-12-10T09:10:00.000+05:30",
+      "props": {
+        "Name": {
+          "type": "rich_text",
+          "spans": [
+            {
+              "text": "Write the spec"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "bodies": {}
+}

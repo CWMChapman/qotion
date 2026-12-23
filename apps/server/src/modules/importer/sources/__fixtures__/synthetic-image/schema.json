@@ -1,0 +1,13 @@
+{
+  "database": {
+    "id": "synthetic-image-db",
+    "title": "Synthetic image source",
+    "description": "Hand-written fixture for the importer: one unsupported property and one image per body."
+  },
+  "properties": [
+    { "name": "Name", "type": "title" },
+    { "name": "Note", "type": "text" },
+    { "name": "People", "type": "people" }
+  ],
+  "views": []
+}

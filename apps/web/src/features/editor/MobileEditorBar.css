@@ -1,0 +1,160 @@
+/* Touch keyboard bar and link sheet (mobile only: neither is rendered on wider screens). */
+
+:root {
+  --mobile-bar-h: 49px; /* the bar and its top border; the docked menus and the scroller padding clear it */
+}
+
+.mobile-editor-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--kb-inset, 0);
+  z-index: 90;
+  display: flex;
+  height: calc(var(--mobile-bar-h) - 1px);
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+/* 48px plus the border (and the safe area): beats the editor's `* { box-sizing: border-box }`. The docked menus sit on it. */
+div.mobile-editor-bar {
+  box-sizing: content-box;
+}
+
+html:not([data-kb-open]) .mobile-editor-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.mobile-editor-bar__fit {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* A whole number of 44px buttons, so none is cut in half beside the pinned ones. */
+.mobile-editor-bar__scroll {
+  display: flex;
+  width: 100%;
+  width: round(down, 100cqw, 44px);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+
+  /* A scroll indicator lies over the buttons' foot and takes taps there. */
+  scrollbar-width: none;
+}
+
+.mobile-editor-bar__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-editor-bar__button {
+  flex: none;
+  min-width: 44px;
+  height: 44px;
+  margin-block: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+  touch-action: manipulation;
+  scroll-snap-align: start;
+}
+
+.mobile-editor-bar__button:active,
+.mobile-editor-bar__button[aria-pressed="true"] {
+  background: var(--hover-strong);
+}
+
+.mobile-editor-bar__button:disabled {
+  color: var(--text-3);
+}
+
+.mobile-editor-bar__button--bold {
+  font-weight: 700;
+}
+
+.mobile-editor-bar__button--italic {
+  font-style: italic;
+}
+
+.mobile-editor-bar__button--underline {
+  text-decoration: underline;
+}
+
+.mobile-editor-bar__button--strike {
+  text-decoration: line-through;
+}
+
+.mobile-editor-bar__done {
+  padding-inline: 12px;
+  border-left: 1px solid var(--border);
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.popover.link-sheet {
+  padding: 4px 0;
+}
+
+.link-sheet__url {
+  overflow: hidden;
+  padding: 8px 16px;
+  color: var(--text-3);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link-sheet__row {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+}
+
+.link-sheet__row:active {
+  background: var(--hover);
+}
+
+.link-sheet__row--danger {
+  color: var(--danger-hover-text);
+}
+
+.link-sheet__form {
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px;
+}
+
+.link-sheet__form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.link-sheet__done {
+  min-width: 56px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--hover);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+}
+
+/* Native scroll-to-focus must clear the bar too (ProseMirror's own margin: barScrollMargin.ts). */
+body:has(.mobile-editor-bar) .app .scroller {
+  scroll-padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px) + var(--kb-inset, 0px));
+}

@@ -1,0 +1,98 @@
+.error-boundary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.error-boundary__card {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.error-boundary__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.error-boundary__message {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+.error-boundary__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.error-boundary__reload {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.error-boundary__reload:hover {
+  background: var(--hover);
+}
+
+.error-boundary__home {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.error-boundary__home:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+/* Touch and small screens: a centred column with a full-width primary button (SI-02). */
+@media (pointer: coarse), (width <= 768px) {
+  .error-boundary__actions {
+    flex-direction: column;
+  }
+
+  .error-boundary__reload,
+  .error-boundary__home {
+    justify-content: center;
+    width: 100%;
+    max-width: 320px;
+    font-size: 16px;
+  }
+
+  .error-boundary__reload,
+  .error-boundary__reload:hover {
+    height: 48px;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .error-boundary__home {
+    height: 44px;
+  }
+}

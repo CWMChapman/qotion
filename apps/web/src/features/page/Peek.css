@@ -1,0 +1,273 @@
+/* Row peek: a right-hand panel over the database. Colours only through tokens. */
+.peek {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: clamp(480px, 50vw, 960px);
+  overflow-y: auto;
+  padding: 0 48px 48px;
+  background: var(--bg);
+  box-shadow: var(--shadow-peek);
+}
+
+.peek:focus {
+  outline: none;
+}
+
+@media (width <= 768px) {
+  .peek {
+    width: 100vw;
+    padding: 0 16px 48px;
+  }
+}
+
+.peek-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0 -48px;
+  padding: 12px 48px 4px;
+  background: var(--bg);
+}
+
+.peek-close {
+  margin-left: 4px;
+}
+
+.peek-title {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 16px 0 8px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.peek-comments {
+  margin-top: 12px;
+  border-block: 1px solid var(--border);
+}
+
+/* The discussions are inset like the panel they share the block with. */
+.peek-comments .page-discussion {
+  margin: 8px 0;
+}
+
+/* The panel shows only for a linked thread the page cannot: the peek scrolls as a whole around it. */
+.peek-comments .comments-panel {
+  padding: 8px 0;
+  overflow: visible;
+}
+
+.peek-comments .comments-panel__compose {
+  position: static;
+}
+
+.peek-comments__hide {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* Out-ranks `.page-body`'s full-page bleed: the body's gutter is the panel's own padding. */
+.peek .peek-body {
+  margin: 12px 0 0 -48px;
+}
+
+.peek-body .bn-editor {
+  min-height: 160px;
+}
+
+/* The panel is narrow: keep just enough gutter for the block handle and add button. */
+.peek .peek-body .bn-editor {
+  padding-inline: 48px 0;
+}
+
+/* One 16px left edge on a phone; after the desktop gutter rules so it wins. */
+@media (width <= 768px) {
+  .peek .peek-body {
+    margin-left: -16px;
+  }
+
+  .peek .peek-body .bn-editor {
+    padding-inline: 16px 0;
+  }
+}
+
+.peek-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--text-2);
+}
+
+.peek-notice p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.peek-skeleton {
+  margin-top: 16px;
+}
+
+.peek-skeleton .skeleton__line:first-child {
+  height: 34px;
+  margin-bottom: 16px;
+}
+
+/* Icon, hover chrome and title; the icon overlaps the bottom edge of a cover. */
+.peek-icon {
+  display: block;
+  width: max-content;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 40px;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.peek-icon:disabled {
+  cursor: default;
+}
+
+.peek .page-cover + .peek-icon {
+  position: relative;
+  z-index: 1;
+  margin-top: -24px;
+}
+
+.peek-head:hover .page-header__controls,
+.peek-head:focus-within .page-header__controls {
+  opacity: 1;
+}
+
+.peek-head .page-header__controls + .peek-title {
+  margin-top: 4px;
+}
+
+@media (width <= 768px) {
+  .peek-icon {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Desktop slide-in; the phone sheet has its own (PeekMobile.css, which defines the keyframes). */
+@media (width > 768px) and (prefers-reduced-motion: no-preference) {
+  .peek {
+    animation: peek-in 180ms ease-out;
+  }
+
+  /* The inert copy left behind by a close (usePeekSheet). */
+  .peek.sheet-root--leaving {
+    animation: peek-out 180ms ease-in forwards;
+  }
+
+  /* The center peek fades instead of sliding, and its dimming with it. */
+  .peek.peek--center {
+    animation: peek-fade 150ms linear;
+  }
+
+  .peek.peek--center.sheet-root--leaving,
+  .peek-backdrop.sheet-root--leaving {
+    animation: peek-fade 150ms linear reverse forwards;
+  }
+}
+
+/* An empty row page says where to write before the editor has focus (stylelint: ProseMirror's own classes). */
+/* stylelint-disable-next-line selector-class-pattern */
+.peek .peek-body .bn-editor:not(.ProseMirror-focused) > .bn-block-group > .bn-block-outer:only-child > .bn-block > .bn-block-content[data-content-type="paragraph"]:has(br[class="ProseMirror-trailingBreak"]:only-child)::after {
+  content: "Click here to write";
+}
+
+/* Header controls: close, full page, mode and arrows left; link, favorite and "…" right. */
+@media (width > 768px) {
+  .peek-bar {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 2px;
+    margin: 0 -48px;
+    padding: 10px 12px 4px;
+  }
+
+  .peek-bar .icon-btn {
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+  }
+
+  .peek-bar__spacer {
+    flex: 1;
+  }
+
+  .peek-bar__sep {
+    width: 1px;
+    height: 16px;
+    margin: 0 6px;
+    background: var(--border);
+  }
+
+  .peek-tip {
+    position: relative;
+  }
+
+  .peek-tip[data-tip]:hover::after,
+  .peek-tip[data-tip]:focus-visible::after {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 6;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    box-shadow: var(--shadow-pop);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    text-align: left;
+    white-space: pre;
+    content: attr(data-tip);
+    pointer-events: none;
+  }
+
+  .peek-tip--end[data-tip]::after {
+    right: 0;
+    left: auto;
+  }
+
+  /* Above the sidebar (20), which the center peek dims too. */
+  .peek.peek--center {
+    z-index: 22;
+    inset: 64px 0;
+    width: min(960px, calc(100% - 128px));
+    margin-inline: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow-pop);
+  }
+
+  .peek-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 21;
+    background: var(--modal-backdrop);
+  }
+}

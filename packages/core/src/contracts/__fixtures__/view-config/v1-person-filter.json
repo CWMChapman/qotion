@@ -1,0 +1,42 @@
+[
+  {
+    "v": 1,
+    "id": "01950000-0000-7000-8000-000000000080",
+    "widths": {},
+    "sorts": [],
+    "quickFilters": [],
+    "name": "Mine",
+    "type": "table",
+    "visible": [
+      "01950000-0000-7000-8000-000000000060"
+    ],
+    "filter": {
+      "type": "group",
+      "operator": "and",
+      "filters": [
+        {
+          "type": "property",
+          "propertyId": "01950000-0000-7000-8000-000000000063",
+          "operator": "person_is",
+          "value": {
+            "type": "me"
+          }
+        },
+        {
+          "type": "property",
+          "propertyId": "01950000-0000-7000-8000-000000000063",
+          "operator": "person_is_not",
+          "value": {
+            "type": "user",
+            "userId": "01950000-0000-7000-8000-000000000001"
+          }
+        },
+        {
+          "type": "property",
+          "propertyId": "01950000-0000-7000-8000-000000000063",
+          "operator": "person_is"
+        }
+      ]
+    }
+  }
+]

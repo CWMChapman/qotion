@@ -1,0 +1,121 @@
+.toaster {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(560px, calc(100vw - 32px));
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: var(--shadow-pop);
+  font-size: 13px;
+  pointer-events: auto;
+}
+
+.toast__message {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.toast__action {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--toast-action-bg);
+  cursor: pointer;
+}
+
+.toast__action:hover {
+  background: var(--toast-action-hover-bg);
+}
+
+.toast__close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  color: var(--bg);
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.toast__close:hover {
+  opacity: 1;
+}
+
+@media (width <= 768px) {
+  .toaster {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--kb-inset, 0px));
+    left: 12px;
+    transform: none;
+    align-items: stretch;
+    width: auto;
+    max-width: none;
+  }
+
+  .toast {
+    max-width: none;
+    padding: 4px 4px 4px 12px;
+  }
+
+  .toast__message {
+    flex: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .toast__action,
+  .toast__close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .toast__close {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Above the open drawer's footer. Keep in step with .sb-bottom (Sidebar.css, SidebarMobile.css):
+     two 44px rows, then 20px for its padding, border and a gap. */
+  html .app.sb-open .toaster {
+    bottom: calc(2 * 44px + 20px + env(safe-area-inset-bottom, 0px) + var(--kb-inset, 0px));
+  }
+
+  /* The keyboard is up: sit on it. */
+  html[data-kb-open] .app .toaster {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px) + var(--kb-inset, 0px));
+  }
+
+  /* A bottom sheet is open: its rows are at the bottom, so the toast moves to the top. Not for full sheets, whose header is there. */
+  html:has(.sheet-root--bottom) .app .toaster {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+}

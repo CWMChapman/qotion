@@ -1,0 +1,140 @@
+/* Full-page layout: centered column, header block, body that bleeds out to the editor's own margins. */
+.page-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+.page.mode-full .page-inner {
+  padding-top: 40px;
+  max-width: 900px;
+}
+
+/* A cover sits flush above the content; outranks the full page's own top padding. */
+.page.mode-full.page--has-cover .page-inner.page-inner {
+  padding-top: 0;
+}
+
+.page.page--small-text .page-inner {
+  font-size: 14px;
+}
+
+.page.mode-full.page--full-width .page-inner {
+  max-width: none;
+}
+
+/* A page switch paints title and body together: the column stays clear while the body is on its way, until a slow
+   load has earned its skeleton. An empty title (a page just created) or one being typed in paints at once. */
+.page-inner:has(.editor-skeleton):not(:has(.page-title:placeholder-shown, .page-title:focus)) {
+  animation: page-reveal 0s linear 400ms both;
+}
+
+@keyframes page-reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+.page.page--small-text .page-title {
+  font-size: 32px;
+}
+
+/* The editor sets its own size, so inheriting from the column is not enough. Not on phones: iOS zooms
+   into editable text under 16px. */
+@media (width > 768px) {
+  .page.page--small-text .page-body .bn-editor,
+  .page.page--small-text .page-body .bn-inline-content:not(h1, h2, h3),
+  .peek.peek--small-text .page-body .bn-editor,
+  .peek.peek--small-text .page-body .bn-inline-content:not(h1, h2, h3) {
+    font-size: 14px;
+  }
+
+  /* Headings shrink in the same 14/16 ratio (Editor.css holds the normal sizes). */
+  :is(.page.page--small-text, .peek.peek--small-text) .page-body .bn-block-content[data-content-type="heading"] {
+    --level: 26.25px;
+  }
+
+  :is(.page.page--small-text, .peek.peek--small-text) .page-body .bn-block-content[data-content-type="heading"][data-level="2"] {
+    --level: 21px;
+  }
+
+  :is(.page.page--small-text, .peek.peek--small-text) .page-body .bn-block-content[data-content-type="heading"][data-level="3"] {
+    --level: 17.5px;
+  }
+
+  .peek.peek--small-text .peek-title {
+    font-size: 24px;
+  }
+}
+
+/* The phone title is 30px already, so small text goes below that. */
+@media (width <= 768px) {
+  html body .peek.peek--small-text .peek-title,
+  .page.page--small-text .page-title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+}
+
+.page-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 14px 0 12px;
+}
+
+.page-missing {
+  padding: 48px;
+  color: var(--text-3);
+}
+
+/* The first of `Skeleton`'s bars stands for the title. */
+.page-skeleton .skeleton__line:first-child {
+  max-width: 40%;
+  height: 40px;
+  margin-bottom: 24px;
+}
+
+/* The editor's own rules (`.page-body .bn-*`) live in features/editor/Editor.css. */
+.page-body {
+  margin: 0 -54px;
+  padding-bottom: 30vh;
+}
+
+.page-body .page-body {
+  margin: 0;
+  padding-bottom: 0;
+}
+
+.page-body:has(> .database) {
+  margin-inline: 0;
+}
+
+.page-body a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--link-underline);
+}
+
+@media (width <= 768px) {
+  .page.mode-full .page-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 20px;
+  }
+
+  .page-body {
+    margin: 0 -20px;
+  }
+}
+
+/* The body while a phone still waits for its comments (PageBody.tsx): laid out at full width, but not seen. */
+.page-body-hold {
+  display: contents;
+}
+
+.page-body-hold--waiting {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}

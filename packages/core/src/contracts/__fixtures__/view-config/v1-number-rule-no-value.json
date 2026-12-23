@@ -1,0 +1,17 @@
+[
+  {
+    "v": 1,
+    "id": "3f2b8c1d-5a64-4e7f-9b20-1c3d5e7f9a11",
+    "name": "Scored",
+    "type": "table",
+    "visible": ["afa1bf48-9c43-8146-b344-e84ad64d9658"],
+    "widths": {},
+    "sorts": [],
+    "quickFilters": [],
+    "filter": {
+      "type": "group",
+      "operator": "and",
+      "filters": [{ "type": "property", "propertyId": "6ac6042b-9d15-89b1-934c-612d0923dc5b", "operator": "number_equals" }]
+    }
+  }
+]

@@ -1,0 +1,11 @@
+/* Sort rules popover. Colours only through tokens. */
+.sort-menu .sort-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 10px;
+}
+
+.sort-menu .picker {
+  flex: 1;
+}

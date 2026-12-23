@@ -1,0 +1,87 @@
+/* Generic buttons. Colours only through tokens. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: var(--text-3);
+  transition: background 20ms ease-in;
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.icon-btn.accent {
+  color: var(--accent);
+}
+
+.icon-btn.tiny {
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-4);
+  color: var(--bg);
+}
+
+.btn-ghost {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.btn-ghost:hover {
+  background: var(--hover);
+}
+
+.link-btn {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.link-btn:hover {
+  color: var(--text);
+}
+
+@media (hover: none) {
+  .icon-btn:not(.tiny):active:not(:disabled),
+  .btn-ghost:active:not(:disabled) {
+    background: var(--hover);
+  }
+}
+
+@media (width <= 768px) {
+  /* Zero specificity: a component that positions its icon button keeps doing so. */
+  :where(.icon-btn:not(.tiny)) {
+    position: relative;
+  }
+
+  .icon-btn:not(.tiny) {
+    min-width: 36px;
+    height: 36px;
+  }
+
+  /* A 44px hit area around a smaller box; a box that is already 44px does not spill onto its neighbours. */
+  .icon-btn:not(.tiny)::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc((100% - 44px) / 2));
+  }
+
+  .btn-ghost {
+    min-height: 44px;
+  }
+
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
