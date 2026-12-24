@@ -22,3 +22,7 @@ docs/screenshots/
 
 # Local agent run data, reports and private notes.
 .vitest/
+
+# Secrets of the home install (deploy/home/install.sh).
+deploy/home/*.env
+deploy/home/*.env.*

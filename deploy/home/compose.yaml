@@ -1,0 +1,80 @@
+# Qotion with its own login server (Pocket ID) on one Mac, reached over Tailscale. install.sh fills in .env and
+# pocket-id.env and starts this. Every port is on loopback only; `tailscale serve` is the way in.
+name: qotion
+
+services:
+  db:
+    # The same pinned image as the repository's own compose.yaml.
+    image: postgres:17@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9
+    environment:
+      POSTGRES_USER: tn
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run install.sh first}
+      POSTGRES_DB: tn
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tn -d tn"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [qotion]
+    restart: unless-stopped
+
+  pocket-id:
+    image: ghcr.io/pocket-id/pocket-id:v3.4.0
+    env_file: pocket-id.env
+    environment:
+      APP_URL: ${OIDC_ISSUER:?run install.sh first}
+      # Safe: only this Mac can reach the port below, so every request comes through tailscale serve.
+      TRUST_PROXY: "true"
+      # Settings come from here, not from the admin page, so that Qotion can rely on the one below.
+      UI_CONFIG_DISABLED: "true"
+      # Qotion takes only people whose email is verified, and there is no mail server here to verify it with.
+      EMAILS_VERIFIED: "true"
+    ports:
+      - "127.0.0.1:${POCKET_ID_PORT:-1411}:1411"
+    volumes:
+      - pocketid:/app/data
+    networks: [qotion]
+    restart: unless-stopped
+
+  app:
+    image: qotion:home
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://tn:${POSTGRES_PASSWORD}@db:5432/tn
+      NODE_ENV: production
+      APP_URL: ${APP_URL:?run install.sh first}
+      HOST: 0.0.0.0
+      PORT: "3000"
+      API_DOCS: "off"
+      WEB_DIST_DIR: /app/web
+      STORAGE: local:/app/.data/files
+      # Must equal the network gateway below.
+      TRUST_PROXY: 172.31.251.1
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - appdata:/app/.data
+      - ${QOTION_FILES_DIR:?run install.sh first}:/app/.data/files
+    networks: [qotion]
+    restart: unless-stopped
+
+networks:
+  qotion:
+    ipam:
+      config:
+        - subnet: 172.31.251.0/24
+          gateway: 172.31.251.1
+
+volumes:
+  pgdata:
+  appdata:
+  pocketid:
