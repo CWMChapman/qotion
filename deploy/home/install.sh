@@ -49,8 +49,10 @@ domain=$(printf '%s' "$status" | json '(j.CertDomains||[])[0]')
 [ -n "$domain" ] || stop "Turn on MagicDNS and HTTPS Certificates at https://login.tailscale.com/admin/dns, then run this again."
 served=$("$TS" serve status --json 2>/dev/null || echo '{}')
 taken=" $(printf '%s' "$served" | json "[...Object.keys(j.TCP||{}),...Object.values(j.Foreground||{}).flatMap(f=>Object.keys(f.TCP||{}))].join(' ')") "
+# Host ports that any container asks for, running or not: one that is stopped now may want its port back later.
+claimed=" $(docker ps -aq | xargs docker inspect --format '{{range .HostConfig.PortBindings}}{{range .}}{{.HostPort}} {{end}}{{end}}' 2>/dev/null | tr '\n' ' ' || true) "
 pick_https() { local p; for p in 443 8443 10000 8444 8445; do case "$taken" in *" $p "*) ;; *) echo "$p"; return ;; esac; done; return 1; }
-pick_local() { local p; for p in $(seq "$1" $(($1 + 20))); do listening "$p" || { echo "$p"; return; }; done; return 1; }
+pick_local() { local p; for p in $(seq "$1" $(($1 + 20))); do case "$claimed" in *" $p "*) continue ;; esac; listening "$p" || { echo "$p"; return; }; done; return 1; }
 address() { [ "$1" = 443 ] && echo "https://$domain" || echo "https://$domain:$1"; }
 
 [ -f "$ENV_FILE" ] || docker run --rm --network none "$IMAGE" sh -c 'cp -r setup /tmp/s && node /tmp/s/scripts/setup-env.ts --dir /tmp >&2 && cat /tmp/.env' > "$ENV_FILE.new" 2>/dev/null || stop "Could not write $ENV_FILE."
@@ -94,8 +96,8 @@ if [ -z "$(get $ENV_FILE OIDC_CLIENT_SECRET)" ]; then
   body="{\"id\":\"qotion\",\"name\":\"Qotion\",\"callbackURLs\":[\"$APP_URL/api/auth/callback/oidc\"],\"pkceEnabled\":true,\"skipConsent\":true,\"launchURL\":\"$APP_URL\"}"
   key="X-API-Key: $(get "$PID_ENV" STATIC_API_KEY)"
   # A run that broke off half-way may have left a client whose secret nobody has: start that one over.
-  curl -sS -o /dev/null -X DELETE -H @- "$local_id/api/oidc/clients/qotion" <<< "$key" || true
-  created=$(curl -fsS -X POST -H @- -H 'Content-Type: application/json' -d "$body" "$local_id/api/oidc/clients" <<< "$key") || stop "Pocket ID refused to add Qotion. See: docker compose logs pocket-id"
+  curl -sS -o /dev/null -X DELETE -H @- "$local_id/api/admin/clients/qotion" <<< "$key" || true
+  created=$(curl -fsS -X POST -H @- -H 'Content-Type: application/json' -d "$body" "$local_id/api/admin/clients" <<< "$key") || stop "Pocket ID refused to add Qotion. See: docker compose logs pocket-id"
   client_secret=$(printf '%s' "$created" | json 'j.createdSecret&&j.createdSecret.secret')
   [ -n "$client_secret" ] || stop "Pocket ID gave no client secret."
   put $ENV_FILE OIDC_CLIENT_ID qotion
