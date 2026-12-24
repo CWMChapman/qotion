@@ -1,6 +1,6 @@
 import { PageId } from "@tn/core/contracts";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { pagesPortForTests } from "../../../test/harness/content.ts";
+import { pagesPortForTests, seedPage } from "../../../test/harness/content.ts";
 import { closeTestDb, getTestDb } from "../../../test/harness/db.ts";
 import type { WriteDeps } from "../../db/withWrite.ts";
 import { newId } from "../../ids.ts";
@@ -10,7 +10,7 @@ import { createSafeFetch } from "../../infra/fetch/safe.ts";
 import { isOp } from "../workspaces/index.ts";
 import { userCtx } from "../workspaces/test-helpers.ts";
 import { createRemoteImageStore, NOT_DOWNLOADED, REMOTE_IMAGE_CONCURRENCY, remoteImageName } from "./remote-image.ts";
-import { getFile } from "./repo.ts";
+import { getFile, refsOfPage } from "./repo.ts";
 import { MAX_BYTES, SVG_BYTES, createTestFiles, pngBytes, seedFilesScenario, type FilesScenario, type TestFiles } from "./test-helpers.ts";
 
 const db = getTestDb();
@@ -111,6 +111,17 @@ describe("remote image store", () => {
     }
     await Promise.all(calls);
     expect(peak).toBe(REMOTE_IMAGE_CONCURRENCY);
+  });
+
+  it("keeps every reference when images are saved to one page at the same time", async () => {
+    const png = await pngBytes(4, 4);
+    const { store } = makeStore({ request: async () => ok(png) });
+    for (let round = 0; round < 10; round += 1) {
+      const pageId = await seedPage(db.orm, { workspaceId: s.workspaceId, teamId: s.teamId, createdBy: s.ownerId });
+      const saved = await Promise.all(Array.from({ length: REMOTE_IMAGE_CONCURRENCY }, () => store(ownerCtx(), { originPageId: pageId, url: URL_A })));
+      const refs = await refsOfPage(db.orm, s.workspaceId, pageId);
+      expect([...refs].sort()).toEqual(saved.map((file) => file.fileId).sort());
+    }
   });
 
   it("maps a too-large download to FILE_TOO_LARGE", async () => {
