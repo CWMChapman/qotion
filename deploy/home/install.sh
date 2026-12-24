@@ -128,7 +128,10 @@ Everything is running.
 
   1. Make your login (do this now: the first person to open it becomes the admin):
        $ISSUER/signup/setup
-  2. Open Qotion and choose "Continue with Pocket ID":
+  2. Mark your email as verified, which Pocket ID skips for the first person only. Change your email to
+     temp@example.com and save, then change it back and save (no mail is sent):
+       $ISSUER/settings/account
+  3. Open Qotion and choose "Continue with Pocket ID":
        $APP_URL
 
 To free the space the build used:  docker builder prune   (it asks first, and clears other projects' build cache too)

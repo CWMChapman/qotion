@@ -9,6 +9,8 @@ git clone https://github.com/CWMChapman/qotion.git ~/qotion
 ~/qotion/deploy/home/install.sh
 ```
 
+**First sign-in refused?** ("Sign-in didn't work", and `sign-in refused` with `SIGNUP_CLOSED` in `docker compose logs app`.) Qotion takes only verified emails, and Pocket ID 3.4 does not mark the first admin's as verified, despite `EMAILS_VERIFIED`. In Pocket ID, open **My account** (`/settings/account`), change your email to `temp@example.com` and save, then change it back and save. No mail is sent. Then sign in to Qotion again. People added later are not affected.
+
 **Update:** back up first (below), then `cd ~/qotion && git pull && deploy/home/install.sh`. It keeps your secrets, addresses and data.
 
 **Stop / start:** `cd ~/qotion/deploy/home`, then `docker compose stop` / `docker compose up -d`.
