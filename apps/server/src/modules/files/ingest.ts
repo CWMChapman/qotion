@@ -9,7 +9,7 @@ import type { BlobStore } from "../../infra/blob/port.ts";
 import { createWorkspaceAccess, op, type Op, type WorkspaceAccess } from "../workspaces/index.ts";
 import { OCTET_STREAM } from "./deps.ts";
 import { finalKeyFor, uploadKeyFor } from "./keys.ts";
-import { setPageRefs } from "./page-refs.ts";
+import { lockPageRefs, setPageRefs } from "./page-refs.ts";
 import type { FilesPagesPort } from "./ports.ts";
 import { insertFile, refsOfPage } from "./repo.ts";
 import { SNIFF_BYTES, isRaster, isTypeMismatch, sniffMime } from "./sniff.ts";
@@ -100,6 +100,7 @@ async function writeFileTx(tx: Parameters<typeof setPageRefs>[0], p: PersistCont
     completedAt: now,
     processedAt: now,
   });
+  await lockPageRefs(tx, input.originPageId);
   const existingRefs = await refsOfPage(tx.orm, ctx.workspaceId, input.originPageId);
   await setPageRefs(tx, { workspaceId: ctx.workspaceId, pageId: input.originPageId, fileIds: [...existingRefs, fileId] }, now);
   if (isRaster(validated.sniffed)) {
