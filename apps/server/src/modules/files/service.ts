@@ -9,7 +9,7 @@ import type { FileDownload } from "./meta.ts";
 import { setPageRefs, type SetPageRefsInput } from "./page-refs.ts";
 import { putContentOp, type PutContentInput } from "./put-content.ts";
 import { createPutGate } from "./put-limits.ts";
-import { getMetaOp, readContentOp, readThumbOp } from "./read-file.ts";
+import { getMetaOp, readBytesOp, readContentOp, readThumbOp } from "./read-file.ts";
 import type { WriteTx } from "../../db/tx.ts";
 
 export type { FilesServiceDeps } from "./deps.ts";
@@ -20,6 +20,8 @@ export type FilesService = {
   create: Op<CreateFileInput, CreateFileResponse>;
   complete: Op<{ fileId: FileId }, FileResponse>;
   getMeta: Op<{ fileId: FileId }, FileResponse>;
+  /** The bytes of one file, for the workspace export. */
+  readBytes: Op<{ fileId: FileId }, Buffer>;
   putContent: AnySessionOp<PutContentInput, void>;
   read: AnySessionOp<{ fileId: FileId }, FileDownload>;
   readThumb: AnySessionOp<{ fileId: FileId }, FileDownload>;
@@ -30,13 +32,14 @@ export type FilesService = {
   setPageRefs(tx: WriteTx, input: SetPageRefsInput): Promise<void>;
 };
 
-/** Every member except `setPageRefs` is an `op` (`create`, `complete`, `getMeta`) or an `opAnySession` (the rest). */
+/** Every member except `setPageRefs` is an `op` (`create`, `complete`, `getMeta`, `readBytes`) or an `opAnySession` (the rest). */
 export function createFilesService(deps: FilesServiceDeps): FilesService {
   const facts = createFileFacts(deps);
   return {
     create: createFileOp(deps, facts),
     complete: completeFileOp(deps, facts),
     getMeta: getMetaOp(deps, facts),
+    readBytes: readBytesOp(deps, facts),
     putContent: putContentOp(deps, createPutGate()),
     read: readContentOp(deps),
     readThumb: readThumbOp(deps),

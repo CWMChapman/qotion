@@ -69,6 +69,7 @@ export const IconArrowUp = ({ size = 16, className }: P) => svg(size, className,
 export const IconArrowDown = ({ size = 16, className }: P) => svg(size, className, <path d="M10 4v12M5 11l5 5 5-5" />);
 export const IconArrowRight = ({ size = 16, className }: P) => svg(size, className, <path d="M4 10h12M11 5l5 5-5 5" />);
 export const IconArrowUpRight = ({ size = 12, className }: P) => svg(size, className, <><path d="M6 14 14 6M7.5 6H14v6.5" /></>);
+export const IconDownload = ({ size = 16, className }: P) => svg(size, className, <path d="M10 3.5v9M6.2 9 10 12.7 13.8 9M4 16h12" />);
 export const IconCopy = ({ size = 16, className }: P) => svg(size, className, <><rect x="6.5" y="6.5" width="9.5" height="9.5" rx="1.5" /><path d="M13.5 6.5V4.8A1.3 1.3 0 0 0 12.2 3.5H4.8A1.3 1.3 0 0 0 3.5 4.8v7.4a1.3 1.3 0 0 0 1.3 1.3h1.7" /></>);
 export const IconLink = ({ size = 16, className }: P) => svg(size, className, <><path d="M8.8 11.2a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.9.9" /><path d="M11.2 8.8a3 3 0 0 0-4.2 0l-2.3 2.3a3 3 0 0 0 4.2 4.2l.9-.9" /></>);
 export const IconDatabase = ({ size = 18, className }: P) => svg(size, className, <><rect x="3.5" y="4" width="13" height="12" rx="1.5" /><path d="M3.5 8h13M8 8v8" /></>);

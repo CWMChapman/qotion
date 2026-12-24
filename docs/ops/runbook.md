@@ -84,6 +84,10 @@ Operational checks:
 - Push subscriptions that the push service reports as gone are removed automatically; nothing to clean up by hand.
 - Logs show push and email refusals by endpoint host and counts, never subscription keys or the SMTP password.
 
+## Export is not a backup
+
+**Export** in a page's menu, and under Settings → General, downloads a ZIP: a Markdown file per page, a CSV per database, a Markdown file per row, and the attachments. It is for reading or moving content elsewhere. It holds only what the person can read, and leaves out comments, history, page covers, templates and Trash. Qotion cannot import it. One export holds at most 30,000 pages and rows, and about 4 GB; attachments beyond that are left out, and `Export notes.txt` in the ZIP says so.
+
 ## Backup and restore
 
 **Risk:** the only copy of Qotion data is the Postgres volume (`pgdata`) and the uploaded-files folder (`QOTION_FILES_DIR`, default `~/qotion-data/files`) on the host. A backup of your home folder may cover the files folder but not `pgdata`, which sits inside Docker's VM disk. A disk failure, a deleted volume or a stolen machine loses everything since the last backup.

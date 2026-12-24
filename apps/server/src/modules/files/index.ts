@@ -38,5 +38,6 @@ export {
 } from "./remote-file.ts";
 
 export { findImageFile, findUploadedFile } from "./cover-image.ts";
+export { contentDisposition } from "./disposition.ts";
 export { moveFileOrigin } from "./page-refs.ts";
 export { purgeWorkspaceFiles, type PurgeWorkspaceFilesDeps } from "./purge-workspace.ts";

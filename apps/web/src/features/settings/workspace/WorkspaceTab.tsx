@@ -10,8 +10,9 @@ import { PageIconPicker } from "../../page/index.ts";
 import { OfflineNotice } from "../OfflineNotice.tsx";
 import { isOfflineLoad, settingsErrorText } from "../offlineError.ts";
 import { SettingRow, SettingsBanner } from "../SettingRow.tsx";
-import { workspaceApi } from "./api.ts";
+import { workspaceApi, type WorkspaceContext } from "./api.ts";
 import { DangerZone } from "./DangerZone.tsx";
+import { ExportRow } from "./ExportRow.tsx";
 import "./Workspace.css";
 
 const FORM_ERROR_ID = "workspace-settings-error";
@@ -131,6 +132,16 @@ function FormError({ error, saveBlocked }: { error: string | null; saveBlocked: 
     <p className="workspace-settings__error" id={FORM_ERROR_ID} role="alert">
       {settingsErrorText(shown)}
     </p>
+  );
+}
+
+/** What a person can do with the whole workspace, whatever their role. */
+function WorkspaceActions({ ctx, summary, online }: { ctx: WorkspaceContext; summary: WorkspaceSummary; online: boolean }): ReactElement {
+  return (
+    <>
+      <ExportRow ctx={ctx} name={summary.name} online={online} />
+      {summary.kind === "shared" && <DangerZone />}
+    </>
   );
 }
 
@@ -274,7 +285,7 @@ export function WorkspaceTab(): ReactElement {
       ) : (
         renderReadOnly(summary.name, summary.icon)
       )}
-      {summary.kind === "shared" && <DangerZone />}
+      <WorkspaceActions ctx={{ account: accountIndex, userId, workspaceId: workspace.id }} summary={summary} online={online} />
     </div>
   );
 }

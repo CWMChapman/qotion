@@ -73,6 +73,9 @@ export { purgeWorkspaceContent } from "./purge-workspace.ts";
 export { createTeamDeleteHandler } from "./pages/team-delete.ts";
 export { blockExcerptKey, getBlockExcerpts, type BlockRef } from "./docs/block-excerpt.ts";
 
+// Export: a ZIP of Markdown, CSV and attachments.
+export { createExportService, exportRoutes, type ExportRoutesOptions, type ExportService, type ExportServiceDeps } from "./export/public.ts";
+
 // Page activity.
 export {
   ACTIVITY_DEFAULT_LIMIT,

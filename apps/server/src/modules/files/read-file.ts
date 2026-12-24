@@ -1,6 +1,7 @@
 import { FileId, PageId, type FileResponse } from "@tn/core/contracts";
 import { AppError } from "../../errors.ts";
 import type { Op } from "../workspaces/index.ts";
+import { readAll } from "./blob-io.ts";
 import { opAnySession, type AnySessionOp } from "./any-session-op.ts";
 import type { FilesServiceDeps } from "./deps.ts";
 import { servingHeaders, thumbHeaders } from "./disposition.ts";
@@ -20,6 +21,19 @@ export function getMetaOp(deps: FilesServiceDeps, facts: FileFacts): Op<{ fileId
       const row = await getFile(deps.db.orm, input.fileId);
       if (row === null || row.workspaceId !== ctx.workspaceId || row.status === "deleted") throw new AppError("NOT_FOUND");
       return { file: toMeta(row) };
+    },
+  );
+}
+
+/** The stored bytes of a `ready` file (for an image, the stripped copy), read whole by code that packs it. */
+export function readBytesOp(deps: FilesServiceDeps, facts: FileFacts): Op<{ fileId: FileId }, Buffer> {
+  return userOp(
+    "page.read",
+    (ctx, input) => facts.ofFile(ctx, input.fileId),
+    async (ctx, input) => {
+      const row = await getFile(deps.db.orm, input.fileId);
+      if (row === null || row.workspaceId !== ctx.workspaceId || row.status !== "ready" || row.storageKey === null) throw new AppError("NOT_FOUND");
+      return readAll(deps.blob, row.storageKey);
     },
   );
 }

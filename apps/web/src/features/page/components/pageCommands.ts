@@ -1,10 +1,12 @@
 // What the page menu's items do: copy the link, move and trash with their toasts and Undo.
 import type { PageId } from "@tn/core/contracts";
 import { copyLinkWithToast } from "../../../common/clipboard/copyText.ts";
+import { downloadArchive } from "../../../common/download/archive.ts";
 import { navigate, pagePath } from "../../../common/routing/index.ts";
 import { toastStore } from "../../../common/ui/index.ts";
 import { offerUndo, trashMessage, undoStack } from "../../../common/undo/index.ts";
-import { actionFailureText, originOf, type MoveTarget } from "../actions.ts";
+import { actionFailureText, originOf, waitForDocsFlush, type MoveTarget } from "../actions.ts";
+import type { PageContext } from "../api.ts";
 import { appendTarget } from "../moveTargets.ts";
 import { pageActions, pageStore } from "../store.ts";
 import { rememberTrashToast } from "./trashActions.tsx";
@@ -20,6 +22,14 @@ function refusedOffline(): boolean {
   if (navigator.onLine) return false;
   toastStore.show({ message: actionFailureText("", null) });
   return true;
+}
+
+/** Downloads the page and everything under it as a ZIP, with what was typed just before included. */
+export async function exportPage(ctx: PageContext, pageId: PageId, title: string): Promise<void> {
+  if (refusedOffline()) return;
+  await waitForDocsFlush();
+  const path = `/api/v1/workspaces/${ctx.workspaceId}/pages/${pageId}/export`;
+  await downloadArchive({ path, account: ctx.account, userId: ctx.userId, name: title });
 }
 
 /** Moves, or says why it could not. */

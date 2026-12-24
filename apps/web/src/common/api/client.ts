@@ -54,6 +54,8 @@ export interface ApiClientOptions {
 
 export interface ApiClient {
   get<T>(path: string, schema: ResponseSchema<T>, opts: GetOptions): Promise<T>;
+  /** A GET that answers a file. It never comes from the offline copy; a download cut off part-way fails. */
+  download(path: string, opts: { account: number; userId: UserId }): Promise<Blob>;
   /** A GET on a public route: no account pin headers (e.g. `/api/v1/meta`). */
   getUnpinned<T>(path: string, schema: ResponseSchema<T>): Promise<T>;
   /** A write on a device or public route (sign-in): no account pin headers, so no pin to go stale. */
@@ -211,6 +213,25 @@ async function performGet<T>(
   }
 }
 
+async function performDownload(opts: ApiClientOptions, req: { path: string; account: number; userId: UserId }): Promise<Blob> {
+  try {
+    return await executeWithRetry(opts, {
+      account: req.account,
+      userId: req.userId,
+      run: (acct, uid) =>
+        opts.fetch(req.path, {
+          method: "GET",
+          credentials: "same-origin",
+          headers: buildHeaders({ account: acct, userId: uid, hasBody: false }),
+        }),
+      onSuccess: (res) => res.blob(),
+    });
+  } catch (err) {
+    if (err instanceof TypeError) throw new ApiError("NETWORK", err.message, { status: 0 });
+    throw err;
+  }
+}
+
 async function performSend<T>(
   opts: ApiClientOptions,
   req: {
@@ -288,6 +309,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         { opts, getCache: callOpts.fresh === true ? () => null : getCache },
         { path, schema, account: callOpts.account, ...(callOpts.userId === undefined ? {} : { userId: callOpts.userId }) },
       ),
+    download: (path, callOpts) => performDownload(opts, { path, account: callOpts.account, userId: callOpts.userId }),
     getUnpinned: (path, schema) => performUnpinned(opts, { method: "GET", path, schema }),
     // eslint-disable-next-line max-params -- mirrors send(method, path, body, schema)
     sendUnpinned: (method, path, body, schema) => performUnpinned(opts, { method, path, body, schema }),

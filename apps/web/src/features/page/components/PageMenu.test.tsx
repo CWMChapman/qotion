@@ -39,6 +39,7 @@ describe("PageMenu for a reader", () => {
     fireEvent.click(trigger());
     expect(item(/^Comments/).disabled).toBe(false);
     for (const name of [/^Duplicate/, /^Move to…/, /^Move to Trash/]) expect(item(name).disabled).toBe(true);
+    expect(item(/^Export/).disabled).toBe(false);
   });
 
   it("opens on desktop too, showing the layout switches but not letting them change", () => {
@@ -60,7 +61,7 @@ describe("PageMenu on a database template", () => {
     render(<PageMenu pageId={PAGE_ID} disabled={false} template />);
     fireEvent.click(trigger());
     expect(item(/^Copy link/).disabled).toBe(false);
-    for (const name of [/^Duplicate/, /^Move to…/, /^Move to Trash/]) expect(screen.queryByRole("menuitem", { name })).toBeNull();
+    for (const name of [/^Duplicate/, /^Move to…/, /^Move to Trash/, /^Export/]) expect(screen.queryByRole("menuitem", { name })).toBeNull();
   });
 });
 

@@ -14,7 +14,7 @@ function encodeRfc5987(name: string): string {
   return encodeURIComponent(withoutControls(name)).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
 }
 
-function contentDisposition(kind: "inline" | "attachment", name: string): string {
+export function contentDisposition(kind: "inline" | "attachment", name: string): string {
   const fallback = withoutControls(name).replace(UNSAFE_IN_QUOTED, "_");
   return `${kind}; filename="${fallback}"; filename*=UTF-8''${encodeRfc5987(name)}`;
 }

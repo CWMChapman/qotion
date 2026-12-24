@@ -26,6 +26,8 @@ import {
   createDeriveHooks,
   createDocWriter,
   createFlushedDocReader,
+  createExportService,
+  type ExportServiceDeps,
   createFavoritesService,
   createPagesHooks,
   createPageMarkdown,
@@ -47,6 +49,7 @@ import {
   embedsOnBodyDerived,
   embedsOnPageRestored,
   embedsOnPagesAccessChanged,
+  exportRoutes,
   favoritesRoutes,
   MAX_PAYLOAD_BYTES,
   pagesRoutes,
@@ -64,7 +67,8 @@ import {
   filesRoutes,
 } from "../modules/files/index.ts";
 import { createSearchService, searchRoutes } from "../modules/search/index.ts";
-import type { WorkspaceAccess, WorkspaceHooks } from "../modules/workspaces/index.ts";
+import { getUsersByIds } from "../modules/identity/index.ts";
+import { createMemberDirectory, type WorkspaceAccess, type WorkspaceHooks } from "../modules/workspaces/index.ts";
 import { createWsHub } from "./ws.ts";
 
 export type ContentInput = {
@@ -82,6 +86,12 @@ export type ContentInput = {
 };
 
 const now = (): Date => systemClock.now();
+
+/** The ZIP export, with the member names its @mentions and Person values are written with. */
+function composeExport(deps: Omit<ExportServiceDeps, "memberNames" | "db" | "access"> & { db: Db; access: WorkspaceAccess }) {
+  const directory = createMemberDirectory({ db: deps.db, access: deps.access, getUsersByIds: (ids) => getUsersByIds(deps.db, ids) });
+  return createExportService({ ...deps, memberNames: (ctx) => directory.names(ctx, undefined) });
+}
 
 /** Builds every content-side service once (pages, files, search, collab, `/ws`, databases) and wires the hooks between them. */
 export function composeContent(input: ContentInput) {
@@ -129,6 +139,7 @@ export function composeContent(input: ContentInput) {
   });
 
   const pageOps = createPageOpSupport({ write, db, access, pagesPort, now, newId, hooks: pagesHooks });
+  const exports = composeExport({ db, access, files, collections, rows, pageFacts: pageOps.pageFacts, flushDocs: collab.flushDocs });
   return {
     /** The same instances the routes use, for the MCP composition (`compose-mcp.ts`). */
     services: {
@@ -143,7 +154,7 @@ export function composeContent(input: ContentInput) {
       pageMarkdown: createPageMarkdown({ db, pages }),
       pageFacts: pageOps.pageFacts,
     },
-    registerRoutes: mountContent({ app, access, pages, pageTemplates, blocks: createBlockMoveService({ write, db, hocuspocus: collab.hocuspocus, access, pagesPort }), favorites, files, search, collab, ws, collections, properties, rows, views }, env),
+    registerRoutes: mountContent({ app, access, pages, pageTemplates, blocks: createBlockMoveService({ write, db, hocuspocus: collab.hocuspocus, access, pagesPort }), favorites, files, search, collab, ws, collections, properties, rows, views, exports }, env),
     registerJobs: contentJobs({ app, env, db, jobs, bus, write, files, pages, deriveHooks, blob, pagesHooks, collections, views }),
     /** Held for the MCP and importer turns; no HTTP route uses it. `flushedDocs` verifies comment anchors. */
     docWriter, flushedDocs: createFlushedDocReader({ db, hocuspocus: collab.hocuspocus }),
@@ -165,6 +176,7 @@ type Mount = {
   properties: ReturnType<typeof createPropertyService>;
   rows: ReturnType<typeof createRowService>;
   views: ReturnType<typeof createViewService>;
+  exports: ReturnType<typeof createExportService>;
 };
 
 function mountContent(m: Mount, env: Env): () => Promise<void> {
@@ -174,6 +186,7 @@ function mountContent(m: Mount, env: Env): () => Promise<void> {
     await app.register(fastifyWebsocket, { options: { maxPayload: MAX_PAYLOAD_BYTES } });
     await app.register(pagesRoutes, { pages: m.pages, access, blocks: m.blocks });
     await app.register(pageTemplatesRoutes, { pageTemplates: m.pageTemplates, access });
+    await app.register(exportRoutes, { exports: m.exports, access });
     await app.register(favoritesRoutes, { favorites: m.favorites, access });
     await app.register(filesRoutes, { files: m.files, access, filesMaxBytes: env.filesMaxBytes });
     await app.register(searchRoutes, { search: m.search, access });

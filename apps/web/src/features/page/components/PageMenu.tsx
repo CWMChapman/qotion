@@ -4,6 +4,7 @@ import { navigate, pagePath } from "../../../common/routing/index.ts";
 import {
   IconArrowRight,
   IconCopy,
+  IconDownload,
   IconLink,
   IconMore,
   IconStar,
@@ -18,7 +19,7 @@ import { WatchMenuItems } from "../../notifications/index.ts";
 import { sidebarActions, sidebarStore } from "../../sidebar/index.ts";
 import { ActivityPanel } from "../activity/ActivityPanel.tsx";
 import { pageActions, pageStore } from "../store.ts";
-import { copyPageLink, movePage, trashPage, type Ws } from "./pageCommands.ts";
+import { copyPageLink, exportPage, movePage, trashPage, type Ws } from "./pageCommands.ts";
 import { usePageShortcuts } from "../usePageShortcuts.ts";
 import { usePage } from "../useStore.ts";
 import { AppearanceSubmenu } from "./AppearanceSubmenu.tsx";
@@ -58,6 +59,8 @@ function useMenuCommands(pageId: PageId) {
     isFavorite,
     toggleFavorite: () => void (isFavorite ? sidebarActions.removeFavorite(pageId) : sidebarActions.addFavorite(pageId)),
     copyLink: () => void copyPageLink(`${window.location.origin}${pagePath(ws, pageId)}`),
+    exportPage: () =>
+      void exportPage({ account: account.accountIndex, userId: account.userId, workspaceId: account.workspace.id }, pageId, pageStore.getState().draftTitle ?? ""),
     duplicate: () =>
       void pageActions.duplicate(pageId).then((copyId) => {
         if (copyId !== null) navigate(pagePath(ws, copyId));
@@ -96,6 +99,7 @@ function MenuBody({ props, commands, open, close, isRow, readOnly, locked }: Men
         {!isRow && !template && (
           <ActionItem icon={<IconArrowRight size={16} />} label="Move to…" shortcut={SHORTCUTS.moveTo} disabled={locked} onSelect={then(() => open("move"))} />
         )}
+        {!template && <ActionItem icon={<IconDownload size={16} />} label="Export" disabled={trashed} onSelect={then(commands.exportPage)} />}
         <AppearanceSubmenu {...props} locked={locked} />
         <MenuSeparator />
         <HistoryItems props={props} close={close} onActivity={then(() => open("activity"))} />
