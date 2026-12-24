@@ -1,6 +1,6 @@
 # Install Qotion on your own computer
 
-This runs the published Qotion image with Postgres on `http://localhost:3000`. You need Docker with Compose; nothing else is installed on your computer. Google sign-in is the only way to sign in.
+This runs the published Qotion image with Postgres on `http://localhost:3000`. You need Docker with Compose; nothing else is installed on your computer. You sign in with Google, or with [your own login server](oidc.md).
 
 To build from the source code instead, see [Build it yourself](#build-it-yourself).
 

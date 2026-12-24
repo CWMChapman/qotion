@@ -130,6 +130,10 @@
   color: var(--bg);
 }
 
+.sign-in__google + .sign-in__google {
+  margin-top: 10px;
+}
+
 .sign-in__google:disabled,
 .sign-in__submit:disabled {
   opacity: 0.55;

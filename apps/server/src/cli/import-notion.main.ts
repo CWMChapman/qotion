@@ -60,6 +60,7 @@ function createCliPorts(env: Env, db: Db, given: ImportMainDeps["ports"] = {}): 
         secret: env.betterAuthSecret,
         isProduction: env.nodeEnv === "production",
         google: env.google,
+        oidc: env.oidc,
         signupMode: env.signupMode,
         newId,
         extraPlugins: [],

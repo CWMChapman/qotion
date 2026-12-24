@@ -9,9 +9,10 @@ import * as identityTables from "../../modules/identity/tables.ts";
 import { SESSION_EXPIRES_IN_SECONDS, cookieConfig, deviceCookieHeader, sessionCookieName } from "./cookies.ts";
 import { buildOAuthMetadataFetcher, createOAuthOps, dcrBeforeHook, type OAuthBackend } from "./oauth.ts";
 import type { Auth, AuthOAuth, AuthUser, ConsentResolver, SignupGate } from "./port.ts";
-import { createSessionApi, toAuthUser, type SessionBackend } from "./session.ts";
+import { oidcPlugin } from "./oidc.ts";
+import { createSessionApi, toAuthUser, type SessionBackend, type SignInProvider } from "./session.ts";
 import { signupDecision } from "./signup.ts";
-import type { SignupMode } from "../../env.ts";
+import type { OidcConfig, SignupMode } from "../../env.ts";
 import { isLocalAppUrl } from "../../env-exposure.ts";
 
 export interface CreateAuthOptions {
@@ -20,6 +21,8 @@ export interface CreateAuthOptions {
   secret: string;
   isProduction: boolean;
   google: { clientId: string; clientSecret: string } | null;
+  /** The operator's own OpenID Connect provider. */
+  oidc?: OidcConfig | null;
   signupMode: SignupMode;
   newId: () => string;
   extraPlugins?: BetterAuthPlugin[];
@@ -102,7 +105,7 @@ function makeBaseAuthConfig(opts: CreateAuthOptions, state: HookState) {
     // sliding refresh (`updateAge`) never runs: a session hard-expires `expiresIn` after sign-in.
     // That is deliberate (no refresh path to secure); the window is long enough for weekly use.
     session: { cookieCache: { enabled: false }, expiresIn: SESSION_EXPIRES_IN_SECONDS },
-    // Only the Google callback is HTTP-reachable and our own limiter sits in front of it.
+    // Only the sign-in callbacks are HTTP-reachable and our own limiter sits in front of them.
     rateLimit: { enabled: false },
     socialProviders: opts.google ? { google: opts.google } : {},
     trustedOrigins: [opts.appUrl],
@@ -129,6 +132,7 @@ function makeOAuthBetterAuth(opts: CreateAuthOptions, state: HookState, resolveC
       multiSession({ maximumSessions: MAX_DEVICE_ACCOUNTS }),
       jwt(),
       mcpAsPlugin(buildMcpPlugin(opts.appUrl, resolveClaim)),
+      ...(opts.oidc ? [oidcPlugin(opts.oidc)] : []),
       ...(opts.extraPlugins ?? []),
     ],
   });
@@ -137,7 +141,7 @@ function makeOAuthBetterAuth(opts: CreateAuthOptions, state: HookState, resolveC
 function makePlainBetterAuth(opts: CreateAuthOptions, state: HookState) {
   return betterAuth({
     ...makeBaseAuthConfig(opts, state),
-    plugins: [multiSession({ maximumSessions: MAX_DEVICE_ACCOUNTS }), ...(opts.extraPlugins ?? [])],
+    plugins: [multiSession({ maximumSessions: MAX_DEVICE_ACCOUNTS }), ...(opts.oidc ? [oidcPlugin(opts.oidc)] : []), ...(opts.extraPlugins ?? [])],
   });
 }
 
@@ -146,7 +150,7 @@ type OAuthBetterAuthInstance = ReturnType<typeof makeOAuthBetterAuth>;
 type SessionBetterAuth = {
   api: {
     listDeviceSessions(i: { headers: Headers }): Promise<Array<{ session: { id: string; userId: string; createdAt: Date | string }; user: { id: string; email: string; name: string; image?: string | null } }>>;
-    signInSocial(i: { headers: Headers; body: { provider: "google"; disableRedirect: boolean; callbackURL?: string }; returnHeaders: true }): Promise<{ response: { url?: string }; headers: Headers }>;
+    signInSocial(i: { headers: Headers; body: { provider: SignInProvider; disableRedirect: boolean; callbackURL?: string }; returnHeaders: true }): Promise<{ response: { url?: string }; headers: Headers }>;
   };
   $context: Promise<{
     adapter: { findOne<T>(q: { model: string; where: Array<{ field: string; value: string }> }): Promise<T | null> };
@@ -181,7 +185,7 @@ function createBackend(ba: SessionBetterAuth, cookieName: string): SessionBacken
     async signInSocial(headers, body) {
       const res = await ba.api.signInSocial({
         headers,
-        body: { provider: "google", disableRedirect: true, ...body },
+        body: { disableRedirect: true, ...body },
         returnHeaders: true,
       });
       return { url: res.response.url ?? "", setCookie: res.headers };
@@ -189,7 +193,7 @@ function createBackend(ba: SessionBetterAuth, cookieName: string): SessionBacken
   };
 }
 
-const CALLBACK_PATH = "/api/auth/callback/google";
+const CALLBACK_PATHS: ReadonlySet<string> = new Set(["/api/auth/callback/google", "/api/auth/callback/oidc"]);
 const OAUTH_ALLOWED_ROUTES = new Set([
   "POST /api/auth/oauth2/register",
   "GET /api/auth/oauth2/authorize",
@@ -199,13 +203,13 @@ const OAUTH_ALLOWED_ROUTES = new Set([
 ]);
 
 /**
- * The port forwards only what the app mounts: the Google callback, OAuth allowlist routes when OAuth
+ * The port forwards only what the app mounts: the sign-in callbacks, OAuth allowlist routes when OAuth
  * is enabled, and the test-auth endpoints when that plugin is on. Everything else is a 404 without
  * reaching Better Auth, so a careless route cannot expose its router.
  */
 function isHandleAllowed(request: Request, extraPrefixes: readonly string[], oauthEnabled: boolean): boolean {
   const { pathname } = new URL(request.url);
-  if (request.method === "GET" && pathname === CALLBACK_PATH) return true;
+  if (request.method === "GET" && CALLBACK_PATHS.has(pathname)) return true;
   if (oauthEnabled && OAUTH_ALLOWED_ROUTES.has(`${request.method.toUpperCase()} ${pathname}`)) return true;
   return request.method === "POST" && extraPrefixes.some((prefix) => pathname.startsWith(prefix));
 }
@@ -231,6 +235,13 @@ function createOAuthBackend(ba: OAuthBetterAuthInstance): OAuthBackend {
 function isMcpResourceSupported(appUrl: string): boolean {
   const url = new URL(appUrl);
   return url.protocol === "https:" || (url.protocol === "http:" && isLocalAppUrl(appUrl));
+}
+
+function configuredProviders(opts: CreateAuthOptions): ReadonlySet<SignInProvider> {
+  const out = new Set<SignInProvider>();
+  if (opts.google !== null) out.add("google");
+  if (opts.oidc) out.add("oidc");
+  return out;
 }
 
 export function createAuth(opts: CreateAuthOptions): Auth {
@@ -263,7 +274,7 @@ export function createAuth(opts: CreateAuthOptions): Auth {
 
   const sessions = createSessionApi({
     backend,
-    google: opts.google !== null,
+    providers: configuredProviders(opts),
     isProduction: opts.isProduction,
     sessionCookieName: cookieName,
   });
@@ -279,7 +290,7 @@ export function createAuth(opts: CreateAuthOptions): Auth {
     setSignupGate: (fn) => {
       state.gate = fn;
     },
-    capabilities: { google: opts.google !== null, testAuth: opts.testAuth, mcp: oauthEnabled },
+    capabilities: { google: opts.google !== null, ...(opts.oidc ? { oidc: { name: opts.oidc.name } } : {}), testAuth: opts.testAuth, mcp: oauthEnabled },
     sessionCookieName: cookieName,
     ...(oauthOps !== undefined ? { oauth: oauthOps } : {}),
   };

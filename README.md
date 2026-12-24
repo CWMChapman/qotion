@@ -94,7 +94,7 @@ Qotion comes with a template for each of these setups: open **Templates** in the
 
 ## Quick start
 
-You need Docker with Compose and a [Google OAuth client](docs/ops/install.md#1-create-the-google-oauth-client) for sign-in.
+You need Docker with Compose and, for sign-in, a [Google OAuth client](docs/ops/install.md#1-create-the-google-oauth-client) or [your own OpenID Connect provider](docs/ops/oidc.md).
 
 ```sh
 mkdir qotion && cd qotion

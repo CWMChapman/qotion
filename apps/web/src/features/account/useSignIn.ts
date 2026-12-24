@@ -16,6 +16,7 @@ export interface SignInActions {
   submitting: boolean;
   submitError: string | null;
   google(): Promise<void>;
+  oidc(): Promise<void>;
   test(email: string, name: string): Promise<void>;
 }
 
@@ -39,6 +40,7 @@ export function useSignIn(nextParam: string | null): SignInActions {
     submitting,
     submitError,
     google: () => run(async () => window.location.assign(await accountActions.signInGoogle(safeNext(nextParam)))),
+    oidc: () => run(async () => window.location.assign(await accountActions.signInOidc(safeNext(nextParam)))),
     test: (email, name) =>
       run(async () => {
         const result = await accountActions.signInTest(email, name);

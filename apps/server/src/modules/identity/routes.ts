@@ -7,13 +7,14 @@ import {
   MeResponse,
   type DeviceAccount,
 } from "@tn/core/contracts";
-import type { FastifyInstance, FastifyPluginAsync, FastifyRequest } from "fastify";
+import type { FastifyInstance, FastifyPluginAsync, FastifyReply, FastifyRequest } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { z } from "zod";
 import { AppError } from "../../errors.ts";
 import { routeSchema } from "../../http/route-doc.ts";
 import type { Auth } from "../../infra/auth/port.ts";
 import { copySetCookie, landingPath, publicImage, publicUser, toRequest, toWebHeaders } from "./http-adapters.ts";
+import { oidcRoutes } from "./oidc/routes.ts";
 import { pinnedAccount } from "./pinned.ts";
 import { profileRoutes } from "./profile/routes.ts";
 import type { ProfileService } from "./service.ts";
@@ -26,8 +27,6 @@ export interface IdentityRoutesOptions {
 const EXAMPLE_USER_ID = "01950000-0000-7000-8000-000000000001";
 const EXAMPLE_USER = { id: EXAMPLE_USER_ID, email: "ada@example.com", name: "Ada Lovelace", image: null };
 
-/** Fixed app path the callback sends the browser to on failure (the success path is `SIGN_IN_DONE_PATH`). */
-const SIGN_IN_ERROR_PATH = "/sign-in?error=google";
 const SIGN_IN_LIMIT_PATH = "/sign-in?error=account_limit";
 
 /** Same `auth` bucket as `bucketFor("/api/auth/*")`, stated per route so the limit is explicit. */
@@ -39,13 +38,35 @@ const SignOutBody = z.object({}).meta({
   examples: [{}],
 });
 
-async function callGoogle(auth: Auth, req: FastifyRequest): Promise<Response | null> {
+type Provider = "google" | "oidc";
+
+async function callProvider(auth: Auth, provider: Provider, req: FastifyRequest): Promise<Response | null> {
   try {
     return await auth.handle(toRequest(req));
   } catch (error) {
-    req.log.warn({ err: error }, "google callback failed");
+    req.log.warn({ err: error }, `${provider} callback failed`);
     return null;
   }
+}
+
+/** Better Auth's short code for a refused sign-in (e.g. `account_not_linked`): for the log, never for the browser. */
+function refusal(res: Response | null): string | null {
+  const location = res?.headers.get("location") ?? null;
+  return location === null ? null : new URL(location, "http://app.invalid").searchParams.getAll("error").at(-1) ?? null;
+}
+
+/** The last step of both sign-ins: the provider sent the browser back, and it leaves with a session or an error page. */
+async function finishSignIn(auth: Auth, provider: Provider, { req, reply }: { req: FastifyRequest; reply: FastifyReply }): Promise<FastifyReply> {
+  // Before Better Auth creates anything: a full device never gets a session it cannot hold.
+  if (await deviceIsFull(auth, req)) return reply.code(302).header("location", SIGN_IN_LIMIT_PATH).send();
+  const res = await callProvider(auth, provider, req);
+  const target = res !== null && res.status >= 300 && res.status < 400 ? landingPath(res.headers.get("location")) : null;
+  if (res === null || target === null) {
+    req.log.warn({ provider, reason: refusal(res) }, "sign-in refused");
+    return reply.code(302).header("location", `/sign-in?error=${provider}`).send();
+  }
+  copySetCookie(res.headers, reply);
+  return reply.code(302).header("location", target).send();
 }
 
 /** A device holds `MAX_DEVICE_ACCOUNTS`; one more sign-in would leave a live session no cookie points at (S2). */
@@ -142,15 +163,7 @@ function googleCallbackRoute(app: FastifyInstance, auth: Auth): void {
         errors: [],
       }),
     },
-    async (req, reply) => {
-      // Before Better Auth creates anything: a full device never gets a session it cannot hold.
-      if (await deviceIsFull(auth, req)) return reply.code(302).header("location", SIGN_IN_LIMIT_PATH).send();
-      const res = await callGoogle(auth, req);
-      const target = res !== null && res.status >= 300 && res.status < 400 ? landingPath(res.headers.get("location")) : null;
-      if (res === null || target === null) return reply.code(302).header("location", SIGN_IN_ERROR_PATH).send();
-      copySetCookie(res.headers, reply);
-      return reply.code(302).header("location", target).send();
-    },
+    (req, reply) => finishSignIn(auth, "google", { req, reply }),
   );
 }
 
@@ -212,6 +225,7 @@ export function identityRoutes(opts: IdentityRoutesOptions): FastifyPluginAsync 
     googleCallbackRoute(app, opts.auth);
     listAccountsRoute(app, opts.auth);
     startGoogleRoute(app, opts.auth);
+    oidcRoutes(app, opts.auth, { deviceIsFull, finishSignIn });
     getMeRoute(app, opts.auth);
     signOutMeRoute(app, opts.auth);
     await app.register(profileRoutes({ auth: opts.auth, profile: opts.profile }));

@@ -25,6 +25,7 @@ export interface AccountStore {
     loadMeta(): Promise<void>;
     signInTest(email: string, name: string): Promise<SignInTestResult>;
     signInGoogle(next: string): Promise<string>;
+    signInOidc(next: string): Promise<string>;
     finishGoogle(input: { next: string | null; isNew: boolean }): Promise<string | null>;
     enterWorkspace(index: number, slug: string): Promise<void>;
     signOut(): Promise<void>;
@@ -159,6 +160,7 @@ export function createAccountStore(deps: { api?: AccountApi; watchSession?: bool
       },
       signInTest: (email, name) => runSignInTest(ctx, email, name),
       signInGoogle: async (next) => (await apiClient.googleSignIn(next)).url,
+      signInOidc: async (next) => (await apiClient.oidcSignIn(next)).url,
       finishGoogle: (input) => runFinishGoogle(ctx, input),
       enterWorkspace: (index, slug) => runEnterWorkspace(ctx, index, slug),
       signOut: () => runSignOut(ctx),

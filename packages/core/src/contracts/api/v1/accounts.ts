@@ -89,6 +89,27 @@ export const GoogleSignInResponse = z
   });
 export type GoogleSignInResponse = z.infer<typeof GoogleSignInResponse>;
 
+export const OidcSignInRequest = z
+  .object({ next: SafeNextPath })
+  .meta({
+    id: "OidcSignInRequest",
+    description: "Request body to initiate sign-in at the server's OpenID Connect provider",
+    examples: [{ next: "/u/0/w/my-workspace" }],
+  });
+export type OidcSignInRequest = z.infer<typeof OidcSignInRequest>;
+
+export const OidcSignInResponse = z
+  .object({
+    // http too: a provider on the developer's own machine. A production server takes only an https issuer.
+    url: z.url({ protocol: /^https?$/ }).max(4096),
+  })
+  .meta({
+    id: "OidcSignInResponse",
+    description: "The OpenID Connect provider's authorization URL to redirect the browser to",
+    examples: [{ url: "https://id.example.com/authorize?client_id=example" }],
+  });
+export type OidcSignInResponse = z.infer<typeof OidcSignInResponse>;
+
 export const GoogleCallbackQuery = z
   .looseObject({
     code: z.string().optional(),

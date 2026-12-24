@@ -16,7 +16,7 @@ export function SignInDone(): ReactElement {
     void accountActions.finishGoogle({ next, isNew }).then((target) => {
       if (cancelled) return;
       if (target === null) {
-        navigate("/sign-in?error=google", { replace: true });
+        navigate("/sign-in?error=failed", { replace: true });
         return;
       }
       navigateAfterSignIn(target);

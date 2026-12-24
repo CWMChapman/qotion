@@ -126,6 +126,10 @@ export function createFakeAuth(): FakeAuth {
       throw new AppError("NOT_FOUND");
     },
 
+    async oidcSignIn(): Promise<{ url: string; setCookie: Headers }> {
+      throw new AppError("NOT_FOUND");
+    },
+
     onUserCreated(fn: (user: AuthUser) => Promise<void>): void {
       userCreatedListeners.push(fn);
     },

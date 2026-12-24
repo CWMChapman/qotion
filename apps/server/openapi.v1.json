@@ -487,6 +487,215 @@
         }
       }
     },
+    "/api/v1/accounts/oidc": {
+      "post": {
+        "operationId": "startOidcSignIn",
+        "summary": "Start OpenID Connect sign-in",
+        "tags": [
+          "accounts"
+        ],
+        "description": "Returns the authorization URL of the server's own OpenID Connect provider and sets the OAuth state cookie. NOT_FOUND when none is configured (`capabilities.oidc` in the metadata). The browser then lands on /sign-in/done.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OidcSignInRequestInput"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Where to send the browser",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcSignInResponse"
+                },
+                "example": {
+                  "url": "https://id.example.com/authorize?client_id=example"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UNAUTHENTICATED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "ORIGIN_REJECTED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ACCOUNT_LIMIT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "PAYLOAD_TOO_LARGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "UNSUPPORTED_MEDIA_TYPE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/callback/oidc": {
+      "get": {
+        "operationId": "oidcCallback",
+        "summary": "OpenID Connect sign-in callback",
+        "tags": [
+          "accounts"
+        ],
+        "description": "Where the provider sends the browser back. Creates the session cookie and redirects to /sign-in/done; a device already holding 5 accounts goes to /sign-in?error=account_limit and any other failure to /sign-in?error=oidc.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "code",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "state",
+            "required": false
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "in": "query",
+            "name": "error",
+            "required": false
+          }
+        ],
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Redirect to the sign-in landing page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Redirect"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "VALIDATION_FAILED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me": {
       "get": {
         "operationId": "getMe",
@@ -19444,6 +19653,23 @@
           }
         ]
       },
+      "OidcSignInRequestInput": {
+        "type": "object",
+        "properties": {
+          "next": {
+            "$ref": "#/components/schemas/SafeNextPathInput"
+          }
+        },
+        "required": [
+          "next"
+        ],
+        "description": "Request body to initiate sign-in at the server's OpenID Connect provider",
+        "examples": [
+          {
+            "next": "/u/0/w/my-workspace"
+          }
+        ]
+      },
       "UpdateMeRequestInput": {
         "type": "object",
         "properties": {
@@ -22817,6 +23043,18 @@
               "google": {
                 "type": "boolean"
               },
+              "oidc": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false
+              },
               "testAuth": {
                 "type": "boolean"
               },
@@ -22947,6 +23185,26 @@
         "examples": [
           {
             "url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=example"
+          }
+        ]
+      },
+      "OidcSignInResponse": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 4096,
+            "format": "uri"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "description": "The OpenID Connect provider's authorization URL to redirect the browser to",
+        "examples": [
+          {
+            "url": "https://id.example.com/authorize?client_id=example"
           }
         ]
       },

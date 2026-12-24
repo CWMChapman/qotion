@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { optional, type NodeEnv } from "./env-schema.ts";
 
-// Sign-in settings: secrets, Google OAuth and who may sign up.
+// Sign-in settings: secrets, Google OAuth, the operator's own OpenID Connect provider and who may sign up.
 
 export type SignupMode =
   | { kind: "open" }
@@ -15,6 +15,10 @@ export const authEnvFields = {
   GOOGLE_CLIENT_ID: optional(z.string().min(1)),
   GOOGLE_CLIENT_SECRET: optional(z.string().min(1)),
   SIGNUP_MODE: optional(z.string().min(1)),
+  OIDC_ISSUER: optional(z.url({ protocol: /^https?$/ })),
+  OIDC_CLIENT_ID: optional(z.string().min(1)),
+  OIDC_CLIENT_SECRET: optional(z.string().min(1)),
+  OIDC_NAME: optional(z.string().trim().min(1).max(40)),
 };
 
 type AuthSource = z.infer<z.ZodObject<typeof authEnvFields>>;
@@ -64,6 +68,21 @@ export function resolveGoogle(s: AuthSource, errors: Set<string>): { clientId: s
   if (s.GOOGLE_CLIENT_ID === undefined) errors.add("GOOGLE_CLIENT_ID");
   if (s.GOOGLE_CLIENT_SECRET === undefined) errors.add("GOOGLE_CLIENT_SECRET");
   return { clientId: s.GOOGLE_CLIENT_ID ?? "", clientSecret: s.GOOGLE_CLIENT_SECRET ?? "" };
+}
+
+/** An OpenID Connect provider of the operator's own (Pocket ID, Authelia, Authentik, Keycloak…). */
+export type OidcConfig = { issuer: string; clientId: string; clientSecret: string; name: string };
+
+const OIDC_KEYS = ["OIDC_ISSUER", "OIDC_CLIENT_ID", "OIDC_CLIENT_SECRET"] as const;
+
+/** All three keys or none. The issuer's keys decide who is who, so production reads them over https only. */
+export function resolveOidc(s: AuthSource, nodeEnv: NodeEnv, errors: Set<string>): OidcConfig | null {
+  const missing = OIDC_KEYS.filter((key) => s[key] === undefined);
+  if (missing.length === OIDC_KEYS.length) return null;
+  for (const key of missing) errors.add(key);
+  const issuer = (s.OIDC_ISSUER ?? "").replace(/\/+$/, "");
+  if (nodeEnv === "production" && issuer.startsWith("http://")) errors.add("OIDC_ISSUER");
+  return { issuer, clientId: s.OIDC_CLIENT_ID ?? "", clientSecret: s.OIDC_CLIENT_SECRET ?? "", name: s.OIDC_NAME ?? "single sign-on" };
 }
 
 export function resolveSignupMode(raw: string | undefined, errors: Set<string>): SignupMode {

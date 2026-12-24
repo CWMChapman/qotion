@@ -34,7 +34,7 @@ export interface AuthOAuth {
 }
 
 export interface Auth {
-  /** In-process; HTTP mounts only the Google callback. */
+  /** In-process; HTTP mounts only the two sign-in callbacks. */
   handle(request: Request): Promise<Response>;
   /** createdAt asc, tie session id. */
   listAccounts(headers: Headers): Promise<DeviceAccount[]>;
@@ -48,11 +48,13 @@ export interface Auth {
   signOut(headers: Headers, index: number, userId: UserId): Promise<Headers>;
   /** NOT_FOUND if unconfigured. */
   googleSignIn(headers: Headers, next: string): Promise<{ url: string; setCookie: Headers }>;
+  /** The operator's own OpenID Connect provider; NOT_FOUND if unconfigured. */
+  oidcSignIn(headers: Headers, next: string): Promise<{ url: string; setCookie: Headers }>;
   onUserCreated(fn: (user: AuthUser) => Promise<void>): void;
   onSessionRevoked(fn: (e: { userId: UserId; sessionId: string }) => Promise<void>): void;
   /** Invite-only: a missing gate or a throw denies. */
   setSignupGate(fn: SignupGate | null): void;
-  readonly capabilities: { google: boolean; testAuth: boolean; mcp?: boolean };
+  readonly capabilities: { google: boolean; oidc?: { name: string }; testAuth: boolean; mcp?: boolean };
   /** For openapi securitySchemes. */
   readonly sessionCookieName: string;
   /** Present when `oauth.enabled` is true. */

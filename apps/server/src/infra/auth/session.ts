@@ -3,6 +3,9 @@ import { AppError } from "../../errors.ts";
 import { expiredCookie } from "./cookies.ts";
 import type { AuthUser, DeviceAccount, ResolvedSession } from "./port.ts";
 
+/** Provider ids: stored with each account and part of the callback URL, so they never change. */
+export type SignInProvider = "google" | "oidc";
+
 /** What session.ts needs from Better Auth; instance.ts implements it, so BA types stop there. */
 export interface SessionBackend {
   listDeviceSessions(headers: Headers): Promise<
@@ -16,13 +19,14 @@ export interface SessionBackend {
   deleteSessionByToken(token: string): Promise<void>;
   signInSocial(
     headers: Headers,
-    body: { callbackURL: string; newUserCallbackURL: string; errorCallbackURL: string },
+    body: { provider: SignInProvider; callbackURL: string; newUserCallbackURL: string; errorCallbackURL: string },
   ): Promise<{ url: string; setCookie: Headers }>;
 }
 
 export interface SessionApiOptions {
   backend: SessionBackend;
-  google: boolean;
+  /** The sign-ins that are configured. */
+  providers: ReadonlySet<SignInProvider>;
   isProduction: boolean;
   /** Name of the session-token cookie; device cookies are `<name>_multi-<token>`. */
   sessionCookieName: string;
@@ -74,6 +78,18 @@ export function createSessionApi(opts: SessionApiOptions) {
     return account;
   }
 
+  async function startSignIn(provider: SignInProvider, headers: Headers, next: string): Promise<{ url: string; setCookie: Headers }> {
+    if (!opts.providers.has(provider)) throw new AppError("NOT_FOUND");
+    assertLocalPath(next);
+    const enc = encodeURIComponent(next);
+    return backend.signInSocial(headers, {
+      provider,
+      callbackURL: `/sign-in/done?next=${enc}`,
+      newUserCallbackURL: `/sign-in/done?new=1&next=${enc}`,
+      errorCallbackURL: `/sign-in?error=${provider}`,
+    });
+  }
+
   return {
     listAccounts,
 
@@ -113,15 +129,7 @@ export function createSessionApi(opts: SessionApiOptions) {
       return out;
     },
 
-    async googleSignIn(headers: Headers, next: string): Promise<{ url: string; setCookie: Headers }> {
-      if (!opts.google) throw new AppError("NOT_FOUND");
-      assertLocalPath(next);
-      const enc = encodeURIComponent(next);
-      return backend.signInSocial(headers, {
-        callbackURL: `/sign-in/done?next=${enc}`,
-        newUserCallbackURL: `/sign-in/done?new=1&next=${enc}`,
-        errorCallbackURL: "/sign-in?error=google",
-      });
-    },
+    googleSignIn: (headers: Headers, next: string) => startSignIn("google", headers, next),
+    oidcSignIn: (headers: Headers, next: string) => startSignIn("oidc", headers, next),
   };
 }

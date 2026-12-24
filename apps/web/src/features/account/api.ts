@@ -1,6 +1,7 @@
 import {
   type DeviceAccount,
   GoogleSignInResponse,
+  OidcSignInResponse,
   LastWorkspaceResponse,
   Meta,
   MeResponse,
@@ -22,6 +23,7 @@ export interface AccountApi {
   listAccounts(): Promise<readonly DeviceAccount[]>;
   testSignIn(email: string, name: string): Promise<TestSignInResponse>;
   googleSignIn(next: string): Promise<GoogleSignInResponse>;
+  oidcSignIn(next: string): Promise<OidcSignInResponse>;
   /** `userId` is the account the UI shows at `index`: a shifted index fails and moves, it never acts as another user (S1). */
   signOut(index: number, userId: UserId): Promise<void>;
   listWorkspaces(index: number, userId: UserId): Promise<readonly WorkspaceSummary[]>;
@@ -45,6 +47,10 @@ export function testSignIn(email: string, name: string): Promise<TestSignInRespo
 
 export function googleSignIn(next: string): Promise<GoogleSignInResponse> {
   return api().client.sendUnpinned("POST", "/api/v1/accounts/google", { next }, GoogleSignInResponse);
+}
+
+export function oidcSignIn(next: string): Promise<OidcSignInResponse> {
+  return api().client.sendUnpinned("POST", "/api/v1/accounts/oidc", { next }, OidcSignInResponse);
 }
 
 export function signOut(index: number, userId: UserId): Promise<void> {
@@ -80,6 +86,7 @@ export const accountApi: AccountApi = {
   listAccounts,
   testSignIn,
   googleSignIn,
+  oidcSignIn,
   signOut,
   listWorkspaces,
   listWorkspacesWithLast,

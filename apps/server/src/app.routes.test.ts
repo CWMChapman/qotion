@@ -159,6 +159,7 @@ const M8_ROUTES: RouteKey[] = [
 /** The only `/api/auth/*` paths reachable over HTTP: the Google callback plus the OAuth allowlist. */
 const REACHABLE_AUTH_PATHS = [
   "/api/auth/callback/google",
+  "/api/auth/callback/oidc",
   "/api/auth/oauth2/authorize",
   "/api/auth/oauth2/register",
   "/api/auth/oauth2/token",

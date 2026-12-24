@@ -57,6 +57,7 @@ export function createPorts(deps: AppDeps, log: PortsLog, testMod: TestRoutesMod
         secret: env.betterAuthSecret,
         isProduction: env.nodeEnv === "production",
         google: env.google,
+        oidc: env.oidc,
         signupMode: env.signupMode,
         newId,
         extraPlugins: testMod === null ? [] : [testMod.testAuthPlugin()],

@@ -26,10 +26,11 @@ The app also needs (see `.env.example`):
 - `APP_URL`: the origin the browser uses. Compose defaults it to `http://localhost:${APP_PORT:-3000}`; any non-loopback origin (the Tailscale `*.ts.net` URL) must be https. Production accepts plain-http loopback only with `LOCAL_RELEASE=1`, which compose pins because it publishes the port on 127.0.0.1 only; a production server started outside compose needs https.
 - `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`: required when `PUSH=webpush` (the default in `.env.example`); run `pnpm vapid:gen` to generate them.
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: optional; Google sign-in is off without them (see `google-oauth.md`).
+- `OIDC_ISSUER`, `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`, `OIDC_NAME`: optional; sign-in at your own OpenID Connect provider (see `oidc.md`).
 
 ## Sign-up policy: `SIGNUP_MODE`
 
-- `open`: any verified Google account can create a user.
+- `open`: any verified Google account, or anyone your own provider lets through, can create a user.
 - `domain:<a.com>,<b.com>`: only verified emails whose domain exactly matches a listed domain. Entries are lower-cased; empty entries are refused.
 - `invite-only`: new users need the invite gate; with no gate, every new sign-up is denied.
 

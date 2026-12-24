@@ -8,6 +8,8 @@ export const Meta = z
     minClientVersion: z.string(),
     capabilities: z.object({
       google: z.boolean(),
+      /** The operator's own OpenID Connect sign-in, and what its button calls it; absent when there is none. */
+      oidc: z.object({ name: z.string() }).optional(),
       testAuth: z.boolean(),
       mcp: z.boolean().optional(),
     }),

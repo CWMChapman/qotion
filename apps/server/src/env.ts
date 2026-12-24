@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { authEnvFields, resolveGoogle, resolveSecret, resolveSignupMode, type SignupMode } from "./env-auth.ts";
+import { authEnvFields, resolveGoogle, resolveOidc, resolveSecret, resolveSignupMode, type OidcConfig, type SignupMode } from "./env-auth.ts";
 import { validateExposure } from "./env-exposure.ts";
 import { mailEnvFields, resolveMailer, type MailerConfig } from "./env-mail.ts";
 import { parseTrustProxy } from "./env-proxy.ts";
@@ -7,7 +7,7 @@ import { pushEnvFields, resolvePush, type PushConfig } from "./env-push.ts";
 import { optional, type NodeEnv } from "./env-schema.ts";
 import { resolveStorage, storageEnvFields, type StorageConfig } from "./env-storage.ts";
 
-export type { SignupMode } from "./env-auth.ts";
+export type { OidcConfig, SignupMode } from "./env-auth.ts";
 export type { PushConfig } from "./env-push.ts";
 export type { StorageConfig } from "./env-storage.ts";
 
@@ -30,6 +30,7 @@ export interface Env {
   betterAuthSecret: string;
   inviteSecret: string;
   google: { clientId: string; clientSecret: string } | null;
+  oidc: OidcConfig | null;
   signupMode: SignupMode;
   testAuth: { enabled: boolean };
   mailer: MailerConfig;
@@ -186,6 +187,7 @@ export function loadEnv(source: Record<string, string | undefined> = process.env
     betterAuthSecret: resolveSecret({ key: "BETTER_AUTH_SECRET", raw: s.BETTER_AUTH_SECRET, nodeEnv, errors }),
     inviteSecret: resolveSecret({ key: "INVITE_SECRET", raw: s.INVITE_SECRET, nodeEnv, errors }),
     google: resolveGoogle(s, errors),
+    oidc: resolveOidc(s, nodeEnv, errors),
     signupMode: resolveSignupMode(s.SIGNUP_MODE, errors),
     testAuth: { enabled: base.testAuthEnabled },
     mailer: resolveMailer(s, nodeEnv, errors),

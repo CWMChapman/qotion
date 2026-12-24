@@ -7,6 +7,7 @@ export interface MetaOptions {
   version: string;
   capabilities: {
     google: boolean;
+    oidc?: { name: string };
     testAuth: boolean;
     mcp?: boolean;
   };
@@ -45,6 +46,7 @@ export const metaPlugin: FastifyPluginAsync<MetaOptions> = async (app, opts) => 
       minClientVersion: "0.0.0",
       capabilities: {
         google: opts.capabilities.google,
+        ...(opts.capabilities.oidc !== undefined ? { oidc: opts.capabilities.oidc } : {}),
         testAuth: opts.capabilities.testAuth,
         ...(opts.capabilities.mcp !== undefined ? { mcp: opts.capabilities.mcp } : {}),
       },

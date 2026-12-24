@@ -9,15 +9,15 @@ import { SignInView } from "./SignInView.tsx";
 
 setupDom();
 
-function meta(google: boolean, testAuth: boolean) {
-  return { serverVersion: "1", protocol: 1, minClientVersion: "0.0.0", capabilities: { google, testAuth } };
+function meta(google: boolean, testAuth: boolean, oidc?: { name: string }) {
+  return { serverVersion: "1", protocol: 1, minClientVersion: "0.0.0", capabilities: { google, testAuth, ...(oidc === undefined ? {} : { oidc }) } };
 }
 
-function setMeta(google: boolean, testAuth: boolean): void {
+function setMeta(google: boolean, testAuth: boolean, oidc?: { name: string }): void {
   vi.spyOn(accountStore.actions, "boot").mockImplementation(async () => undefined);
   vi.spyOn(accountStore, "getState").mockReturnValue({
     ...accountStore.getState(),
-    meta: meta(google, testAuth),
+    meta: meta(google, testAuth, oidc),
     status: "signed-out",
   });
 }
@@ -57,6 +57,17 @@ describe("SignInView", () => {
     await userEvent.setup().click(screen.getByRole("button", { name: "Continue with Google" }));
     const busy = screen.getByRole("button", { name: /redirecting/i });
     expect((busy as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("offers the server's own provider by name and sends the browser there", async () => {
+    setMeta(false, false, { name: "Pocket ID" });
+    const assign = vi.fn();
+    vi.spyOn(window, "location", "get").mockReturnValue({ ...window.location, assign });
+    vi.spyOn(accountStore.actions, "signInOidc").mockResolvedValue("https://id.example.test/authorize");
+    render(<SignInView />);
+    expect(screen.queryByText(/not configured/)).toBeNull();
+    await userEvent.setup().click(screen.getByRole("button", { name: "Continue with Pocket ID" }));
+    await waitFor(() => expect(assign).toHaveBeenCalledWith("https://id.example.test/authorize"));
   });
 
   it("shows a logged-out notice after sign-out", () => {

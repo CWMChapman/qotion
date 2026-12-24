@@ -13,7 +13,7 @@ function assertTestEmail(email: string): void {
 
 /**
  * Test-only sign-in. Called in-process (never HTTP-mounted by identity routes); imported only by
- * http/test-routes/sign-in.ts. Locks: @test.local only, never a user with a Google account.
+ * http/test-routes/sign-in.ts. Locks: @test.local only, never a user with a Google or OpenID Connect account.
  */
 export function testAuthPlugin(): BetterAuthPlugin {
   async function findOrCreate(
@@ -24,8 +24,8 @@ export function testAuthPlugin(): BetterAuthPlugin {
     const adapter = ctx.context.internalAdapter;
     const found = await adapter.findUserByEmail(email.toLowerCase(), { includeAccounts: true });
     if (found) {
-      if (found.accounts.some((a) => a.providerId === "google")) {
-        throw new APIError("FORBIDDEN", { code: "FORBIDDEN", message: "Google-linked user" });
+      if (found.accounts.some((a) => a.providerId === "google" || a.providerId === "oidc")) {
+        throw new APIError("FORBIDDEN", { code: "FORBIDDEN", message: "User of a real sign-in" });
       }
       return { user: found.user, created: false };
     }

@@ -141,6 +141,8 @@ describe("loadEnv", () => {
     ["STORAGE=local: with no path", { DATABASE_URL: DB, STORAGE: "local:" }, ["STORAGE"]],
     ["FILES_MAX_BYTES=0", { DATABASE_URL: DB, FILES_MAX_BYTES: "0" }, ["FILES_MAX_BYTES"]],
     ["REALTIME_MAX_SOCKETS_PER_USER=abc", { DATABASE_URL: DB, REALTIME_MAX_SOCKETS_PER_USER: "abc" }, ["REALTIME_MAX_SOCKETS_PER_USER"]],
+    ["partial OIDC config", { DATABASE_URL: DB, OIDC_ISSUER: "https://id.example.test" }, ["OIDC_CLIENT_ID", "OIDC_CLIENT_SECRET"]],
+    ["production OIDC issuer over http", { ...PROD_BASE, OIDC_ISSUER: "http://id.example.test", OIDC_CLIENT_ID: "cid", OIDC_CLIENT_SECRET: "s3cret-value" }, ["OIDC_ISSUER"]],
     ["partial Google config", { DATABASE_URL: DB, GOOGLE_CLIENT_ID: "gid" }, ["GOOGLE_CLIENT_SECRET"]],
   ])("%s → EnvError naming the keys only", (_name, source, keys) => {
     let caught: unknown;

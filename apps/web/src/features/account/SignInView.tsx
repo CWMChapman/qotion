@@ -9,11 +9,13 @@ import { useAccountStore } from "./useStore.ts";
 import "./SignIn.css";
 
 const GOOGLE_MESSAGE = "Google sign-in didn't work. Please try again.";
+const OIDC_MESSAGE = "Sign-in didn't work. If your email already has an account here, sign in the way you did before. Otherwise ask whoever runs this server.";
 
 function queryErrorMessage(code: string | null): string | null {
   if (code === null) return null;
   if (code === "account_limit") return LIMIT_MESSAGE;
   if (code === "google") return GOOGLE_MESSAGE;
+  if (code === "oidc") return OIDC_MESSAGE;
   return "Something went wrong signing you in. Please try again.";
 }
 
@@ -39,6 +41,7 @@ function useSignInActions(nextParam: string | null): SignInActions {
     submitting: base.submitting || submitting,
     submitError: submitError ?? base.submitError,
     google: base.google,
+    oidc: base.oidc,
     test: async (email, name) => {
       setSubmitError(null);
       setSubmitting(true);
@@ -53,7 +56,7 @@ function useSignInActions(nextParam: string | null): SignInActions {
   };
 }
 
-/** Sign-in page: Google is the only product login; the test form is dev-only. */
+/** Sign-in page: Google and the server's own provider are the product logins; the test form is dev-only. */
 export function SignInView(): ReactElement {
   const location = useLocation();
   const meta = useAccountStore((s) => s.meta);
