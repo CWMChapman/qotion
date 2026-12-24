@@ -1,6 +1,6 @@
 // Sentinels that carry what Markdown cannot say through BlockNote's parser: Notion's empty paragraphs and dates.
 // They use private-use characters, which Notion's Markdown never holds, and are resolved on the parsed blocks.
-import { InlineDateMention } from "@tn/core/contracts";
+import { InlineDateMention, PageId } from "@tn/core/contracts";
 
 const DATE_MARK = "";
 /** The text of a paragraph that stands for Notion's empty paragraph (`<empty-block/>`, `<p />`). */
@@ -8,6 +8,13 @@ export const EMPTY_PARAGRAPH = "empty";
 const DATE_SPLIT = /([^]*)/;
 
 export const dateToken = (isoDay: string): string => `${DATE_MARK}${isoDay}${DATE_MARK}`;
+
+const PAGE_MARK = "\uE003";
+const PAGE_SPLIT = /\uE003([^\uE003]*)\uE003/;
+
+export const pageToken = (pageId: PageId): string => `${PAGE_MARK}${pageId}${PAGE_MARK}`;
+/** How a page link is written in Markdown: by id, so it reads back as the same link. */
+export const pageMentionTag = (pageId: string): string => `<mention-page id="${pageId}"/>`;
 
 const FILE_MARK = "\uE002";
 const FILE_SPLIT = /\uE002([A-Za-z0-9_-]*)\uE002/;
@@ -61,13 +68,24 @@ function splitDates(item: Record<string, unknown>, text: string, asText: boolean
   return out;
 }
 
-/** A text run with its file tokens as links (or plain name when in code/link) and its dates as date mentions. */
+/** A text run with its page tokens as page links (the tag itself in code or a link label), then its dates. */
+function splitPages(item: Record<string, unknown>, text: string, asText: boolean): unknown[] {
+  const parts = text.split(PAGE_SPLIT); // even indexes are text, odd ones the captured page ids
+  return parts.flatMap((part, i): unknown[] => {
+    if (i % 2 === 0) return part === "" ? [] : splitDates(item, part, asText);
+    if (asText) return [{ ...item, text: pageMentionTag(part) }];
+    const pageId = PageId.safeParse(part);
+    return pageId.success ? [{ type: "pageMention", props: { pageId: pageId.data } }] : [];
+  });
+}
+
+/** A text run with its file tokens as links (or plain name when in code/link) and its page links and dates as mentions. */
 function splitFiles(item: Record<string, unknown>, text: string, asText: boolean): unknown[] {
   const parts = text.split(FILE_SPLIT); // even indexes are text, odd ones the captured base64url payload
   const out: unknown[] = [];
   parts.forEach((part, i) => {
     if (i % 2 === 0) {
-      if (part !== "") out.push(...splitDates(item, part, asText));
+      if (part !== "") out.push(...splitPages(item, part, asText));
       return;
     }
     const data = decodeFilePayload(part);
@@ -118,7 +136,7 @@ function resolveImageCaption(block: Record<string, unknown>): Record<string, unk
   return { ...block, props };
 }
 
-/** Parsed blocks with their sentinels resolved: empty paragraphs, dates as date mentions, image captions, stored files. */
+/** Parsed blocks with their sentinels resolved: empty paragraphs, page links, dates as date mentions, image captions, stored files. */
 export function resolveNotionTokens(blocks: readonly unknown[]): unknown[] {
   return blocks.map((block) => {
     if (!isRecord(block)) return block;

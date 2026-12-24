@@ -1,4 +1,4 @@
-import type { Block, PartialBlock } from "@blocknote/core";
+import type { Block, InlineContent, PartialBlock } from "@blocknote/core";
 import { ServerBlockNoteEditor } from "@blocknote/server-util";
 import { DOC_FRAGMENT } from "@tn/core/contracts";
 import type * as Y from "yjs";
@@ -9,6 +9,7 @@ export type ServerInlineSchema = typeof serverDocSchema.inlineContentSchema;
 export type ServerStyleSchema = typeof serverDocSchema.styleSchema;
 
 export type ServerBlock = Block<ServerBlockSchema, ServerInlineSchema, ServerStyleSchema>;
+export type ServerInlineContent = InlineContent<ServerInlineSchema, ServerStyleSchema>[];
 export type ServerPartialBlock = PartialBlock<ServerBlockSchema, ServerInlineSchema, ServerStyleSchema>;
 
 let cachedEditor: ServerBlockNoteEditor<ServerBlockSchema, ServerInlineSchema, ServerStyleSchema> | undefined;

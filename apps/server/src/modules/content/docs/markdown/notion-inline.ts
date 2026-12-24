@@ -1,6 +1,7 @@
 // Notion-flavoured Markdown's inline tags (what Notion's `fetch` returns), rewritten into plain Markdown before
 // BlockNote parses it. Dates and empty paragraphs become sentinels that `notion-tokens.ts` turns back into content.
-import { dateToken, EMPTY_PARAGRAPH, fileToken } from "./notion-tokens.ts";
+import { PageId } from "@tn/core/contracts";
+import { dateToken, EMPTY_PARAGRAPH, fileToken, pageToken } from "./notion-tokens.ts";
 
 const ATTR = /([\w-]+)\s*=\s*"([^"]*)"/g;
 /** `<p />`, `<p></p>` and `<empty-block/>`: Notion's empty paragraph. */
@@ -50,9 +51,14 @@ function dateTag(raw: string): string {
   return end === "" ? start : `${start} → ${end}`;
 }
 
-/** Page, user and database mentions keep their label as plain text; without one, an https target becomes a link. */
+/**
+ * A page of our own, named by id (what the Markdown export writes), becomes a page link. Other page, user and
+ * database mentions keep their label as plain text; without one, an https target becomes a link.
+ */
 function mentionTag(kind: string, raw: string, label: string | undefined): string {
-  const url = attrsOf(raw).url;
+  const { id, url } = attrsOf(raw);
+  const pageId = PageId.safeParse(id);
+  if (kind === "mention-page" && pageId.success) return pageToken(pageId.data);
   const https = httpsUrl(url);
   if (label !== undefined && label.trim() !== "") return escapeText(label);
   if (https !== undefined) return link(https, https);

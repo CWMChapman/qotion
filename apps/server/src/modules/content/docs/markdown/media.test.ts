@@ -3,6 +3,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { closeTestDb } from "../../../../../test/harness/db.ts";
 import { createMcpTestEnv } from "../../../../../test/harness/mcp.ts";
 import { newId } from "../../../../ids.ts";
+import { toServerBlock } from "../write/server-block.ts";
 import { blocksToMarkdown, markdownToBlocks } from "./convert.ts";
 import { fileToken, resolveNotionTokens } from "./notion-tokens.ts";
 
@@ -18,7 +19,7 @@ describe("media: image captions and file blocks", () => {
     const blocks = await markdownToBlocks(`![A caption](${url})`);
     expect(blocks[0]).toMatchObject({ type: "image", props: { url, caption: "A caption" } });
 
-    const exported = await blocksToMarkdown(blocks);
+    const exported = await blocksToMarkdown(blocks.map(toServerBlock));
     expect(exported).toContain(url);
     expect(exported).toContain("A caption");
     const reimported = await markdownToBlocks(exported);
@@ -59,10 +60,10 @@ describe("media: image captions and file blocks", () => {
     try {
       const ctx = await t.env.ctxFor(t.workspace.id);
       const { id } = await t.env.services.createPage(ctx, { parent: { type: "team", teamId: t.teamId }, title: "Media" });
-      await t.env.services.writeMarkdown(ctx, id, `tnfile0tn and tnfile0x0tn stay\n\n${tag}`, { mode: "replace" });
+      await t.env.services.writeMarkdown(ctx, id, `tntag0tn and tntag0x0tn stay\n\n${tag}`, { mode: "replace" });
 
       const markdown = await t.env.services.pageMarkdown(ctx, id);
-      expect(markdown).toContain("tnfile0tn and tnfile0x0tn stay");
+      expect(markdown).toContain("tntag0tn and tntag0x0tn stay");
       expect(markdown.split(tag)).toHaveLength(2);
     } finally {
       await t.close();
